@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dusty Berms Bicycle Club | Saratoga Springs &amp; Eagle Mountain MTB</title>
-  <meta name="description" content="Grassroots mountain bike group rides, casual Strava-timed enduros, and local trail community in Saratoga Springs and Eagle Mountain, Utah." />
-  <link rel="icon" type="image/png" href="images/logo.png" />
+  <title>Dusty Berms Bicycle Club | Utah Social Enduro MTB</title>
+  <meta name="description" content="Utah-based social enduro MTB club built around good rides and good people across the Wasatch Front and Wasatch Back." />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -102,9 +102,10 @@
       letter-spacing: 0.04em;
       color: var(--ink-black);
       border: var(--border-thick);
-      padding: 0.25rem 0.55rem;
+      padding: 0.25rem 0.65rem;
       border-radius: 6px;
       background-color: var(--white);
+      box-shadow: 2px 2px 0px var(--ink-black);
     }
 
     nav {
@@ -133,7 +134,7 @@
     }
 
     /* ==========================================================================
-       HERO SECTION WITH ACTUAL DUSTY BERMS SCRIPT LOGO GRAPHIC
+       HERO SECTION WITH DUSTY BERMS SCRIPT LOGO GRAPHIC
        ========================================================================== */
     .hero-banner {
       background-color: var(--bg-sage);
@@ -157,7 +158,8 @@
       background-color: var(--white);
       color: var(--ink-black);
       border: var(--border-thick);
-      padding: 0.3rem 0.85rem;
+      box-shadow: 2px 2px 0px var(--ink-black);
+      padding: 0.35rem 0.9rem;
       border-radius: 999px;
       font-family: var(--font-display);
       font-weight: 700;
@@ -180,7 +182,6 @@
       height: auto;
       object-fit: contain;
       display: block;
-      /* Seamlessly blends any white background in JPG/PNG straight into the sage page */
       mix-blend-mode: multiply;
     }
 
@@ -202,39 +203,6 @@
       margin-bottom: 2rem;
     }
 
-    /* 3-Column Ride Vibe Banner inside Upcoming Rides & Events */
-    .vibe-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .sage-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.45rem;
-      background-color: var(--sage-tint);
-      border: var(--border-thick);
-      box-shadow: 3px 3px 0px var(--ink-black);
-      color: var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.65rem 0.95rem;
-      border-radius: 8px;
-    }
-
-    @media (max-width: 720px) {
-      .vibe-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .cta-row {
       display: flex;
       gap: 0.95rem;
@@ -246,12 +214,12 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.85rem 1.55rem;
+      padding: 0.85rem 1.45rem;
       border-radius: 8px;
       font-family: var(--font-display);
       font-weight: 700;
       text-decoration: none;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       border: var(--border-thick);
@@ -279,7 +247,7 @@
       background-color: var(--red-rock-hover);
     }
 
-    /* Crisp White & Black secondary CTA */
+    /* Crisp White & Black secondary CTAs */
     .btn-secondary {
       background-color: var(--white);
       color: var(--ink-black);
@@ -329,7 +297,67 @@
       color: var(--ink-black);
       font-size: 1.02rem;
       font-weight: 500;
-      max-width: 64ch;
+      max-width: 66ch;
+    }
+
+    .subsection-wrap {
+      margin-top: 3rem;
+      padding-top: 2.25rem;
+      border-top: 2px dashed rgba(17, 19, 17, 0.35);
+    }
+
+    .subsection-header {
+      margin-bottom: 1.35rem;
+    }
+
+    .subsection-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin-bottom: 0.25rem;
+    }
+
+    .subsection-header p {
+      color: var(--ink-black);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       3-COLUMN RIDE VIBE BANNER INSIDE RIDES & EVENTS
+       ========================================================================== */
+    .vibe-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sage-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.45rem;
+      background-color: var(--sage-tint);
+      border: var(--border-thick);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      color: var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .vibe-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ==========================================================================
@@ -388,18 +416,9 @@
       font-weight: 700;
     }
 
-    .card ul {
-      padding-left: 1.15rem;
-      margin-top: 0.6rem;
-    }
-
-    .card li {
-      margin-bottom: 0.5rem;
-    }
-
     .vibe-note {
       margin-top: auto;
-      padding-top: 0.9rem;
+      padding-top: 0.95rem;
       font-family: var(--font-display);
       font-size: 0.8rem;
       font-weight: 700;
@@ -424,10 +443,10 @@
     .channel-list {
       list-style: none;
       padding-left: 0;
-      margin-top: 0.75rem;
+      margin-top: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
     .channel-list li {
@@ -436,7 +455,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.6rem 0.8rem;
       background-color: var(--sage-tint);
       border: 1.5px solid var(--ink-black);
       border-radius: 7px;
@@ -502,6 +521,78 @@
       font-weight: 800;
       text-transform: uppercase;
       color: var(--ink-black);
+    }
+
+    /* ==========================================================================
+       PAST RIDE FLYERS GRID (REVERSE 00n ORDER FROM images/ride-flyers/)
+       ========================================================================== */
+    .flyers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .flyer-card {
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .flyer-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink-black);
+    }
+
+    .flyer-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background-color: var(--sage-tint);
+      overflow: hidden;
+    }
+
+    .flyer-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .flyer-card:hover .flyer-frame img {
+      transform: scale(1.03);
+    }
+
+    .flyer-meta {
+      padding: 0.65rem 0.85rem;
+      border-top: var(--border-thick);
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .flyer-title {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-black);
+    }
+
+    .flyer-zoom-hint {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--red-rock);
     }
 
     /* ==========================================================================
@@ -712,7 +803,8 @@
     <div class="nav-wrap">
       <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
         <img
-          src="images/logo.png"
+          data-asset="images/logo.png"
+          src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
           alt="DBBC Monogram Logo"
           class="brand-monogram"
           onerror="this.style.display='none'; document.getElementById('navFallback').style.display='inline-block';"
@@ -728,17 +820,19 @@
   </header>
 
   <main>
-    <!-- HERO SECTION FEATURING YOUR ACTUAL SCRIPT LOGO FILE -->
+    <!-- HERO SECTION FEATURING DUSTY BERMS SCRIPT LOGO -->
     <div class="hero-banner">
       <div class="hero">
         <div class="eyebrow">Utah-Based Social Enduro MTB Club</div>
 
         <div class="hero-logo-wrap">
           <img
-            src="images/dusty_berms_script_logo.png"
+            id="heroLogoImg"
+            data-asset="images/dusty_berms_script_logo.png"
+            data-fallback-asset="images/hero-banner.jpg"
+            src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty_berms_script_logo.png"
             alt="Dusty Berms Bicycle Club"
             class="hero-script-logo"
-            onerror="this.onerror=null; this.src='images/hero-banner.jpg'; this.onerror=function(){this.style.display='none'; document.getElementById('heroTitleFallback').style.display='block';};"
           />
           <h1 id="heroTitleFallback" class="hero-title-fallback">Dusty Berms Bicycle Club</h1>
         </div>
@@ -750,6 +844,7 @@
         <div class="cta-row">
           <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
           <a href="#gallery" class="btn btn-secondary">Gallery</a>
+          <a href="#community" class="btn btn-secondary">Community &amp; Local Partners</a>
         </div>
       </div>
     </div>
@@ -772,8 +867,8 @@
       <div class="grid">
         <article class="card">
           <span class="badge">Group Rides</span>
-          <h3>Weekly Trail Sessions</h3>
-          <p><strong>Where:</strong> Rotating trailheads across the Wasatch Front &amp; Back (winter/early-season laps in Eagle Mountain)</p>
+          <h3>Wasatch Front &amp; Back Sessions</h3>
+          <p><strong>Where:</strong> Rotating trailheads across the Wasatch Front &amp; Back (recent seasonal rides focused in Eagle Mountain)</p>
           <p><strong>When:</strong> Weekly &mdash; check Instagram or GroupMe for each ride&rsquo;s flyer &amp; rollout time</p>
           <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
           <div class="vibe-note">Social Pace on Climbs &bull; Snacks + Drinks After</div>
@@ -782,7 +877,7 @@
         <article class="card">
           <span class="badge">Signature Event</span>
           <h3>Annual TurkeyDuro</h3>
-          <p><strong>Where:</strong> Eagle Mountain Singletrack</p>
+          <p><strong>Where:</strong> Utah Singletrack</p>
           <p><strong>When:</strong> Black Friday Morning</p>
           <p style="margin-top:0.65rem;">4-stage self-paced enduro timed via public Strava segments. Custom 3D-printed medals plus a local Utah County food &amp; diaper charity drive.</p>
           <div class="vibe-note">No entry fee &bull; Public Strava segments</div>
@@ -805,21 +900,28 @@
               <span class="channel-label">GroupMe</span>
               <span style="color:var(--ink-black); font-weight:700;">DM @dustyberms for invite</span>
             </li>
-            <li>
-              <span class="channel-label">TikTok</span>
-              <a href="https://www.tiktok.com/@_shmelliot" target="_blank" rel="noopener" class="ink-link">@_shmelliot</a>
-            </li>
           </ul>
         </article>
+      </div>
+
+      <!-- PAST RIDES SUBSECTION (REVERSE 00n ORDER FROM images/ride-flyers/) -->
+      <div class="subsection-wrap" id="past-rides">
+        <div class="subsection-header">
+          <h3>Past Rides</h3>
+          <p>Archive of club ride flyers in reverse order (most recent at the top). Click any flyer to view full size.</p>
+        </div>
+        <div id="pastRidesContainer">
+          <div class="gallery-empty">Loading past ride flyers from <code>images/ride-flyers/</code>...</div>
+        </div>
       </div>
     </section>
 
     <!-- DYNAMIC PHOTO GALLERY (AUTO-POPULATED FROM images/gallery/) -->
     <section id="gallery">
       <div class="section-header">
-        <span class="section-kicker">Eagle Mountain &amp; Saratoga Springs</span>
+        <span class="section-kicker">Wasatch Trail Crew</span>
         <h2>Gallery</h2>
-        <p class="section-sub">Trailhead rollouts, dusty berms, flyers, and post-ride hangs from the crew. Click any photo to enlarge.</p>
+        <p class="section-sub">Trailhead rollouts, dusty berms, and post-ride hangs from the crew. Click any photo to enlarge.</p>
       </div>
       <div id="galleryContainer">
         <div class="gallery-empty" id="galleryStatus">Loading trail photos from <code>images/gallery/</code>...</div>
@@ -848,7 +950,8 @@
               aria-label="Utah Mountain Biking Website"
             >
               <img
-                src="images/utah_mountain_biking.png"
+                data-asset="images/utah_mountain_biking.png"
+                src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png"
                 alt="Utah Mountain Biking"
                 class="sponsor-logo-img"
                 onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';"
@@ -864,7 +967,7 @@
         <article class="card">
           <span class="badge">Trailhead Drives</span>
           <h3>Local Charity Drives</h3>
-          <p>Our events double as collection drives for Utah County families—gathering hundreds of diapers, canned goods, and community donations right at the trailhead.</p>
+          <p>Our events double as collection drives for Utah County families&mdash;gathering hundreds of diapers, canned goods, and community donations right at the trailhead.</p>
           <p style="margin-top:0.75rem;">
             Questions about upcoming rides or want to team up on a trail event? Reach out via <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>.
           </p>
@@ -873,19 +976,20 @@
     </section>
   </main>
 
-  <!-- LIGHTBOX FOR GALLERY PHOTOS -->
-  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged trail photo">
+  <!-- LIGHTBOX FOR GALLERY & FLYERS -->
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
     <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
-      <img src="" alt="Enlarged Dusty Berms gallery photo" id="lightboxImg" />
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
+      <img src="" alt="Enlarged Dusty Berms image" id="lightboxImg" />
     </div>
   </div>
 
-  <!-- CLOSING BANNER WITH ACTUAL DBBC MONOGRAM LOGO -->
+  <!-- CLOSING BANNER WITH DBBC MONOGRAM LOGO -->
   <div class="signoff-banner">
     <div class="signoff-inner">
       <img
-        src="images/logo.png"
+        data-asset="images/logo.png"
+        src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
         alt="DBBC Monogram"
         class="signoff-monogram"
         onerror="this.style.display='none'"
@@ -898,14 +1002,15 @@
   <footer>
     <div class="footer-left">
       <img
-        src="images/logo.png"
+        data-asset="images/logo.png"
+        src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
         alt="DBBC"
         class="footer-logo"
         onerror="this.style.display='none'"
       />
       <span>&copy; <span id="year"></span> Dusty Berms Bicycle Club &bull; dustyberms.org</span>
     </div>
-    <div>Eagle Mountain &amp; Saratoga Springs, UT</div>
+    <div>Wasatch Front &amp; Back, Utah</div>
   </footer>
 
   <script>
@@ -913,27 +1018,63 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // =========================================================================
-    // HYBRID GALLERY LOADER: LOCAL FILENAMES + GITHUB API FALLBACK (images/gallery/)
+    // SMART ASSET RESOLUTION (LIVE CLOUDFLARE RELATIVE PATHS VS SANDBOX RAW GH)
     // =========================================================================
     const GITHUB_OWNER = "elliotadair";
     const GITHUB_REPO = "dustyberms-site";
-    const GALLERY_PATH = "images/gallery";
+    const GITHUB_BRANCH = "main";
+    const RAW_GH_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
 
-    // Optional explicit filenames in images/gallery/ (works even if GitHub repo is Private or API rate-limited)
-    const LOCAL_GALLERY_FILES = [
-      "gallery-1.jpg",
-      "gallery-2.jpg",
-      "gallery-3.jpg"
-    ];
+    const isHostedSite =
+      window.location.protocol.startsWith("http") &&
+      (window.location.hostname.endsWith("dustyberms.org") ||
+       window.location.hostname.endsWith(".pages.dev"));
 
-    const galleryContainer = document.getElementById("galleryContainer");
+    function resolveAssetUrl(relativePath) {
+      const cleanPath = relativePath.replace(/^\/+/, "");
+      return isHostedSite ? cleanPath : `${RAW_GH_BASE}/${cleanPath}`;
+    }
+
+    function getFallbackAssetUrl(relativePath) {
+      const cleanPath = relativePath.replace(/^\/+/, "");
+      return isHostedSite ? `${RAW_GH_BASE}/${cleanPath}` : `https://dustyberms.org/${cleanPath}`;
+    }
+
+    // Apply smart URLs to all static brand/sponsor images
+    document.querySelectorAll("img[data-asset]").forEach(img => {
+      const primaryAsset = img.getAttribute("data-asset");
+      const secondaryAsset = img.getAttribute("data-fallback-asset");
+      img.src = resolveAssetUrl(primaryAsset);
+
+      if (img.id === "heroLogoImg") {
+        let step = 0;
+        img.onerror = function () {
+          step += 1;
+          if (step === 1) {
+            this.src = getFallbackAssetUrl(primaryAsset);
+          } else if (step === 2 && secondaryAsset) {
+            this.src = resolveAssetUrl(secondaryAsset);
+          } else if (step === 3 && secondaryAsset) {
+            this.src = getFallbackAssetUrl(secondaryAsset);
+          } else {
+            this.style.display = "none";
+            const fallbackHeading = document.getElementById("heroTitleFallback");
+            if (fallbackHeading) fallbackHeading.style.display = "block";
+          }
+        };
+      }
+    });
+
+    // =========================================================================
+    // SHARED LIGHTBOX MODAL (FOR BOTH FLYERS & GALLERY PHOTOS)
+    // =========================================================================
     const lightbox = document.getElementById("photoLightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxClose = document.getElementById("lightboxClose");
 
     function openLightbox(src, altText) {
       lightboxImg.src = src;
-      lightboxImg.alt = altText || "Dusty Berms trail photo";
+      lightboxImg.alt = altText || "Dusty Berms image";
       lightbox.classList.add("open");
     }
 
@@ -952,15 +1093,147 @@
       }
     });
 
-    function probeLocalImage(filename) {
+    function probeImageUrl(url) {
       return new Promise(resolve => {
-        const localSrc = `${GALLERY_PATH}/${encodeURIComponent(filename)}`;
         const testImg = new Image();
-        testImg.onload = () => resolve({ name: filename, src: localSrc, fallbackSrc: null });
+        testImg.onload = () => resolve(url);
         testImg.onerror = () => resolve(null);
-        testImg.src = localSrc;
+        testImg.src = url;
       });
     }
+
+    // =========================================================================
+    // PAST RIDES LOADER (images/ride-flyers/ SORTED REVERSE 00n ORDER)
+    // =========================================================================
+    const FLYERS_PATH = "images/ride-flyers";
+    const pastRidesContainer = document.getElementById("pastRidesContainer");
+
+    function extractRideNumber(filename) {
+      const match = filename.match(/(\d+)/);
+      return match ? parseInt(match[1], 10) : -1;
+    }
+
+    function renderFlyerCards(items) {
+      const sorted = [...items].sort((a, b) => {
+        const numDiff = extractRideNumber(b.name) - extractRideNumber(a.name);
+        if (numDiff !== 0) return numDiff;
+        return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" });
+      });
+
+      const grid = document.createElement("div");
+      grid.className = "flyers-grid";
+
+      sorted.forEach(item => {
+        const baseName = item.name.replace(/\.[^/.]+$/, "");
+        const numMatch = baseName.match(/(\d+)/);
+        const label = numMatch ? `Ride ${numMatch[1].padStart(3, "0")}` : baseName.replace(/[-_]+/g, " ");
+
+        const card = document.createElement("figure");
+        card.className = "flyer-card";
+        card.innerHTML = `
+          <div class="flyer-frame">
+            <img src="${item.src}" alt="${label} Flyer" loading="lazy" />
+          </div>
+          <figcaption class="flyer-meta">
+            <span class="flyer-title">${label}</span>
+            <span class="flyer-zoom-hint">View &rarr;</span>
+          </figcaption>
+        `;
+
+        const imgEl = card.querySelector("img");
+        imgEl.onerror = function () {
+          if (item.fallbackSrc && this.src !== item.fallbackSrc) {
+            this.src = item.fallbackSrc;
+          } else {
+            card.remove();
+          }
+        };
+
+        card.addEventListener("click", () => openLightbox(imgEl.src, `${label} Flyer`));
+        grid.appendChild(card);
+      });
+
+      pastRidesContainer.innerHTML = "";
+      pastRidesContainer.appendChild(grid);
+    }
+
+    async function loadPastRides() {
+      const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FLYERS_PATH}`;
+
+      try {
+        const response = await fetch(apiUrl);
+        if (response.ok) {
+          const files = await response.json();
+          if (Array.isArray(files)) {
+            const flyers = files
+              .filter(file => file.type === "file" && imagePattern.test(file.name))
+              .map(file => {
+                const relPath = `${FLYERS_PATH}/${encodeURIComponent(file.name)}`;
+                return {
+                  name: file.name,
+                  src: resolveAssetUrl(relPath),
+                  fallbackSrc: file.download_url || getFallbackAssetUrl(relPath)
+                };
+              });
+
+            if (flyers.length > 0) {
+              renderFlyerCards(flyers);
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Fall through to direct 00n probing if API is rate-limited
+      }
+
+      // Direct probe fallback for 001..015 across jpg/png/webp
+      const extensions = ["jpg", "jpeg", "png", "webp"];
+      const candidates = [];
+      for (let i = 15; i >= 1; i--) {
+        const padded = String(i).padStart(3, "0");
+        extensions.forEach(ext => {
+          candidates.push(`${padded}.${ext}`);
+        });
+      }
+
+      const found = [];
+      const seenNums = new Set();
+      await Promise.all(
+        candidates.map(async filename => {
+          const relPath = `${FLYERS_PATH}/${filename}`;
+          const primaryUrl = resolveAssetUrl(relPath);
+          const okUrl = await probeImageUrl(primaryUrl);
+          if (okUrl) {
+            const num = extractRideNumber(filename);
+            if (!seenNums.has(num)) {
+              seenNums.add(num);
+              found.push({
+                name: filename,
+                src: okUrl,
+                fallbackSrc: getFallbackAssetUrl(relPath)
+              });
+            }
+          }
+        })
+      );
+
+      if (found.length > 0) {
+        renderFlyerCards(found);
+      } else {
+        pastRidesContainer.innerHTML = `
+          <div class="gallery-empty">
+            No ride flyers found in <code>${FLYERS_PATH}/</code> yet. Upload files formatted like <code>001.jpg</code>, <code>002.jpg</code>, etc. into <code>${FLYERS_PATH}/</code> in <code>${GITHUB_OWNER}/${GITHUB_REPO}</code>.
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // GALLERY LOADER (images/gallery/ FROM GITHUB REPO + LOCAL FALLBACK)
+    // =========================================================================
+    const GALLERY_PATH = "images/gallery";
+    const galleryContainer = document.getElementById("galleryContainer");
 
     function renderGalleryCards(items) {
       const grid = document.createElement("div");
@@ -995,19 +1268,9 @@
 
     async function loadGallery() {
       const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
-      const mergedMap = new Map();
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GALLERY_PATH}`;
       let apiDiagnostic = "";
 
-      // 1. Check any explicit filenames in LOCAL_GALLERY_FILES directly from Cloudflare Pages
-      const localChecks = await Promise.all(
-        LOCAL_GALLERY_FILES.filter(name => imagePattern.test(name)).map(probeLocalImage)
-      );
-      localChecks.filter(Boolean).forEach(item => {
-        mergedMap.set(item.name.toLowerCase(), item);
-      });
-
-      // 2. Also query GitHub Contents API to pick up any other uploaded filenames automatically
-      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GALLERY_PATH}`;
       try {
         const response = await fetch(apiUrl);
         if (!response.ok) {
@@ -1017,37 +1280,36 @@
         } else {
           const files = await response.json();
           if (Array.isArray(files)) {
-            files
+            const photos = files
               .filter(file => file.type === "file" && imagePattern.test(file.name))
-              .forEach(file => {
-                const key = file.name.toLowerCase();
-                if (!mergedMap.has(key)) {
-                  mergedMap.set(key, {
-                    name: file.name,
-                    src: `${GALLERY_PATH}/${encodeURIComponent(file.name)}`,
-                    fallbackSrc: file.download_url || null
-                  });
-                }
+              .map(file => {
+                const relPath = `${GALLERY_PATH}/${encodeURIComponent(file.name)}`;
+                return {
+                  name: file.name,
+                  src: resolveAssetUrl(relPath),
+                  fallbackSrc: file.download_url || getFallbackAssetUrl(relPath)
+                };
               });
+
+            if (photos.length > 0) {
+              renderGalleryCards(photos);
+              return;
+            }
           }
         }
       } catch (err) {
-        apiDiagnostic = "Could not reach GitHub API from browser (offline or blocked).";
+        apiDiagnostic = "Could not reach GitHub API from browser.";
       }
 
-      const finalItems = Array.from(mergedMap.values());
-      if (finalItems.length > 0) {
-        renderGalleryCards(finalItems);
-      } else {
-        galleryContainer.innerHTML = `
-          <div class="gallery-empty">
-            No photos found in <code>${GALLERY_PATH}/</code> yet. Upload <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> images to <code>${GALLERY_PATH}/</code> in <code>${GITHUB_OWNER}/${GITHUB_REPO}</code> (make sure the repo is Public, or list your filenames inside <code>LOCAL_GALLERY_FILES</code> in <code>index.html</code>).
-            ${apiDiagnostic ? `<div class="gallery-diag">Status: ${apiDiagnostic}</div>` : ""}
-          </div>
-        `;
-      }
+      galleryContainer.innerHTML = `
+        <div class="gallery-empty">
+          No photos found in <code>${GALLERY_PATH}/</code> yet. Upload <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> images to <code>${GALLERY_PATH}/</code> in <code>${GITHUB_OWNER}/${GITHUB_REPO}</code>.
+          ${apiDiagnostic ? `<div class="gallery-diag">Status: ${apiDiagnostic}</div>` : ""}
+        </div>
+      `;
     }
 
+    loadPastRides();
     loadGallery();
   </script>
 </body>

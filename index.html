@@ -524,6 +524,28 @@
     }
 
     /* ==========================================================================
+       FOUNDER PHOTO CARD STYLING (WHO WE ARE SECTION)
+       ========================================================================== */
+    .founder-photo-wrap {
+      width: 100%;
+      max-height: 300px;
+      aspect-ratio: 4 / 3;
+      border: var(--border-thick);
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--sage-tint);
+      margin-bottom: 1rem;
+    }
+
+    .founder-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* ==========================================================================
        PAST RIDE FLYERS GRID (REVERSE 00n ORDER FROM images/ride-flyers/)
        ========================================================================== */
     .flyers-grid {
@@ -814,6 +836,7 @@
       <nav aria-label="Primary Navigation">
         <a href="#rides">Rides &amp; Events</a>
         <a href="#community">Community &amp; Local Partners</a>
+        <a href="#who-we-are">Who We Are</a>
         <a href="#gallery">Gallery</a>
       </nav>
     </div>
@@ -844,6 +867,7 @@
         <div class="cta-row">
           <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
           <a href="#community" class="btn btn-secondary">Community &amp; Local Partners</a>
+          <a href="#who-we-are" class="btn btn-secondary">Who We Are</a>
           <a href="#gallery" class="btn btn-secondary">Gallery</a>
         </div>
       </div>
@@ -962,6 +986,44 @@
       </div>
     </section>
 
+    <!-- WHO WE ARE -->
+    <section id="who-we-are">
+      <div class="section-header">
+        <h2>Who We Are</h2>
+        <p class="section-sub">Built for riders, not profit&mdash;free to join and rooted in the Utah trail community.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">Our Story</span>
+          <h3>Community Over Competition</h3>
+          <p>
+            Dusty Berms started with a simple goal: build a welcoming local crew around enduro-style riding without the intimidation or entry fees. Whether you&rsquo;re looking for a low-pressure bridge into enduro racing or just want good people to hang out and grab snacks with at the trailhead after laps, there&rsquo;s a spot for you here.
+          </p>
+          <p style="margin-top:0.75rem;">
+            DBBC is <strong>100% free to join</strong> and <strong>not-for-profit</strong>&mdash;just a grassroots club focused on getting more folks on bikes and giving back to the trails we ride.
+          </p>
+          <div class="vibe-note">Free to Join &bull; Not-For-Profit &bull; Trail-First</div>
+        </article>
+
+        <article class="card">
+          <span class="badge">Club Founder</span>
+          <h3>Elliot Adair</h3>
+          <div class="founder-photo-wrap" id="founderPhotoWrap">
+            <img
+              id="founderPhotoImg"
+              data-asset="images/founder.jpeg"
+              src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/founder.jpeg"
+              alt="Elliot Adair, Dusty Berms Bicycle Club Founder"
+              loading="lazy"
+            />
+          </div>
+          <p>
+            Hi, I&rsquo;m Elliot, local amateur enduro racer, mountain and desert lover, and dad of three little dudes based in Utah County. Come ride!
+          </p>
+        </article>
+      </div>
+    </section>
+
     <!-- DYNAMIC PHOTO GALLERY (AUTO-POPULATED FROM images/gallery/) -->
     <section id="gallery" style="border-bottom:none;">
       <div class="section-header">
@@ -1072,6 +1134,34 @@
         closeLightbox();
       }
     });
+
+    // =========================================================================
+    // FOUNDER PHOTO SMART LOADER (images/founder.jpeg WITH EXTENSION FALLBACKS)
+    // =========================================================================
+    (async function initFounderPhoto() {
+      const wrap = document.getElementById("founderPhotoWrap");
+      const img = document.getElementById("founderPhotoImg");
+      if (!wrap || !img) return;
+
+      const candidates = [
+        resolveAssetUrl("images/founder.jpeg"),
+        getFallbackAssetUrl("images/founder.jpeg"),
+        resolveAssetUrl("images/founder.jpg"),
+        resolveAssetUrl("images/founder.png"),
+        resolveAssetUrl("images/founder.webp")
+      ];
+
+      for (const candidate of candidates) {
+        const ok = await probeImageUrl(candidate);
+        if (ok) {
+          img.src = ok;
+          wrap.style.display = "block";
+          return;
+        }
+      }
+
+      wrap.style.display = "none";
+    })();
 
     // =========================================================================
     // UPCOMING / RECENT RIDES LOADER (TOP 3 MOST RECENT FROM images/ride-flyers/)
@@ -1316,6 +1406,32 @@
 
     loadPastRides();
     loadGallery();
+
+    // Load founder photo (supports founder.jpeg primary + fallback extensions)
+    (async function loadFounderPhoto() {
+      const wrap = document.getElementById("founderPhotoWrap");
+      const img = document.getElementById("founderPhotoImg");
+      if (!wrap || !img) return;
+
+      const candidates = [
+        resolveAssetUrl("images/founder.jpeg"),
+        getFallbackAssetUrl("images/founder.jpeg"),
+        resolveAssetUrl("images/founder.jpg"),
+        getFallbackAssetUrl("images/founder.jpg"),
+        resolveAssetUrl("images/founder.png"),
+        resolveAssetUrl("images/founder.webp")
+      ];
+
+      for (const url of candidates) {
+        const validUrl = await probeImageUrl(url);
+        if (validUrl) {
+          img.src = validUrl;
+          wrap.style.display = "block";
+          return;
+        }
+      }
+      wrap.style.display = "none";
+    })();
   </script>
 </body>
 </html>

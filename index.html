@@ -812,9 +812,9 @@
         <span id="navFallback" class="brand-fallback">DBBC</span>
       </a>
       <nav aria-label="Primary Navigation">
-        <a href="#rides">Rides</a>
+        <a href="#rides">Rides &amp; Events</a>
+        <a href="#community">Community &amp; Local Partners</a>
         <a href="#gallery">Gallery</a>
-        <a href="#community">Community</a>
       </nav>
     </div>
   </header>
@@ -843,8 +843,8 @@
 
         <div class="cta-row">
           <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
-          <a href="#gallery" class="btn btn-secondary">Gallery</a>
           <a href="#community" class="btn btn-secondary">Community &amp; Local Partners</a>
+          <a href="#gallery" class="btn btn-secondary">Gallery</a>
         </div>
       </div>
     </div>
@@ -852,7 +852,6 @@
     <!-- RIDES & EVENTS -->
     <section id="rides">
       <div class="section-header">
-        <span class="section-kicker">Wasatch Front &amp; Wasatch Back</span>
         <h2>Rides &amp; Events</h2>
         <p class="section-sub">While recent rides have been focused in Eagle Mountain due to seasonal weather and trail conditions, we&rsquo;re building out group rides and enduro sessions all along the Wasatch Front and Back. Arrive 15 minutes early before rollout&mdash;snacks and drinks at the trailhead after.</p>
       </div>
@@ -867,9 +866,9 @@
       <div class="grid">
         <article class="card">
           <span class="badge">Group Rides</span>
-          <h3>Wasatch Front &amp; Back Sessions</h3>
-          <p><strong>Where:</strong> Rotating trailheads across the Wasatch Front &amp; Back (recent seasonal rides focused in Eagle Mountain)</p>
-          <p><strong>When:</strong> Weekly &mdash; check Instagram or GroupMe for each ride&rsquo;s flyer &amp; rollout time</p>
+          <h3>Enduro-Style Sessions</h3>
+          <p><strong>Where:</strong> Utah, Salt Lake, &amp; Summit Counties</p>
+          <p><strong>When:</strong> 2&ndash;3 rides a month &mdash; check Instagram or GroupMe for each ride&rsquo;s flyer &amp; rollout time</p>
           <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
           <div class="vibe-note">Social Pace on Climbs &bull; Snacks + Drinks After</div>
         </article>
@@ -881,6 +880,17 @@
           <p><strong>When:</strong> Black Friday Morning</p>
           <p style="margin-top:0.65rem;">4-stage self-paced enduro timed via public Strava segments. Custom 3D-printed medals plus a local Utah County food &amp; diaper charity drive.</p>
           <div class="vibe-note">No entry fee &bull; Public Strava segments</div>
+        </article>
+
+        <article class="card">
+          <span class="badge">Monthly Async Race</span>
+          <h3>Monthly EaMo Segment Race</h3>
+          <p><strong>Where:</strong> Featured Eagle Mountain Trail Segment</p>
+          <p><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month&mdash;plus one monthly group ride will hit that exact segment together.</p>
+          <p style="margin-top:0.65rem;">
+            To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.
+          </p>
+          <div class="vibe-note">Strava Club Members Only &bull; Eagle Mountain</div>
         </article>
 
         <article class="card">
@@ -904,32 +914,20 @@
         </article>
       </div>
 
-      <!-- PAST RIDES SUBSECTION (REVERSE 00n ORDER FROM images/ride-flyers/) -->
-      <div class="subsection-wrap" id="past-rides">
+      <!-- UPCOMING / RECENT RIDES SUBSECTION (TOP 3 MOST RECENT 00n FLYERS) -->
+      <div class="subsection-wrap" id="recent-rides">
         <div class="subsection-header">
-          <h3>Past Rides</h3>
-          <p>Archive of club ride flyers in reverse order (most recent at the top). Click any flyer to view full size.</p>
+          <h3>Upcoming / Recent Rides</h3>
+          <p>Latest club ride flyers. Click to view full size.</p>
         </div>
         <div id="pastRidesContainer">
-          <div class="gallery-empty">Loading past ride flyers from <code>images/ride-flyers/</code>...</div>
+          <div class="gallery-empty">Loading ride flyers from <code>images/ride-flyers/</code>...</div>
         </div>
-      </div>
-    </section>
-
-    <!-- DYNAMIC PHOTO GALLERY (AUTO-POPULATED FROM images/gallery/) -->
-    <section id="gallery">
-      <div class="section-header">
-        <span class="section-kicker">Wasatch Trail Crew</span>
-        <h2>Gallery</h2>
-        <p class="section-sub">Trailhead rollouts, dusty berms, and post-ride hangs from the crew. Click any photo to enlarge.</p>
-      </div>
-      <div id="galleryContainer">
-        <div class="gallery-empty" id="galleryStatus">Loading trail photos from <code>images/gallery/</code>...</div>
       </div>
     </section>
 
     <!-- COMMUNITY & LOCAL PARTNERS -->
-    <section id="community" style="border-bottom:none;">
+    <section id="community">
       <div class="section-header">
         <span class="section-kicker">Utah County Trail Community</span>
         <h2>Community &amp; Local Partners</h2>
@@ -959,9 +957,6 @@
               <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
             </a>
           </div>
-          <p style="margin-top:0.9rem;">
-            Check out trail maps, conditions, and ride guides at <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="ink-link">utahmountainbiking.com</a> or join our <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Bicycle Club</a> on Strava.
-          </p>
         </article>
 
         <article class="card">
@@ -972,6 +967,17 @@
             Questions about upcoming rides or want to team up on a trail event? Reach out via <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>.
           </p>
         </article>
+      </div>
+    </section>
+
+    <!-- DYNAMIC PHOTO GALLERY (AUTO-POPULATED FROM images/gallery/) -->
+    <section id="gallery" style="border-bottom:none;">
+      <div class="section-header">
+        <h2>Gallery</h2>
+        <p class="section-sub">Trailhead rollouts, dusty berms, and post-ride hangs from the crew. Click any photo to enlarge.</p>
+      </div>
+      <div id="galleryContainer">
+        <div class="gallery-empty" id="galleryStatus">Loading trail photos from <code>images/gallery/</code>...</div>
       </div>
     </section>
   </main>
@@ -1018,92 +1024,65 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // =========================================================================
-    // SMART ASSET RESOLUTION (LIVE CLOUDFLARE RELATIVE PATHS VS SANDBOX RAW GH)
+    // GITHUB REPO CONFIG & SMART ASSET RESOLUTION (LIVE DOMAIN + PREVIEW SANDBOX)
     // =========================================================================
     const GITHUB_OWNER = "elliotadair";
     const GITHUB_REPO = "dustyberms-site";
     const GITHUB_BRANCH = "main";
-    const RAW_GH_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
+    const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
 
-    const isHostedSite =
-      window.location.protocol.startsWith("http") &&
-      (window.location.hostname.endsWith("dustyberms.org") ||
-       window.location.hostname.endsWith(".pages.dev"));
+    const isDeployedDomain =
+      window.location.hostname === "dustyberms.org" ||
+      window.location.hostname.endsWith(".dustyberms.org") ||
+      window.location.hostname.endsWith(".pages.dev");
 
-    function resolveAssetUrl(relativePath) {
-      const cleanPath = relativePath.replace(/^\/+/, "");
-      return isHostedSite ? cleanPath : `${RAW_GH_BASE}/${cleanPath}`;
+    function resolveAssetUrl(relPath) {
+      return isDeployedDomain ? relPath : `${RAW_BASE}/${relPath}`;
     }
 
-    function getFallbackAssetUrl(relativePath) {
-      const cleanPath = relativePath.replace(/^\/+/, "");
-      return isHostedSite ? `${RAW_GH_BASE}/${cleanPath}` : `https://dustyberms.org/${cleanPath}`;
+    function getFallbackAssetUrl(relPath) {
+      return isDeployedDomain ? `${RAW_BASE}/${relPath}` : `https://dustyberms.org/${relPath}`;
     }
 
-    // Apply smart URLs to all static brand/sponsor images
-    document.querySelectorAll("img[data-asset]").forEach(img => {
-      const primaryAsset = img.getAttribute("data-asset");
-      const secondaryAsset = img.getAttribute("data-fallback-asset");
-      img.src = resolveAssetUrl(primaryAsset);
-
-      if (img.id === "heroLogoImg") {
-        let step = 0;
-        img.onerror = function () {
-          step += 1;
-          if (step === 1) {
-            this.src = getFallbackAssetUrl(primaryAsset);
-          } else if (step === 2 && secondaryAsset) {
-            this.src = resolveAssetUrl(secondaryAsset);
-          } else if (step === 3 && secondaryAsset) {
-            this.src = getFallbackAssetUrl(secondaryAsset);
-          } else {
-            this.style.display = "none";
-            const fallbackHeading = document.getElementById("heroTitleFallback");
-            if (fallbackHeading) fallbackHeading.style.display = "block";
-          }
-        };
-      }
-    });
+    function probeImageUrl(url) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
 
     // =========================================================================
-    // SHARED LIGHTBOX MODAL (FOR BOTH FLYERS & GALLERY PHOTOS)
+    // LIGHTBOX MODAL CONTROLS
     // =========================================================================
-    const lightbox = document.getElementById("photoLightbox");
+    const photoLightbox = document.getElementById("photoLightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxClose = document.getElementById("lightboxClose");
 
     function openLightbox(src, altText) {
       lightboxImg.src = src;
-      lightboxImg.alt = altText || "Dusty Berms image";
-      lightbox.classList.add("open");
+      lightboxImg.alt = altText || "Enlarged Dusty Berms image";
+      photoLightbox.classList.add("open");
     }
 
     function closeLightbox() {
-      lightbox.classList.remove("open");
+      photoLightbox.classList.remove("open");
       lightboxImg.src = "";
     }
 
     lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", function (e) {
-      if (e.target === lightbox) closeLightbox();
+    photoLightbox.addEventListener("click", e => {
+      if (e.target === photoLightbox) closeLightbox();
     });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && photoLightbox.classList.contains("open")) {
         closeLightbox();
       }
     });
 
-    function probeImageUrl(url) {
-      return new Promise(resolve => {
-        const testImg = new Image();
-        testImg.onload = () => resolve(url);
-        testImg.onerror = () => resolve(null);
-        testImg.src = url;
-      });
-    }
-
     // =========================================================================
-    // PAST RIDES LOADER (images/ride-flyers/ SORTED REVERSE 00n ORDER)
+    // UPCOMING / RECENT RIDES LOADER (TOP 3 MOST RECENT FROM images/ride-flyers/)
     // =========================================================================
     const FLYERS_PATH = "images/ride-flyers";
     const pastRidesContainer = document.getElementById("pastRidesContainer");
@@ -1114,11 +1093,13 @@
     }
 
     function renderFlyerCards(items) {
-      const sorted = [...items].sort((a, b) => {
-        const numDiff = extractRideNumber(b.name) - extractRideNumber(a.name);
-        if (numDiff !== 0) return numDiff;
-        return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" });
-      });
+      const sorted = [...items]
+        .sort((a, b) => {
+          const numDiff = extractRideNumber(b.name) - extractRideNumber(a.name);
+          if (numDiff !== 0) return numDiff;
+          return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" });
+        })
+        .slice(0, 3);
 
       const grid = document.createElement("div");
       grid.className = "flyers-grid";
@@ -1159,10 +1140,11 @@
 
     async function loadPastRides() {
       const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
-      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FLYERS_PATH}`;
+      const contentsApiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FLYERS_PATH}`;
 
+      // 1. Primary: GitHub Contents API
       try {
-        const response = await fetch(apiUrl);
+        const response = await fetch(contentsApiUrl);
         if (response.ok) {
           const files = await response.json();
           if (Array.isArray(files)) {
@@ -1184,11 +1166,42 @@
           }
         }
       } catch (err) {
-        // Fall through to direct 00n probing if API is rate-limited
+        // Fall through to Git Trees API backup
       }
 
-      // Direct probe fallback for 001..015 across jpg/png/webp
-      const extensions = ["jpg", "jpeg", "png", "webp"];
+      // 2. Backup: GitHub Git Trees API
+      try {
+        const treeApiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1`;
+        const treeResponse = await fetch(treeApiUrl);
+        if (treeResponse.ok) {
+          const treeData = await treeResponse.json();
+          if (treeData && Array.isArray(treeData.tree)) {
+            const prefix = `${FLYERS_PATH}/`;
+            const flyers = treeData.tree
+              .filter(entry => entry.type === "blob" && entry.path.startsWith(prefix))
+              .map(entry => entry.path.slice(prefix.length))
+              .filter(fileName => !fileName.includes("/") && imagePattern.test(fileName))
+              .map(fileName => {
+                const relPath = `${FLYERS_PATH}/${encodeURIComponent(fileName)}`;
+                return {
+                  name: fileName,
+                  src: resolveAssetUrl(relPath),
+                  fallbackSrc: getFallbackAssetUrl(relPath)
+                };
+              });
+
+            if (flyers.length > 0) {
+              renderFlyerCards(flyers);
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Fall through to direct case-insensitive 00n probing
+      }
+
+      // 3. Emergency fallback probe for 001..015 across lowercase + uppercase extensions
+      const extensions = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG", "webp", "WEBP"];
       const candidates = [];
       for (let i = 15; i >= 1; i--) {
         const padded = String(i).padStart(3, "0");

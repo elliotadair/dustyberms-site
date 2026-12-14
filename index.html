@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dusty Berms Bicycle Club | Saratoga Springs & Eagle Mountain MTB</title>
   <meta name="description" content="Grassroots mountain bike group rides, casual Strava-timed enduros, and local trail community in Saratoga Springs and Eagle Mountain, Utah." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <style>
     :root {
       --bg: #141311;
@@ -28,7 +29,7 @@
       line-height: 1.6;
     }
 
-    /* Navigation */
+    /* Navigation & Logo Slot */
     header {
       position: sticky;
       top: 0;
@@ -40,7 +41,7 @@
     .nav-wrap {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -48,12 +49,21 @@
       gap: 0.75rem;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
       font-weight: 800;
       font-size: 1.15rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text);
       text-decoration: none;
+    }
+    .brand-logo {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
     .brand span { color: var(--accent); }
     nav a {
@@ -65,12 +75,21 @@
     }
     nav a:hover { color: var(--text); }
 
-    /* Hero */
+    /* Full-Width Hero Banner Slot */
+    .hero-banner {
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      background-color: #191714;
+      background-image:
+        linear-gradient(to right, rgba(20, 19, 17, 0.92) 0%, rgba(20, 19, 17, 0.74) 55%, rgba(20, 19, 17, 0.55) 100%),
+        url("images/hero-banner.jpg");
+      background-size: cover;
+      background-position: center;
+    }
     .hero {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 4.5rem 1.25rem 3.5rem;
-      border-bottom: 1px solid var(--border);
+      padding: 5rem 1.25rem 4rem;
     }
     .eyebrow {
       color: var(--accent);
@@ -85,11 +104,12 @@
       line-height: 1.12;
       margin-bottom: 1.1rem;
       max-width: 18ch;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
     }
     .hero p {
-      color: var(--muted);
+      color: #dfd9d0;
       font-size: 1.1rem;
-      max-width: 60ch;
+      max-width: 58ch;
       margin-bottom: 1.85rem;
     }
     .cta-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
@@ -104,7 +124,7 @@
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary { background: rgba(31, 29, 26, 0.85); color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { background: var(--surface-alt); }
 
     /* Sections */
@@ -150,6 +170,59 @@
     .card p, .card li { color: var(--muted); font-size: 0.95rem; }
     .card ul { padding-left: 1.15rem; margin-top: 0.5rem; }
     .card li { margin-bottom: 0.35rem; }
+
+    /* Event Photo Gallery Slots */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+    .photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .photo-caption {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .photo-caption strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
 
     /* Leaderboard Table */
     .table-controls {
@@ -214,9 +287,14 @@
 
   <header>
     <div class="nav-wrap">
-      <a href="#" class="brand">Dusty <span>Berms</span></a>
+      <a href="#" class="brand">
+        <!-- HEADER LOGO SLOT: Upload images/logo.png (auto-hides if missing) -->
+        <img src="images/logo.png" alt="Dusty Berms Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div>Dusty <span>Berms</span></div>
+      </a>
       <nav>
         <a href="#rides">Rides</a>
+        <a href="#gallery">Photos</a>
         <a href="#format">How It Works</a>
         <a href="#standings">Standings</a>
         <a href="#community">Community</a>
@@ -225,16 +303,18 @@
   </header>
 
   <main>
-    <!-- HERO -->
-    <div class="hero">
-      <div class="eyebrow">Saratoga Springs &bull; Eagle Mountain, UT</div>
-      <h1>Low-key rides, loose dirt, zero ego.</h1>
-      <p>
-        Dusty Berms Bicycle Club is a grassroots mountain bike crew hosting casual group rides, Strava-timed enduro sessions, and local trail charity drives across Utah County.
-      </p>
-      <div class="cta-row">
-        <a href="#rides" class="btn btn-primary">Upcoming Rides</a>
-        <a href="#standings" class="btn btn-secondary">Latest Standings</a>
+    <!-- HERO BANNER SLOT: Upload images/hero-banner.jpg -->
+    <div class="hero-banner">
+      <div class="hero">
+        <div class="eyebrow">Saratoga Springs &bull; Eagle Mountain, UT</div>
+        <h1>Low-key rides, loose dirt, zero ego.</h1>
+        <p>
+          Dusty Berms Bicycle Club is a grassroots mountain bike crew hosting casual group rides, Strava-timed enduro sessions, and local trail charity drives across Utah County.
+        </p>
+        <div class="cta-row">
+          <a href="#rides" class="btn btn-primary">Upcoming Rides</a>
+          <a href="#standings" class="btn btn-secondary">Latest Standings</a>
+        </div>
       </div>
     </div>
 
@@ -266,6 +346,46 @@
             <li><a href="#format" style="color:var(--accent);">Read Stage &amp; Safety Rules</a></li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- EVENT GALLERY SLOTS: Upload images/gallery-1.jpg, gallery-2.jpg, gallery-3.jpg -->
+    <section id="gallery">
+      <h2>From the Trails</h2>
+      <p class="section-sub">Scenes from Eagle Mountain group laps, TurkeyDuro stages, and trailhead drives.</p>
+      <div class="gallery-grid">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <div class="photo-placeholder">Upload <code>images/gallery-1.jpg</code></div>
+            <img src="images/gallery-1.jpg" alt="Dusty Berms riders gathered at Eagle Mountain trailhead" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="photo-caption">
+            <strong>TurkeyDuro Staging</strong>
+            Morning rollout before hitting the timed downhill segments.
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <div class="photo-placeholder">Upload <code>images/gallery-2.jpg</code></div>
+            <img src="images/gallery-2.jpg" alt="Rider railing a dusty berm on Cropduster trail" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="photo-caption">
+            <strong>Cropduster Singletrack</strong>
+            Loose Utah County dirt and fast corner exits.
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <div class="photo-placeholder">Upload <code>images/gallery-3.jpg</code></div>
+            <img src="images/gallery-3.jpg" alt="Custom 3D-printed TurkeyDuro medals and charity donations" onerror="this.style.display='none'" />
+          </div>
+          <figcaption class="photo-caption">
+            <strong>Podiums &amp; Charity Haul</strong>
+            Custom 3D-printed hardware plus trailhead diaper and food donations.
+          </figcaption>
+        </figure>
       </div>
     </section>
 

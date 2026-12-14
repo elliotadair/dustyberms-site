@@ -546,6 +546,48 @@
     }
 
     /* ==========================================================================
+       CLUB MERCH DUAL PHOTO PREVIEW (COMMUNITY & LOCAL PARTNERS SECTION)
+       ========================================================================== */
+    .merch-photo-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .merch-photo-grid.has-photos {
+      display: grid;
+    }
+
+    .merch-photo-grid.single-photo {
+      grid-template-columns: 1fr;
+    }
+
+    .merch-photo-wrap {
+      display: none;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: var(--border-thick);
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--sage-tint);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .merch-photo-wrap:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink-black);
+    }
+
+    .merch-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==========================================================================
        PAST RIDE FLYERS GRID (REVERSE 00n ORDER FROM images/ride-flyers/)
        ========================================================================== */
     .flyers-grid {
@@ -1002,6 +1044,38 @@
             Questions about upcoming rides or want to team up on a trail event? Reach out via <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>.
           </p>
         </article>
+
+        <article class="card">
+          <span class="badge">Club Merch &bull; $20</span>
+          <h3>DBBC &times; Utah Mountain Biking Tee</h3>
+          <div class="merch-photo-grid" id="merchPhotoGrid">
+            <div class="merch-photo-wrap" id="merchPhotoWrap1" title="Click to enlarge front/detail">
+              <img
+                id="merchPhotoImg1"
+                data-asset="images/merch-shirt-1.jpeg"
+                src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg"
+                alt="DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="merch-photo-wrap" id="merchPhotoWrap2" title="Click to enlarge view 2">
+              <img
+                id="merchPhotoImg2"
+                data-asset="images/merch-shirt-2.jpeg"
+                src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg"
+                alt="DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 2"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <p>
+            One-of-a-kind <strong>hand bleach-dyed</strong> 100% cotton tees featuring the <strong>Dusty Berms</strong> script logo and <strong>Utah Mountain Biking</strong> logo on the left chest.
+          </p>
+          <p style="margin-top:0.65rem;">
+            <strong>100% of profits</strong> go directly toward funding club rides, trailhead snacks, and community events. Grab one at a group ride or DM <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a> for available sizes.
+          </p>
+          <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed &bull; All Profits Fund Club Rides</div>
+        </article>
       </div>
     </section>
 
@@ -1180,6 +1254,56 @@
       }
 
       wrap.style.display = "none";
+    })();
+
+    // =========================================================================
+    // MERCH PHOTO SMART LOADER (images/merch-shirt-1 & merch-shirt-2)
+    // =========================================================================
+    (async function initMerchPhotos() {
+      const grid = document.getElementById("merchPhotosGrid");
+      if (!grid) return;
+
+      const slots = [
+        { base: "images/merch-shirt-1", wrapId: "merchPhotoWrap1", imgId: "merchPhotoImg1", label: "DBBC x Utah Mountain Biking Tee (1)" },
+        { base: "images/merch-shirt-2", wrapId: "merchPhotoWrap2", imgId: "merchPhotoImg2", label: "DBBC x Utah Mountain Biking Tee (2)" }
+      ];
+
+      let loadedCount = 0;
+
+      await Promise.all(
+        slots.map(async slot => {
+          const wrap = document.getElementById(slot.wrapId);
+          const img = document.getElementById(slot.imgId);
+          if (!wrap || !img) return;
+
+          const candidates = [
+            resolveAssetUrl(`${slot.base}.jpeg`),
+            getFallbackAssetUrl(`${slot.base}.jpeg`),
+            resolveAssetUrl(`${slot.base}.jpg`),
+            getFallbackAssetUrl(`${slot.base}.jpg`),
+            resolveAssetUrl(`${slot.base}.png`),
+            resolveAssetUrl(`${slot.base}.webp`)
+          ];
+
+          for (const candidate of candidates) {
+            const ok = await probeImageUrl(candidate);
+            if (ok) {
+              img.src = ok;
+              wrap.style.display = "block";
+              wrap.addEventListener("click", () => openLightbox(ok, slot.label));
+              loadedCount++;
+              return;
+            }
+          }
+        })
+      );
+
+      if (loadedCount > 0) {
+        grid.style.display = "grid";
+        if (loadedCount === 1) {
+          grid.style.gridTemplateColumns = "1fr";
+        }
+      }
     })();
 
     // =========================================================================
@@ -1425,6 +1549,60 @@
 
     loadPastRides();
     loadGallery();
+
+    // =========================================================================
+    // CLUB MERCH DUAL PHOTO LOADER (images/merch-shirt-1 & merch-shirt-2)
+    // =========================================================================
+    (async function loadMerchPhotos() {
+      const grid = document.getElementById("merchPhotoGrid");
+      if (!grid) return;
+
+      const slots = [
+        {
+          wrap: document.getElementById("merchPhotoWrap1"),
+          img: document.getElementById("merchPhotoImg1"),
+          base: "images/merch-shirt-1",
+          alt: "DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 1"
+        },
+        {
+          wrap: document.getElementById("merchPhotoWrap2"),
+          img: document.getElementById("merchPhotoImg2"),
+          base: "images/merch-shirt-2",
+          alt: "DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 2"
+        }
+      ];
+
+      const extensions = ["jpeg", "jpg", "png", "webp", "JPEG", "JPG", "PNG", "WEBP"];
+      let loadedCount = 0;
+
+      await Promise.all(
+        slots.map(async slot => {
+          if (!slot.wrap || !slot.img) return;
+          for (const ext of extensions) {
+            const relPath = `${slot.base}.${ext}`;
+            const candidates = [resolveAssetUrl(relPath), getFallbackAssetUrl(relPath)];
+            for (const url of candidates) {
+              const validUrl = await probeImageUrl(url);
+              if (validUrl) {
+                slot.img.src = validUrl;
+                slot.wrap.style.display = "block";
+                slot.wrap.addEventListener("click", () => openLightbox(validUrl, slot.alt));
+                loadedCount++;
+                return;
+              }
+            }
+          }
+          slot.wrap.style.display = "none";
+        })
+      );
+
+      if (loadedCount > 0) {
+        grid.classList.add("has-photos");
+        if (loadedCount === 1) {
+          grid.classList.add("single-photo");
+        }
+      }
+    })();
 
     // Load founder photo (supports founder.jpeg primary + fallback extensions)
     (async function loadFounderPhoto() {

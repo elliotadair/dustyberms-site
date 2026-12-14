@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dusty Berms Bicycle Club | Saratoga Springs & Eagle Mountain MTB</title>
+  <meta name="description" content="Grassroots mountain bike group rides, casual Strava-timed enduros, and local trail community in Saratoga Springs and Eagle Mountain, Utah." />
+  <style>
+    :root {
+      --bg: #141311;
+      --surface: #1f1d1a;
+      --surface-alt: #292622;
+      --text: #f3efe9;
+      --muted: #b5aca0;
+      --accent: #d96b27;
+      --accent-hover: #f07d36;
+      --gold: #e5b84b;
+      --border: #36322d;
+      --max-w: 980px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 19, 17, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 4.5rem 1.25rem 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      line-height: 1.12;
+      margin-bottom: 1.1rem;
+      max-width: 18ch;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 60ch;
+      margin-bottom: 1.85rem;
+    }
+    .cta-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    /* Sections */
+    section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+    .card ul { padding-left: 1.15rem; margin-top: 0.5rem; }
+    .card li { margin-bottom: 0.35rem; }
+
+    /* Leaderboard Table */
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    input[type="search"] {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      min-width: 240px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .rank-1 { color: var(--gold); font-weight: 700; }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">Dusty <span>Berms</span></a>
+      <nav>
+        <a href="#rides">Rides</a>
+        <a href="#format">How It Works</a>
+        <a href="#standings">Standings</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="eyebrow">Saratoga Springs &bull; Eagle Mountain, UT</div>
+      <h1>Low-key rides, loose dirt, zero ego.</h1>
+      <p>
+        Dusty Berms Bicycle Club is a grassroots mountain bike crew hosting casual group rides, Strava-timed enduro sessions, and local trail charity drives across Utah County.
+      </p>
+      <div class="cta-row">
+        <a href="#rides" class="btn btn-primary">Upcoming Rides</a>
+        <a href="#standings" class="btn btn-secondary">Latest Standings</a>
+      </div>
+    </div>
+
+    <!-- UPCOMING RIDES -->
+    <section id="rides">
+      <h2>Upcoming Rides &amp; Events</h2>
+      <p class="section-sub">No entry fees, no timing chips—just show up ready to pedal and support local causes.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Weekly Social</span>
+          <h3>Thursday Evening Trail Lap</h3>
+          <p><strong>Where:</strong> Eagle Mountain Trailhead (Hidden Hollow)</p>
+          <p><strong>When:</strong> Thursdays @ 6:00 PM</p>
+          <p style="margin-top:0.5rem;">Casual no-drop climb with party-pace descents down Cropduster and surrounding singletrack.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Signature Event</span>
+          <h3>Annual TurkeyDuro</h3>
+          <p><strong>Where:</strong> Eagle Mountain Singletrack</p>
+          <p><strong>When:</strong> Black Friday Morning</p>
+          <p style="margin-top:0.5rem;">4-stage self-paced enduro timed via public Strava segments. Custom 3D-printed medals and local food/diaper drive.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Join In</span>
+          <h3>Strava Club &amp; Waivers</h3>
+          <p>All timed runs pull automatically from public Strava activities recorded on event day.</p>
+          <ul>
+            <li><a href="https://www.strava.com" target="_blank" rel="noopener" style="color:var(--accent);">Join Dusty Berms on Strava</a></li>
+            <li><a href="#format" style="color:var(--accent);">Read Stage &amp; Safety Rules</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="format">
+      <h2>How Our Enduro Rides Work</h2>
+      <p class="section-sub">Grassroots rules to keep things fair, safe, and fun on open public trails.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Strava Segment Timing</h3>
+          <p>Ride the designated downhill stages in any order during the event window. Set your Strava activity visibility to <strong>Everyone</strong> so the leaderboard script can pull your stage times.</p>
+        </div>
+        <div class="card">
+          <h3>2. Open Trail Etiquette</h3>
+          <p>Trails remain open to hikers, equestrians, and other riders. Always yield right-of-way, call passes early, and never cut switchbacks.</p>
+        </div>
+        <div class="card">
+          <h3>3. Helmets &amp; Self-Sufficiency</h3>
+          <p>Helmets are mandatory on every ride. Bring enough water, a tube/plug kit, and layers—treat every club event like a self-supported backcountry ride.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STANDINGS TABLE -->
+    <section id="standings">
+      <h2>Recent Event Standings</h2>
+      <p class="section-sub">Cumulative stage times from our latest Strava-timed ride.</p>
+      <div class="table-controls">
+        <input type="search" id="riderSearch" placeholder="Filter by rider name..." aria-label="Filter by rider name" />
+        <span style="color:var(--muted); font-size:0.88rem;">Updated after each event</span>
+      </div>
+      <div class="table-wrap">
+        <table id="standingsTable">
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Rider</th>
+              <th>Category</th>
+              <th>Stages</th>
+              <th>Total Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rank-1">1</td>
+              <td>Sample Rider A</td>
+              <td>Open</td>
+              <td>4 / 4</td>
+              <td>14:22</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Sample Rider B</td>
+              <td>Open</td>
+              <td>4 / 4</td>
+              <td>14:49</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Sample Rider C</td>
+              <td>Open</td>
+              <td>4 / 4</td>
+              <td>15:11</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMMUNITY & PARTNERS -->
+    <section id="community" style="border-bottom:none;">
+      <h2>Community &amp; Local Partners</h2>
+      <p class="section-sub">Giving back to the trails and neighbors that make riding here possible.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Local Charity Drives</h3>
+          <p>Our events double as collection drives for Utah County families—gathering hundreds of diapers, canned goods, and community donations at the trailhead.</p>
+        </div>
+        <div class="card">
+          <h3>Local Gear &amp; Trail Supporters</h3>
+          <p>Shoutout to local mountain bike apparel makers like <strong>Torq MTB</strong> and everyone helping build, maintain, and respect Eagle Mountain and Saratoga Springs trails.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; <span id="year"></span> Dusty Berms Bicycle Club &bull; dustyberms.org</div>
+    <div>Built for Utah singletrack riders.</div>
+  </footer>
+
+  <script>
+    // Auto-update copyright year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Live search filter for standings table
+    const searchInput = document.getElementById("riderSearch");
+    const tableRows = document.querySelectorAll("#standingsTable tbody tr");
+
+    searchInput.addEventListener("input", function () {
+      const term = this.value.toLowerCase().trim();
+      tableRows.forEach(row => {
+        const riderName = row.children[1].textContent.toLowerCase();
+        row.style.display = riderName.includes(term) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

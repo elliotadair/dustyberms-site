@@ -809,11 +809,30 @@
     }
 
     @media (max-width: 640px) {
-      .hero {
-        padding: 3rem 1.25rem 3.25rem;
+      .nav-wrap {
+        padding: 0.4rem 0.9rem;
+        gap: 0.45rem;
+      }
+      .brand-monogram {
+        height: 34px;
+      }
+      .brand-fallback {
+        font-size: 0.95rem;
+        padding: 0.15rem 0.45rem;
       }
       nav {
-        gap: 0.85rem;
+        gap: 0.65rem;
+      }
+      nav a {
+        font-size: 0.76rem;
+        letter-spacing: 0.02em;
+        padding: 0.2rem 0.1rem;
+      }
+      .nav-hide-mobile {
+        display: none;
+      }
+      .hero {
+        padding: 2.5rem 1.25rem 3rem;
       }
     }
   </style>
@@ -834,8 +853,8 @@
         <span id="navFallback" class="brand-fallback">DBBC</span>
       </a>
       <nav aria-label="Primary Navigation">
-        <a href="#rides">Rides &amp; Events</a>
-        <a href="#community">Community &amp; Local Partners</a>
+        <a href="#rides">Rides<span class="nav-hide-mobile"> &amp; Events</span></a>
+        <a href="#community">Community<span class="nav-hide-mobile"> &amp; Local Partners</span></a>
         <a href="#who-we-are">Who We Are</a>
         <a href="#gallery">Gallery</a>
       </nav>

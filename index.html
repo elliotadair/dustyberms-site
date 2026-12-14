@@ -76,6 +76,7 @@
     .brand {
       display: inline-flex;
       align-items: center;
+      overflow: visible;
       text-decoration: none;
       transition: transform 0.15s ease;
     }
@@ -85,8 +86,10 @@
     }
 
     .brand-monogram {
-      height: 46px;
+      height: 48px;
       width: auto;
+      max-width: none;
+      object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
     }
@@ -166,13 +169,16 @@
 
     .hero-logo-wrap {
       width: 100%;
-      max-width: 660px;
+      max-width: 680px;
+      overflow: visible;
       margin-bottom: 1.35rem;
     }
 
     .hero-script-logo {
       width: 100%;
+      max-width: 100%;
       height: auto;
+      object-fit: contain;
       display: block;
       /* Seamlessly blends any white background in JPG/PNG straight into the sage page */
       mix-blend-mode: multiply;
@@ -474,6 +480,8 @@
     .sponsor-logo-img {
       height: 44px;
       width: auto;
+      max-width: 100%;
+      object-fit: contain;
       display: block;
     }
 
@@ -484,87 +492,6 @@
       font-weight: 800;
       text-transform: uppercase;
       color: var(--ink-black);
-    }
-
-    /* ==========================================================================
-       DYNAMIC GITHUB GALLERY (AUTO-LOADS FROM images/gallery/)
-       ========================================================================== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .gallery-tile {
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-hard);
-      overflow: hidden;
-      cursor: pointer;
-      aspect-ratio: 4 / 3;
-      position: relative;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .gallery-tile:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px var(--ink-black);
-    }
-
-    .gallery-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .gallery-tile:hover img {
-      transform: scale(1.03);
-    }
-
-    .gallery-empty-card {
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-hard);
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .gallery-empty-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-black);
-      letter-spacing: 0.02em;
-    }
-
-    .sponsor-logo-link {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 0.35rem;
-      padding: 0.45rem 0.65rem;
-      background-color: var(--white);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 7px;
-      text-decoration: none;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .sponsor-logo-link:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--ink-black);
-    }
-
-    .sponsor-logo-img {
-      max-height: 48px;
-      width: auto;
-      display: block;
     }
 
     /* ==========================================================================
@@ -628,6 +555,12 @@
       padding: 0.15rem 0.45rem;
       border-radius: 5px;
       font-weight: 700;
+    }
+
+    .gallery-diag {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
     }
 
     /* Lightbox Overlay */
@@ -706,8 +639,10 @@
     }
 
     .signoff-monogram {
-      height: 54px;
+      height: 64px;
       width: auto;
+      max-width: none;
+      object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
     }
@@ -742,149 +677,15 @@
     }
 
     .footer-logo {
-      height: 34px;
+      height: 64px;
       width: auto;
+      max-width: none;
+      object-fit: contain;
+      display: block;
       mix-blend-mode: multiply;
     }
 
     @media (max-width: 640px) {
-      .hero {
-        padding: 3rem 1.25rem 3.25rem;
-      }
-      nav {
-        gap: 0.85rem;
-      }
-      input[type="search"] {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- STICKY NAVIGATION WITH STACKED DBBC MONOGRAM MARK -->
-  <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
-        <img
-          src="images/logo.png"
-          alt="DBBC Monogram Logo"
-          class="brand-monogram"
-          onerror="this.style.display='none'; document.getElementById('navFallback').style.display='inline-block';"
-        />
-        <span id="navFallback" class="brand-fallback">DBBC</span>
-      </a>
-      <nav aria-label="Primary Navigation">
-        <a href="#rides">Rides</a>
-        <a href="#gallery">Trails &amp; Photos</a>
-        <a href="#format">How It Works</a>
-        <a href="#standings">Standings</a>
-        <a href="#community">Community</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO SECTION FEATURING YOUR ACTUAL SCRIPT LOGO FILE -->
-    <div class="hero-banner">
-      <div class="hero">
-        <div class="eyebrow">Hidden Hollow Trailhead &bull; Saratoga Springs &amp; Eagle Mountain, UT</div>
-
-        <div class="hero-logo-wrap">
-          <img
-            src="images/dusty_berms_script_logo.png"
-            alt="Dusty Berms Bicycle Club"
-            class="hero-script-logo"
-            onerror="this.onerror=null; this.src='images/hero-banner.jpg'; this.onerror=function(){this.style.display='none'; document.getElementById('heroTitleFallback').style.display='block';};"
-          />
-          <h1 id="heroTitleFallback" class="hero-title-fallback">Dusty Berms Bicycle Club</h1>
-        </div>
-
-        <p>
-          Dusty Berms is an enduro-focused MTB club built around good rides and good people. Whether you&rsquo;re building your skills or a seasoned enduro racer, DBBC is a place for you to have fun, build community, and be a positive force in the local MTB scene.
-        </p>
-
-        <div class="hero-pills">
-          <span class="sage-pill">Social Pace on Climbs</span>
-          <span class="sage-pill">Snacks + Drinks After</span>
-          <span class="sage-pill">No Egos &bull; Everyone&rsquo;s Welcome</span>
-        </div>
-
-        <div class="cta-row">
-          <a href="#rides" class="btn btn-primary">Upcoming Rides</a>
-          <a href="#standings" class="btn btn-secondary">Latest Standings</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- UPCOMING RIDES & EVENTS -->
-    <section id="rides">
-      <div class="section-header">
-        <span class="section-kicker">Hidden Hollow Trailhead &bull; Hidden Valley Pkwy</span>
-        <h2>Upcoming Rides &amp; Events</h2>
-        <p class="section-sub">Meet at Hidden Hollow Trailhead in Eagle Mountain. Arrive 15 minutes early before rollout—snacks and drinks at the trailhead after.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <span class="badge">Weekly Social</span>
-          <h3>Thursday Evening Trail Lap</h3>
-          <p><strong>Where:</strong> Hidden Hollow Trailhead (Hidden Valley Pkwy, Eagle Mountain)</p>
-          <p><strong>When:</strong> Thursdays @ 6:00 PM (Arrive 5:45 PM)</p>
-          <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
-          <div class="vibe-note">[Subject to change based on vibes / conditions]</div>
-        </article>
-
-        <article class="card">
-          <span class="badge">Signature Event</span>
-          <h3>Annual TurkeyDuro</h3>
-          <p><strong>Where:</strong> Eagle Mountain Singletrack</p>
-          <p><strong>When:</strong> Black Friday Morning</p>
-          <p style="margin-top:0.65rem;">4-stage self-paced enduro timed via public Strava segments. Custom 3D-printed medals plus a local Utah County food &amp; diaper charity drive.</p>
-          <div class="vibe-note">No entry fee &bull; Public Strava segments</div>
-        </article>
-
-        <article class="card">
-          <span class="badge">Join In</span>
-          <h3>Ride Drops &amp; Channels</h3>
-          <p>Stay plugged in for last-minute ride flyers, trail updates, and Strava club leaderboards:</p>
-          <ul class="channel-list">
-            <li>
-              <span class="channel-label">Instagram</span>
-              <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>
-            </li>
-            <li>
-              <span class="channel-label">Strava</span>
-              <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Bicycle Club</a>
-            </li>
-            <li>
-              <span class="channel-label">GroupMe</span>
-              <span style="color:var(--ink-black); font-weight:700;">DM @dustyberms for invite</span>
-            </li>
-            <li>
-              <span class="channel-label">TikTok</span>
-              <a href="https://www.tiktok.com/@_shmelliot" target="_blank" rel="noopener" class="ink-link">@_shmelliot</a>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- EAGLE MOUNTAIN TRAIL LOOPS & PHOTO GALLERY -->
-    <section id="gallery">
-      <div class="section-header">
-        <span class="section-kicker">Eagle Mountain Singletrack</span>
-        <h2>Signature Trail Loops &amp; Photos</h2>
-        <p class="section-sub">Classic DBBC routes from our ride series plus trailhead moments from Hidden Hollow.</p>
-      </div>
-      <div class="gallery-grid">
-        <figure class="photo-card">
-          <div class="photo-frame">
-            <div class="photo-placeholder">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-      @media (max-width: 640px) {
       .hero {
         padding: 3rem 1.25rem 3.25rem;
       }
@@ -920,7 +721,7 @@
     <!-- HERO SECTION FEATURING YOUR ACTUAL SCRIPT LOGO FILE -->
     <div class="hero-banner">
       <div class="hero">
-        <div class="eyebrow">Hidden Hollow Trailhead &bull; Saratoga Springs &amp; Eagle Mountain, UT</div>
+        <div class="eyebrow">Saratoga Springs &bull; Eagle Mountain, UT</div>
 
         <div class="hero-logo-wrap">
           <img
@@ -944,7 +745,7 @@
 
         <div class="cta-row">
           <a href="#rides" class="btn btn-primary">Upcoming Rides</a>
-          <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="btn btn-secondary">Join Strava Club</a>
+          <a href="#gallery" class="btn btn-secondary">Gallery</a>
         </div>
       </div>
     </div>
@@ -963,7 +764,7 @@
           <p><strong>Where:</strong> Hidden Hollow Trailhead (Hidden Valley Pkwy, Eagle Mountain)</p>
           <p><strong>When:</strong> Thursdays @ 6:00 PM (Arrive 5:45 PM)</p>
           <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
-          <div class="vibe-note">[Subject to change based on vibes / conditions]</div>
+          <div class="vibe-note">Social Pace on Climbs &bull; Snacks + Drinks After</div>
         </article>
 
         <article class="card">
@@ -1040,7 +841,7 @@
                 class="sponsor-logo-img"
                 onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';"
               />
-              <span id="umbFallback" class="sponsor-name" style="display:none;">Utah Mountain Biking &rarr;</span>
+              <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
             </a>
           </div>
           <p style="margin-top:0.9rem;">
@@ -1100,11 +901,18 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // =========================================================================
-    // AUTO-LOAD GALLERY PHOTOS FROM GITHUB SUBFOLDER: images/gallery/
+    // HYBRID GALLERY LOADER: LOCAL FILENAMES + GITHUB API FALLBACK (images/gallery/)
     // =========================================================================
     const GITHUB_OWNER = "elliotadair";
     const GITHUB_REPO = "dustyberms-site";
     const GALLERY_PATH = "images/gallery";
+
+    // Optional explicit filenames in images/gallery/ (works even if GitHub repo is Private or API rate-limited)
+    const LOCAL_GALLERY_FILES = [
+      "gallery-1.jpg",
+      "gallery-2.jpg",
+      "gallery-3.jpg"
+    ];
 
     const galleryContainer = document.getElementById("galleryContainer");
     const lightbox = document.getElementById("photoLightbox");
@@ -1132,68 +940,103 @@
       }
     });
 
-    async function loadGalleryFromGitHub() {
-      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GALLERY_PATH}`;
-      const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
+    function probeLocalImage(filename) {
+      return new Promise(resolve => {
+        const localSrc = `${GALLERY_PATH}/${encodeURIComponent(filename)}`;
+        const testImg = new Image();
+        testImg.onload = () => resolve({ name: filename, src: localSrc, fallbackSrc: null });
+        testImg.onerror = () => resolve(null);
+        testImg.src = localSrc;
+      });
+    }
 
+    function renderGalleryCards(items) {
+      const grid = document.createElement("div");
+      grid.className = "gallery-grid";
+
+      items.forEach(item => {
+        const cleanAlt = item.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+        const card = document.createElement("figure");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <div class="photo-frame">
+            <img src="${item.src}" alt="${cleanAlt}" loading="lazy" />
+          </div>
+        `;
+
+        const imgEl = card.querySelector("img");
+        imgEl.onerror = function () {
+          if (item.fallbackSrc && this.src !== item.fallbackSrc) {
+            this.src = item.fallbackSrc;
+          } else {
+            card.remove();
+          }
+        };
+
+        card.addEventListener("click", () => openLightbox(imgEl.src, cleanAlt));
+        grid.appendChild(card);
+      });
+
+      galleryContainer.innerHTML = "";
+      galleryContainer.appendChild(grid);
+    }
+
+    async function loadGallery() {
+      const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
+      const mergedMap = new Map();
+      let apiDiagnostic = "";
+
+      // 1. Check any explicit filenames in LOCAL_GALLERY_FILES directly from Cloudflare Pages
+      const localChecks = await Promise.all(
+        LOCAL_GALLERY_FILES.filter(name => imagePattern.test(name)).map(probeLocalImage)
+      );
+      localChecks.filter(Boolean).forEach(item => {
+        mergedMap.set(item.name.toLowerCase(), item);
+      });
+
+      // 2. Also query GitHub Contents API to pick up any other uploaded filenames automatically
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GALLERY_PATH}`;
       try {
         const response = await fetch(apiUrl);
         if (!response.ok) {
-          throw new Error(`GitHub folder not found (${response.status})`);
+          apiDiagnostic = response.status === 404
+            ? `GitHub folder "${GALLERY_PATH}/" was not found or repo "${GITHUB_OWNER}/${GITHUB_REPO}" is set to Private.`
+            : `GitHub API returned status ${response.status} (rate limit or network restriction).`;
+        } else {
+          const files = await response.json();
+          if (Array.isArray(files)) {
+            files
+              .filter(file => file.type === "file" && imagePattern.test(file.name))
+              .forEach(file => {
+                const key = file.name.toLowerCase();
+                if (!mergedMap.has(key)) {
+                  mergedMap.set(key, {
+                    name: file.name,
+                    src: `${GALLERY_PATH}/${encodeURIComponent(file.name)}`,
+                    fallbackSrc: file.download_url || null
+                  });
+                }
+              });
+          }
         }
-
-        const files = await response.json();
-        const images = Array.isArray(files)
-          ? files.filter(file => file.type === "file" && imagePattern.test(file.name))
-          : [];
-
-        if (images.length === 0) {
-          galleryContainer.innerHTML = `
-            <div class="gallery-empty">
-              No photos in <code>${GALLERY_PATH}/</code> yet. Drop any <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> files into <code>${GALLERY_PATH}/</code> on GitHub and they will show up here automatically.
-            </div>
-          `;
-          return;
-        }
-
-        const grid = document.createElement("div");
-        grid.className = "gallery-grid";
-
-        images.forEach(file => {
-          const localSrc = `${GALLERY_PATH}/${encodeURIComponent(file.name)}`;
-          const cleanAlt = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
-
-          const card = document.createElement("figure");
-          card.className = "photo-card";
-          card.innerHTML = `
-            <div class="photo-frame">
-              <img src="${localSrc}" alt="${cleanAlt}" loading="lazy" />
-            </div>
-          `;
-
-          const imgEl = card.querySelector("img");
-          imgEl.onerror = function () {
-            if (file.download_url && this.src !== file.download_url) {
-              this.src = file.download_url;
-            }
-          };
-
-          card.addEventListener("click", () => openLightbox(imgEl.src, cleanAlt));
-          grid.appendChild(card);
-        });
-
-        galleryContainer.innerHTML = "";
-        galleryContainer.appendChild(grid);
       } catch (err) {
+        apiDiagnostic = "Could not reach GitHub API from browser (offline or blocked).";
+      }
+
+      const finalItems = Array.from(mergedMap.values());
+      if (finalItems.length > 0) {
+        renderGalleryCards(finalItems);
+      } else {
         galleryContainer.innerHTML = `
           <div class="gallery-empty">
-            Create a folder at <code>${GALLERY_PATH}/</code> in your public GitHub repo (<code>${GITHUB_OWNER}/${GITHUB_REPO}</code>) and upload photos there—they will automatically appear in this gallery.
+            No photos found in <code>${GALLERY_PATH}/</code> yet. Upload <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> images to <code>${GALLERY_PATH}/</code> in <code>${GITHUB_OWNER}/${GITHUB_REPO}</code> (make sure the repo is Public, or list your filenames inside <code>LOCAL_GALLERY_FILES</code> in <code>index.html</code>).
+            ${apiDiagnostic ? `<div class="gallery-diag">Status: ${apiDiagnostic}</div>` : ""}
           </div>
         `;
       }
     }
 
-    loadGalleryFromGitHub();
+    loadGallery();
   </script>
 </body>
 </html>

@@ -452,10 +452,90 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.45rem;
     }
 
-    .sponsor-name {
+    .sponsor-logo-link {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--white);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sponsor-logo-link:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink-black);
+    }
+
+    .sponsor-logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .sponsor-name-fallback {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    /* ==========================================================================
+       DYNAMIC GITHUB GALLERY (AUTO-LOADS FROM images/gallery/)
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-tile {
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .gallery-tile:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink-black);
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-tile:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-empty-card {
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-hard);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .gallery-empty-card h3 {
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 800;
@@ -464,13 +544,36 @@
       letter-spacing: 0.02em;
     }
 
+    .sponsor-logo-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0.35rem;
+      padding: 0.45rem 0.65rem;
+      background-color: var(--white);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 7px;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .sponsor-logo-link:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink-black);
+    }
+
+    .sponsor-logo-img {
+      max-height: 48px;
+      width: auto;
+      display: block;
+    }
+
     /* ==========================================================================
-       TRAIL LOOPS & PHOTO GALLERY (4:3 SLOTS)
+       DYNAMIC GALLERY GRID & LIGHTBOX (AUTO-LOADED FROM images/gallery/)
        ========================================================================== */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.35rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
     }
 
     .photo-card {
@@ -479,21 +582,23 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-hard);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .photo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink-black);
     }
 
     .photo-frame {
       position: relative;
       aspect-ratio: 4 / 3;
       background-color: var(--sage-tint);
-      border-bottom: var(--border-thick);
       overflow: hidden;
     }
 
     .photo-frame img {
-      position: relative;
-      z-index: 2;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -502,177 +607,83 @@
     }
 
     .photo-card:hover .photo-frame img {
-      transform: scale(1.03);
+      transform: scale(1.04);
     }
 
-    .photo-placeholder {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.25rem;
-      gap: 0.5rem;
-      color: var(--ink-muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-
-    .photo-placeholder svg {
-      color: var(--ink-black);
-    }
-
-    .photo-placeholder code {
-      color: var(--ink-black);
+    .gallery-empty {
       background-color: var(--white);
-      border: 1.5px solid var(--ink-black);
-      padding: 0.18rem 0.5rem;
-      border-radius: 5px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .photo-caption {
-      padding: 1rem 1.15rem;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-
-    .photo-caption strong {
-      display: block;
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--ink-black);
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 0.2rem;
-    }
-
-    /* ==========================================================================
-       LEADERBOARD TABLE & SEARCH FILTER
-       ========================================================================== */
-    .table-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
-
-    input[type="search"] {
-      background-color: var(--white);
-      border: var(--border-thick);
-      color: var(--ink-black);
-      padding: 0.65rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      min-width: 260px;
-      font-family: inherit;
-      box-shadow: 2px 2px 0px var(--ink-black);
-    }
-
-    input[type="search"]::placeholder {
-      color: var(--ink-muted);
-    }
-
-    input[type="search"]:focus {
-      outline: none;
-      background-color: var(--sage-tint);
-    }
-
-    .table-status {
-      color: var(--ink-black);
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
       border: var(--border-thick);
       border-radius: var(--radius);
-      background-color: var(--white);
       box-shadow: var(--shadow-hard);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-    }
-
-    th,
-    td {
-      padding: 0.85rem 1.1rem;
-      text-align: left;
-      border-bottom: 1.5px solid var(--ink-black);
-    }
-
-    th {
-      background-color: var(--sage-tint);
-      font-family: var(--font-display);
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-black);
-      border-bottom: var(--border-thick);
-    }
-
-    tbody tr {
-      transition: background-color 0.12s ease;
-    }
-
-    tbody tr:hover {
-      background-color: var(--sage-tint);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .rank-1-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 28px;
-      padding: 0 0.45rem;
-      border-radius: 6px;
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: 1.5px solid var(--ink-black);
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
-    .rank-standard {
-      color: var(--ink-black);
-      font-weight: 700;
-      padding-left: 0.5rem;
-    }
-
-    .rider-name {
-      color: var(--ink-black);
-      font-weight: 700;
-    }
-
-    .time-cell {
-      font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      color: var(--ink-black);
-    }
-
-    .no-results-row td {
+      padding: 2rem 1.5rem;
       text-align: center;
       color: var(--ink-muted);
-      font-weight: 600;
-      padding: 1.5rem;
+      font-weight: 500;
+    }
+
+    .gallery-empty code {
+      color: var(--ink-black);
+      background-color: var(--sage-tint);
+      border: 1.5px solid var(--ink-black);
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    /* Lightbox Overlay */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(17, 19, 17, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      padding: 0.5rem;
+      box-shadow: 6px 6px 0px var(--ink-black);
+    }
+
+    .lightbox-inner img {
+      max-width: 88vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: var(--border-thick);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0px var(--ink-black);
     }
 
     /* ==========================================================================
@@ -843,7 +854,7 @@
             </li>
             <li>
               <span class="channel-label">Strava</span>
-              <a href="https://www.strava.com" target="_blank" rel="noopener" class="ink-link">Elliot Adair / DBBC</a>
+              <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Bicycle Club</a>
             </li>
             <li>
               <span class="channel-label">GroupMe</span>
@@ -873,147 +884,132 @@
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                 <circle cx="8.5" cy="8.5" r="1.5"></circle>
                 <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span>Add trailhead photo:</span>
-              <code>images/gallery-1.jpg</code>
-            </div>
-            <img src="images/gallery-1.jpg" alt="Flintstone and Fistful of Dollars trail loop rollout" onerror="this.style.display='none'" />
-          </div>
-          <figcaption class="photo-caption">
-            <strong>Flintstone &amp; Deadwood Loop</strong>
-            Flintstone &bull; Fistful of Dollars / Eastwood &amp; Deadwood &bull; Mormon Cricket / Given to Fly.
-          </figcaption>
-        </figure>
+      @media (max-width: 640px) {
+      .hero {
+        padding: 3rem 1.25rem 3.25rem;
+      }
+      nav {
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
 
-        <figure class="photo-card">
-          <div class="photo-frame">
-            <div class="photo-placeholder">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span>Add singletrack photo:</span>
-              <code>images/gallery-2.jpg</code>
-            </div>
-            <img src="images/gallery-2.jpg" alt="Creed, Ahab, and Backspacer singletrack descent" onerror="this.style.display='none'" />
-          </div>
-          <figcaption class="photo-caption">
-            <strong>Creed &amp; Backspacer</strong>
-            Creed &bull; Ahab + Brass Monkey &bull; Janky Doodle &bull; Backspacer / Launch Pad + Space Dust.
-          </figcaption>
-        </figure>
+  <!-- STICKY NAVIGATION WITH STACKED DBBC MONOGRAM MARK -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
+        <img
+          src="images/logo.png"
+          alt="DBBC Monogram Logo"
+          class="brand-monogram"
+          onerror="this.style.display='none'; document.getElementById('navFallback').style.display='inline-block';"
+        />
+        <span id="navFallback" class="brand-fallback">DBBC</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#rides">Rides</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+  </header>
 
-        <figure class="photo-card">
-          <div class="photo-frame">
-            <div class="photo-placeholder">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span>Add TurkeyDuro photo:</span>
-              <code>images/gallery-3.jpg</code>
-            </div>
-            <img src="images/gallery-3.jpg" alt="Big Thunder, Ridgeline, and TurkeyDuro charity drive" onerror="this.style.display='none'" />
-          </div>
-          <figcaption class="photo-caption">
-            <strong>Ridgeline &amp; TurkeyDuro</strong>
-            Big Thunder + Ridgeline &bull; Stairway to Heaven + Headup, plus custom 3D-printed medals.
-          </figcaption>
-        </figure>
+  <main>
+    <!-- HERO SECTION FEATURING YOUR ACTUAL SCRIPT LOGO FILE -->
+    <div class="hero-banner">
+      <div class="hero">
+        <div class="eyebrow">Hidden Hollow Trailhead &bull; Saratoga Springs &amp; Eagle Mountain, UT</div>
+
+        <div class="hero-logo-wrap">
+          <img
+            src="images/dusty_berms_script_logo.png"
+            alt="Dusty Berms Bicycle Club"
+            class="hero-script-logo"
+            onerror="this.onerror=null; this.src='images/hero-banner.jpg'; this.onerror=function(){this.style.display='none'; document.getElementById('heroTitleFallback').style.display='block';};"
+          />
+          <h1 id="heroTitleFallback" class="hero-title-fallback">Dusty Berms Bicycle Club</h1>
+        </div>
+
+        <p>
+          Dusty Berms is an enduro-focused MTB club built around good rides and good people. Whether you&rsquo;re building your skills or a seasoned enduro racer, DBBC is a place for you to have fun, build community, and be a positive force in the local MTB scene.
+        </p>
+
+        <div class="hero-pills">
+          <span class="sage-pill">Social Pace on Climbs</span>
+          <span class="sage-pill">Snacks + Drinks After</span>
+          <span class="sage-pill">No Egos &bull; Everyone&rsquo;s Welcome</span>
+        </div>
+
+        <div class="cta-row">
+          <a href="#rides" class="btn btn-primary">Upcoming Rides</a>
+          <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="btn btn-secondary">Join Strava Club</a>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <!-- HOW OUR ENDURO RIDES WORK -->
-    <section id="format">
+    <!-- UPCOMING RIDES & EVENTS -->
+    <section id="rides">
       <div class="section-header">
-        <span class="section-kicker">Club Code &amp; Format</span>
-        <h2>How Our Enduro Rides Work</h2>
-        <p class="section-sub">Simple rules to keep group laps and enduro sessions safe, welcoming, and fun on public trails.</p>
+        <span class="section-kicker">Hidden Hollow Trailhead &bull; Hidden Valley Pkwy</span>
+        <h2>Upcoming Rides &amp; Events</h2>
+        <p class="section-sub">Meet at Hidden Hollow Trailhead in Eagle Mountain. Arrive 15 minutes early before rollout—snacks and drinks at the trailhead after.</p>
       </div>
       <div class="grid">
         <article class="card">
-          <span class="badge">Rule 01</span>
-          <h3>Strava Segment Timing</h3>
-          <p>For enduro events like TurkeyDuro, ride the designated downhill stages during the event window with your Strava activity set to <strong>Everyone</strong> so the leaderboard script pulls your stage times.</p>
+          <span class="badge">Weekly Social</span>
+          <h3>Thursday Evening Trail Lap</h3>
+          <p><strong>Where:</strong> Hidden Hollow Trailhead (Hidden Valley Pkwy, Eagle Mountain)</p>
+          <p><strong>When:</strong> Thursdays @ 6:00 PM (Arrive 5:45 PM)</p>
+          <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
+          <div class="vibe-note">[Subject to change based on vibes / conditions]</div>
         </article>
 
         <article class="card">
-          <span class="badge">Rule 02</span>
-          <h3>Open Trail Etiquette</h3>
-          <p>Trails stay open to hikers, equestrians, and other riders. Always yield right-of-way, call passes early, climb at a social no-drop pace, and never cut berms.</p>
+          <span class="badge">Signature Event</span>
+          <h3>Annual TurkeyDuro</h3>
+          <p><strong>Where:</strong> Eagle Mountain Singletrack</p>
+          <p><strong>When:</strong> Black Friday Morning</p>
+          <p style="margin-top:0.65rem;">4-stage self-paced enduro timed via public Strava segments. Custom 3D-printed medals plus a local Utah County food &amp; diaper charity drive.</p>
+          <div class="vibe-note">No entry fee &bull; Public Strava segments</div>
         </article>
 
         <article class="card">
-          <span class="badge">Rule 03</span>
-          <h3>Helmets &amp; Self-Sufficiency</h3>
-          <p>Helmets are mandatory on every ride. Bring plenty of water, a tube/plug kit, and layers—treat every club event like a self-supported backcountry ride.</p>
+          <span class="badge">Join In</span>
+          <h3>Ride Drops &amp; Channels</h3>
+          <p>Stay plugged in for last-minute ride flyers, trail updates, and Strava club leaderboards:</p>
+          <ul class="channel-list">
+            <li>
+              <span class="channel-label">Instagram</span>
+              <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>
+            </li>
+            <li>
+              <span class="channel-label">Strava</span>
+              <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Bicycle Club</a>
+            </li>
+            <li>
+              <span class="channel-label">GroupMe</span>
+              <span style="color:var(--ink-black); font-weight:700;">DM @dustyberms for invite</span>
+            </li>
+            <li>
+              <span class="channel-label">TikTok</span>
+              <a href="https://www.tiktok.com/@_shmelliot" target="_blank" rel="noopener" class="ink-link">@_shmelliot</a>
+            </li>
+          </ul>
         </article>
       </div>
     </section>
 
-    <!-- RECENT EVENT STANDINGS -->
-    <section id="standings">
+    <!-- DYNAMIC PHOTO GALLERY (AUTO-POPULATED FROM images/gallery/) -->
+    <section id="gallery">
       <div class="section-header">
-        <span class="section-kicker">Strava Segment Results</span>
-        <h2>Recent Event Standings</h2>
-        <p class="section-sub">Cumulative stage times from our latest Strava-timed enduro.</p>
+        <span class="section-kicker">Eagle Mountain &amp; Saratoga Springs</span>
+        <h2>Gallery</h2>
+        <p class="section-sub">Trailhead rollouts, dusty berms, flyers, and post-ride hangs from the crew. Click any photo to enlarge.</p>
       </div>
-      <div class="table-controls">
-        <input
-          type="search"
-          id="riderSearch"
-          placeholder="Filter by rider name..."
-          aria-label="Filter by rider name"
-        />
-        <span class="table-status" id="riderCount">Showing 4 riders &bull; Updated after each event</span>
-      </div>
-      <div class="table-wrap">
-        <table id="standingsTable">
-          <thead>
-            <tr>
-              <th>Pos</th>
-              <th>Rider</th>
-              <th>Category</th>
-              <th>Stages</th>
-              <th>Total Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="rider-row">
-              <td><span class="rank-1-badge">1</span></td>
-              <td class="rider-name">Sample Rider A</td>
-              <td>Open</td>
-              <td>4 / 4</td>
-              <td class="time-cell">14:22</td>
-            </tr>
-            <tr class="rider-row">
-              <td><span class="rank-standard">2</span></td>
-              <td class="rider-name">Sample Rider B</td>
-              <td>Open</td>
-              <td>4 / 4</td>
-              <td class="time-cell">14:49</td>
-            </tr>
-            <tr class="rider-row">
-              <td><span class="rank-standard">3</span></td>
-              <td class="rider-name">Sample Rider C</td>
-              <td>Open</td>
-              <td>4 / 4</td>
-              <td class="time-cell">15:11</td>
-            </tr>
-            <tr class="rider-row">
-              <td><span class="rank-standard">4</span></td>
-              <td class="rider-name">Sample Rider D</td>
-              <td>Hardtail</td>
-              <td>4 / 4</td>
-              <td class="time-cell">15:38</td>
-            </tr>
-            <tr id="noResultsRow" class="no-results-row" style="display:none;">
-              <td colspan="5">No riders match that search filter.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div id="galleryContainer">
+        <div class="gallery-empty" id="galleryStatus">Loading trail photos from <code>images/gallery/</code>...</div>
       </div>
     </section>
 
@@ -1026,15 +1022,29 @@
       </div>
       <div class="grid">
         <article class="card">
-          <span class="badge">Sponsors &amp; Apparel</span>
+          <span class="badge">Club Sponsor</span>
           <h3>Supporting Utah Trails</h3>
-          <p>We&rsquo;re stoked to partner with local riders and businesses who keep the Utah County MTB scene thriving.</p>
+          <p>We&rsquo;re stoked to partner with local riders and trail resources who keep the Utah mountain biking community thriving.</p>
           <div class="sponsor-callout">
             <span class="sponsor-kicker">Sponsored By</span>
-            <div class="sponsor-name">Utah Mountain Biking</div>
+            <a
+              href="https://utahmountainbiking.com/"
+              target="_blank"
+              rel="noopener"
+              class="sponsor-logo-link"
+              aria-label="Utah Mountain Biking Website"
+            >
+              <img
+                src="images/utah_mountain_biking.png"
+                alt="Utah Mountain Biking"
+                class="sponsor-logo-img"
+                onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';"
+              />
+              <span id="umbFallback" class="sponsor-name" style="display:none;">Utah Mountain Biking &rarr;</span>
+            </a>
           </div>
           <p style="margin-top:0.9rem;">
-            Shoutout to local MTB apparel crew <strong>Torq MTB</strong> for supporting grassroots rides and trail days.
+            Check out trail maps, conditions, and ride guides at <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="ink-link">utahmountainbiking.com</a> or join our <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Bicycle Club</a> on Strava.
           </p>
         </article>
 
@@ -1043,12 +1053,20 @@
           <h3>Local Charity Drives</h3>
           <p>Our events double as collection drives for Utah County families—gathering hundreds of diapers, canned goods, and community donations right at the trailhead.</p>
           <p style="margin-top:0.75rem;">
-            Questions about upcoming rides or want to team up on a trail event? Reach out to <strong>Elliot</strong> via <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>.
+            Questions about upcoming rides or want to team up on a trail event? Reach out via <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>.
           </p>
         </article>
       </div>
     </section>
   </main>
+
+  <!-- LIGHTBOX FOR GALLERY PHOTOS -->
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged trail photo">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+      <img src="" alt="Enlarged Dusty Berms gallery photo" id="lightboxImg" />
+    </div>
+  </div>
 
   <!-- CLOSING BANNER WITH ACTUAL DBBC MONOGRAM LOGO -->
   <div class="signoff-banner">
@@ -1081,26 +1099,101 @@
     // Auto-update copyright year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Live search filter for standings table
-    const searchInput = document.getElementById("riderSearch");
-    const riderRows = Array.from(document.querySelectorAll("#standingsTable tbody tr.rider-row"));
-    const noResultsRow = document.getElementById("noResultsRow");
-    const riderCount = document.getElementById("riderCount");
+    // =========================================================================
+    // AUTO-LOAD GALLERY PHOTOS FROM GITHUB SUBFOLDER: images/gallery/
+    // =========================================================================
+    const GITHUB_OWNER = "elliotadair";
+    const GITHUB_REPO = "dustyberms-site";
+    const GALLERY_PATH = "images/gallery";
 
-    searchInput.addEventListener("input", function () {
-      const term = this.value.toLowerCase().trim();
-      let visibleCount = 0;
+    const galleryContainer = document.getElementById("galleryContainer");
+    const lightbox = document.getElementById("photoLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
 
-      riderRows.forEach(row => {
-        const riderName = row.querySelector(".rider-name").textContent.toLowerCase();
-        const isMatch = riderName.includes(term);
-        row.style.display = isMatch ? "" : "none";
-        if (isMatch) visibleCount++;
-      });
+    function openLightbox(src, altText) {
+      lightboxImg.src = src;
+      lightboxImg.alt = altText || "Dusty Berms trail photo";
+      lightbox.classList.add("open");
+    }
 
-      noResultsRow.style.display = visibleCount === 0 ? "" : "none";
-      riderCount.textContent = `Showing ${visibleCount} of ${riderRows.length} riders • Updated after each event`;
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+
+    async function loadGalleryFromGitHub() {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GALLERY_PATH}`;
+      const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
+
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+          throw new Error(`GitHub folder not found (${response.status})`);
+        }
+
+        const files = await response.json();
+        const images = Array.isArray(files)
+          ? files.filter(file => file.type === "file" && imagePattern.test(file.name))
+          : [];
+
+        if (images.length === 0) {
+          galleryContainer.innerHTML = `
+            <div class="gallery-empty">
+              No photos in <code>${GALLERY_PATH}/</code> yet. Drop any <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> files into <code>${GALLERY_PATH}/</code> on GitHub and they will show up here automatically.
+            </div>
+          `;
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "gallery-grid";
+
+        images.forEach(file => {
+          const localSrc = `${GALLERY_PATH}/${encodeURIComponent(file.name)}`;
+          const cleanAlt = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+
+          const card = document.createElement("figure");
+          card.className = "photo-card";
+          card.innerHTML = `
+            <div class="photo-frame">
+              <img src="${localSrc}" alt="${cleanAlt}" loading="lazy" />
+            </div>
+          `;
+
+          const imgEl = card.querySelector("img");
+          imgEl.onerror = function () {
+            if (file.download_url && this.src !== file.download_url) {
+              this.src = file.download_url;
+            }
+          };
+
+          card.addEventListener("click", () => openLightbox(imgEl.src, cleanAlt));
+          grid.appendChild(card);
+        });
+
+        galleryContainer.innerHTML = "";
+        galleryContainer.appendChild(grid);
+      } catch (err) {
+        galleryContainer.innerHTML = `
+          <div class="gallery-empty">
+            Create a folder at <code>${GALLERY_PATH}/</code> in your public GitHub repo (<code>${GITHUB_OWNER}/${GITHUB_REPO}</code>) and upload photos there—they will automatically appear in this gallery.
+          </div>
+        `;
+      }
+    }
+
+    loadGalleryFromGitHub();
   </script>
 </body>
 </html>

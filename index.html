@@ -258,6 +258,76 @@
     }
 
     /* ==========================================================================
+       TOP CHANNELS & RIDE DROPS BAND (BELOW HERO, ABOVE RIDES & EVENTS)
+       ========================================================================== */
+    .channels-band {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem;
+      border-bottom: var(--border-thick);
+    }
+
+    .channels-card {
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .channels-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .channels-card-top h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .channels-card-top p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .channel-pill-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      background-color: var(--sage-tint);
+      border: var(--border-thick);
+      border-radius: 8px;
+      box-shadow: 2px 2px 0px var(--ink-black);
+      text-decoration: none;
+      color: var(--ink-black);
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+
+    .channel-pill-link:hover {
+      background-color: var(--white);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink-black);
+    }
+
+    .channel-pill-link .channel-value {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--red-rock);
+    }
+
+    /* ==========================================================================
        SECTIONS & TYPOGRAPHY
        ========================================================================== */
     section {
@@ -323,6 +393,45 @@
       color: var(--ink-black);
       font-size: 0.96rem;
       font-weight: 500;
+    }
+
+    /* ==========================================================================
+       TRAIL LEVEL & GEAR CHECKLIST CALLOUT BANNER
+       ========================================================================== */
+    .ride-checklist-bar {
+      margin-top: 1.35rem;
+      background-color: var(--sage-tint);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .checklist-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--red-rock);
+      margin-bottom: 0.2rem;
+    }
+
+    .checklist-item span {
+      font-size: 0.9rem;
+      color: var(--ink-black);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .flyers-toggle-row {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: flex-start;
     }
 
     /* ==========================================================================
@@ -1074,6 +1183,33 @@
       </div>
     </div>
 
+    <!-- RIDE DROPS & CHANNELS (PROMINENT TOP BOX BELOW HERO) -->
+    <div class="channels-band" id="channels">
+      <article class="channels-card">
+        <div class="channels-card-top">
+          <div>
+            <span class="badge" style="margin-bottom:0.5rem;">Join In</span>
+            <h2>Ride Drops &amp; Channels</h2>
+            <p>Stay plugged in for ride flyers, last-minute trail updates, and Strava club leaderboards:</p>
+          </div>
+        </div>
+        <div class="channels-grid">
+          <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="channel-pill-link">
+            <span class="channel-label">Instagram</span>
+            <span class="channel-value">@dustyberms &rarr;</span>
+          </a>
+          <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="channel-pill-link">
+            <span class="channel-label">Strava</span>
+            <span class="channel-value">Dusty Berms Club &rarr;</span>
+          </a>
+          <a id="groupmeInviteLink" href="https://groupme.com/join_group/118223591/OW63mwVD" target="_blank" rel="noopener" class="channel-pill-link">
+            <span class="channel-label">GroupMe</span>
+            <span class="channel-value">Join Club Chat &rarr;</span>
+          </a>
+        </div>
+      </article>
+    </div>
+
     <!-- RIDES & EVENTS -->
     <section id="rides">
       <div class="section-header">
@@ -1086,7 +1222,7 @@
           <span class="badge">Wasatch Singletrack</span>
           <h3>Enduro-Style Group Rides</h3>
           <p><strong>Where:</strong> Utah, Salt Lake, &amp; Summit Counties</p>
-          <p><strong>When:</strong> 2&ndash;3 rides a month &mdash; check Instagram or GroupMe for each ride&rsquo;s flyer &amp; rollout time</p>
+          <p><strong>When:</strong> 2&ndash;3 rides a month, check Instagram or GroupMe for each ride&rsquo;s flyer &amp; rollout time</p>
           <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
           <div class="vibe-note">Social Pace on Climbs &bull; Snacks + Drinks After</div>
         </article>
@@ -1095,7 +1231,7 @@
           <span class="badge">Monthly Async Race</span>
           <h3>Monthly EaMo Segment Race</h3>
           <p><strong>Where:</strong> Featured Eagle Mountain Trail Segment</p>
-          <p><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month&mdash;plus one monthly group ride will hit that exact segment together.</p>
+          <p><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month, plus one monthly group ride will hit that exact segment together.</p>
           <p style="margin-top:0.65rem;">
             To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.
           </p>
@@ -1123,40 +1259,35 @@
         <article class="card">
           <span class="badge">Special Events &amp; Road Trips</span>
           <h3>Charity Enduros &amp; Destination Rides</h3>
-          <p><strong>Charity Enduros:</strong> A couple of self-paced, multi-stage charity enduros each year (including our annual TurkeyDuro) supporting the <strong>Utah Food Bank</strong>.</p>
+          <p><strong>Charity Enduros:</strong> A couple of self-paced, multi-stage charity enduros each year (including our annual TurkeyDuro) supporting <strong>local charities and food banks</strong>.</p>
           <p style="margin-top:0.65rem;"><strong>Club Road Trips:</strong> On-location destination rides in spots like <strong>Moab</strong>, <strong>St. George</strong>, and <strong>Richfield</strong>.</p>
           <div class="vibe-note">Stay tuned for future events</div>
         </article>
-
-        <article class="card">
-          <span class="badge">Join In</span>
-          <h3>Ride Drops &amp; Channels</h3>
-          <p>Stay plugged in for last-minute ride flyers, trail updates, and Strava club leaderboards:</p>
-          <ul class="channel-list">
-            <li>
-              <span class="channel-label">Instagram</span>
-              <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>
-            </li>
-            <li>
-              <span class="channel-label">Strava</span>
-              <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Bicycle Club</a>
-            </li>
-            <li>
-              <span class="channel-label">GroupMe</span>
-              <span style="color:var(--ink-black); font-weight:700;">DM @dustyberms for invite</span>
-            </li>
-          </ul>
-        </article>
       </div>
 
-      <!-- UPCOMING / RECENT RIDES SUBSECTION (TOP 3 MOST RECENT 00n FLYERS) -->
+      <!-- TRAIL LEVEL & GEAR CHECKLIST -->
+      <div class="ride-checklist-bar">
+        <div class="checklist-item">
+          <strong>Trail Ratings &amp; Skill Level</strong>
+          <span>Mostly blue &amp; black singletrack with optional ride/hike arounds and feature sessioning. No one gets dropped on the climbs, regroup after the descents.</span>
+        </div>
+        <div class="checklist-item">
+          <strong>What to Bring</strong>
+          <span>Trail-worthy MTB, helmet (required), pads (recommended), water, snacks, and stuff you need for trail fixes. Ride at your own risk.</span>
+        </div>
+      </div>
+
+      <!-- UPCOMING / RECENT RIDES SUBSECTION (TOP 3 MOST RECENT 00n FLYERS + SHOW ALL TOGGLE) -->
       <div class="subsection-wrap" id="recent-rides">
         <div class="subsection-header">
           <h3>Upcoming / Recent Rides</h3>
-          <p>Latest club ride flyers. Click to view full size.</p>
+          <p>Latest club ride flyers. Click any flyer to view full size.</p>
         </div>
         <div id="pastRidesContainer">
           <div class="gallery-empty">Loading ride flyers from <code>images/ride-flyers/</code>...</div>
+        </div>
+        <div class="flyers-toggle-row" id="flyersToggleRow" style="display:none;">
+          <button type="button" class="btn btn-secondary" id="toggleAllFlyersBtn">View All Past Flyers</button>
         </div>
       </div>
     </section>
@@ -1172,7 +1303,7 @@
         <article class="card">
           <span class="badge">Club Sponsor</span>
           <h3>Supporting Utah Trails</h3>
-          <p>We&rsquo;re stoked to partner with local riders and trail resources who keep the Utah mountain biking community thriving.</p>
+          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, both the go-to online resource for Utah trail info and an awesome local bike shop right in Lehi, UT. Check them out for all your MTB needs!</p>
           <div class="sponsor-callout">
             <span class="sponsor-kicker">Sponsored By</span>
             <a
@@ -1197,10 +1328,11 @@
         <article class="card">
           <span class="badge">Trailhead Drives</span>
           <h3>Local Charity Drives</h3>
-          <p>Our enduro races double as collection drives for Utah families&mdash;gathering hundreds of diapers, canned goods, and community donations right at the trailhead.</p>
+          <p>Our charity enduros (like <strong>TurkeyDuro</strong>) double as trailhead collection drives for local charities and food banks. To date, we&rsquo;ve raised <strong>hundreds of dollars</strong> and collected <strong>over a hundred pounds of supplies</strong> for Utah families.</p>
           <p style="margin-top:0.75rem;">
-            Questions about upcoming rides or want to team up on a trail event? Reach out via <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>.
+            Want to donate or team up on a future charity ride? Reach out via <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>.
           </p>
+          <div class="vibe-note">Local Charities &amp; Food Banks &bull; Trailhead Giving</div>
         </article>
 
         <article class="card">
@@ -1241,7 +1373,7 @@
     <section id="who-we-are">
       <div class="section-header">
         <h2>Who We Are</h2>
-        <p class="section-sub">Built for riders, not profit&mdash;free to join and rooted in the Utah trail community.</p>
+        <p class="section-sub">Built for riders, not profit, free to join and rooted in the Utah trail community.</p>
       </div>
       <div class="grid">
         <article class="card">
@@ -1251,7 +1383,7 @@
             Dusty Berms started with a simple goal: build a welcoming local crew around enduro-style riding without the intimidation or entry fees. Whether you&rsquo;re looking for a low-pressure bridge into enduro racing or just want good people to hang out and grab snacks with at the trailhead after laps, there&rsquo;s a spot for you here.
           </p>
           <p style="margin-top:0.75rem;">
-            DBBC is <strong>100% free to join</strong> and <strong>not-for-profit</strong>&mdash;just a grassroots club focused on getting more folks on bikes and giving back to the trails we ride.
+            DBBC is <strong>100% free to join</strong> and <strong>not-for-profit</strong>, just a grassroots club focused on getting more folks on bikes and giving back to the trails we ride.
           </p>
           <div class="vibe-note">Free to Join &bull; Not-For-Profit &bull; Trail-First</div>
         </article>
@@ -1269,7 +1401,7 @@
             />
           </div>
           <p>
-            Hi, I&rsquo;m Elliot, local amateur enduro racer, mountain and desert lover, and dad of three little dudes based in Utah County. Come ride!
+            What&rsquo;s up! I&rsquo;m Shmelliot, local amateur enduro racer, mountain and desert lover, and dad of three little dudes based in Utah County. I wanted to start Dusty Berms after I shattered my clavicle on Janky Doodle. Being sidelined for a few months caused me to reflect on my MTB journey, and I wanted to help build some local community and find more awesome people to ride with. Come join our crew!
           </p>
         </article>
       </div>
@@ -1387,107 +1519,26 @@
     });
 
     // =========================================================================
-    // FOUNDER PHOTO SMART LOADER (images/founder.jpeg WITH EXTENSION FALLBACKS)
-    // =========================================================================
-    (async function initFounderPhoto() {
-      const wrap = document.getElementById("founderPhotoWrap");
-      const img = document.getElementById("founderPhotoImg");
-      if (!wrap || !img) return;
-
-      const candidates = [
-        resolveAssetUrl("images/founder.jpeg"),
-        getFallbackAssetUrl("images/founder.jpeg"),
-        resolveAssetUrl("images/founder.jpg"),
-        resolveAssetUrl("images/founder.png"),
-        resolveAssetUrl("images/founder.webp")
-      ];
-
-      for (const candidate of candidates) {
-        const ok = await probeImageUrl(candidate);
-        if (ok) {
-          img.src = ok;
-          wrap.style.display = "block";
-          return;
-        }
-      }
-
-      wrap.style.display = "none";
-    })();
-
-    // =========================================================================
-    // MERCH PHOTO SMART LOADER (images/merch-shirt-1 & merch-shirt-2)
-    // =========================================================================
-    (async function initMerchPhotos() {
-      const grid = document.getElementById("merchPhotosGrid");
-      if (!grid) return;
-
-      const slots = [
-        { base: "images/merch-shirt-1", wrapId: "merchPhotoWrap1", imgId: "merchPhotoImg1", label: "DBBC x Utah Mountain Biking Tee (1)" },
-        { base: "images/merch-shirt-2", wrapId: "merchPhotoWrap2", imgId: "merchPhotoImg2", label: "DBBC x Utah Mountain Biking Tee (2)" }
-      ];
-
-      let loadedCount = 0;
-
-      await Promise.all(
-        slots.map(async slot => {
-          const wrap = document.getElementById(slot.wrapId);
-          const img = document.getElementById(slot.imgId);
-          if (!wrap || !img) return;
-
-          const candidates = [
-            resolveAssetUrl(`${slot.base}.jpeg`),
-            getFallbackAssetUrl(`${slot.base}.jpeg`),
-            resolveAssetUrl(`${slot.base}.jpg`),
-            getFallbackAssetUrl(`${slot.base}.jpg`),
-            resolveAssetUrl(`${slot.base}.png`),
-            resolveAssetUrl(`${slot.base}.webp`)
-          ];
-
-          for (const candidate of candidates) {
-            const ok = await probeImageUrl(candidate);
-            if (ok) {
-              img.src = ok;
-              wrap.style.display = "block";
-              wrap.addEventListener("click", () => openLightbox(ok, slot.label));
-              loadedCount++;
-              return;
-            }
-          }
-        })
-      );
-
-      if (loadedCount > 0) {
-        grid.style.display = "grid";
-        if (loadedCount === 1) {
-          grid.style.gridTemplateColumns = "1fr";
-        }
-      }
-    })();
-
-    // =========================================================================
-    // UPCOMING / RECENT RIDES LOADER (TOP 3 MOST RECENT FROM images/ride-flyers/)
+    // UPCOMING / RECENT RIDES LOADER (TOP 3 + VIEW ALL PAST FLYERS TOGGLE)
     // =========================================================================
     const FLYERS_PATH = "images/ride-flyers";
     const pastRidesContainer = document.getElementById("pastRidesContainer");
+    const flyersToggleRow = document.getElementById("flyersToggleRow");
+    const toggleAllFlyersBtn = document.getElementById("toggleAllFlyersBtn");
+    let allSortedFlyers = [];
+    let showingAllFlyers = false;
 
     function extractRideNumber(filename) {
       const match = filename.match(/(\d+)/);
       return match ? parseInt(match[1], 10) : -1;
     }
 
-    function renderFlyerCards(items) {
-      const sorted = [...items]
-        .sort((a, b) => {
-          const numDiff = extractRideNumber(b.name) - extractRideNumber(a.name);
-          if (numDiff !== 0) return numDiff;
-          return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" });
-        })
-        .slice(0, 3);
-
+    function drawFlyerGrid() {
+      const visibleItems = showingAllFlyers ? allSortedFlyers : allSortedFlyers.slice(0, 3);
       const grid = document.createElement("div");
       grid.className = "flyers-grid";
 
-      sorted.forEach(item => {
+      visibleItems.forEach(item => {
         const baseName = item.name.replace(/\.[^/.]+$/, "");
         const numMatch = baseName.match(/(\d+)/);
         const label = numMatch ? `Ride ${numMatch[1].padStart(3, "0")}` : baseName.replace(/[-_]+/g, " ");
@@ -1519,6 +1570,29 @@
 
       pastRidesContainer.innerHTML = "";
       pastRidesContainer.appendChild(grid);
+
+      if (allSortedFlyers.length > 3 && flyersToggleRow && toggleAllFlyersBtn) {
+        flyersToggleRow.style.display = "flex";
+        toggleAllFlyersBtn.textContent = showingAllFlyers
+          ? "Show Latest 3 Flyers"
+          : `View All Past Flyers (${allSortedFlyers.length})`;
+      }
+    }
+
+    if (toggleAllFlyersBtn) {
+      toggleAllFlyersBtn.addEventListener("click", () => {
+        showingAllFlyers = !showingAllFlyers;
+        drawFlyerGrid();
+      });
+    }
+
+    function renderFlyerCards(items) {
+      allSortedFlyers = [...items].sort((a, b) => {
+        const numDiff = extractRideNumber(b.name) - extractRideNumber(a.name);
+        if (numDiff !== 0) return numDiff;
+        return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" });
+      });
+      drawFlyerGrid();
     }
 
     async function loadPastRides() {

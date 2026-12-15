@@ -466,6 +466,119 @@
       box-shadow: 4px 4px 0px var(--ink-black);
     }
 
+    /* Monthly Segment Podium Archive Drawer */
+    .podium-drawer {
+      margin-top: 0.9rem;
+      border-top: 1.5px dashed rgba(17, 19, 17, 0.3);
+      padding-top: 0.75rem;
+    }
+
+    .podium-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-black);
+      padding: 0.45rem 0.65rem;
+      background-color: var(--sage-tint);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 7px;
+      user-select: none;
+    }
+
+    .podium-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .podium-drawer summary::after {
+      content: "+";
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--red-rock);
+    }
+
+    .podium-drawer[open] summary::after {
+      content: "−";
+    }
+
+    .podium-list {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .podium-month-box {
+      background-color: var(--sage-tint);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 7px;
+      padding: 0.6rem 0.75rem;
+    }
+
+    .podium-month-head {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin-bottom: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .podium-month-seg {
+      color: var(--red-rock);
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    a.podium-month-seg:hover {
+      border-bottom-color: var(--red-rock);
+    }
+
+    .podium-rows {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .podium-rows li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--ink-black);
+      padding: 0.2rem 0.45rem;
+      background-color: var(--white);
+      border-radius: 5px;
+      border: 1px solid rgba(17, 19, 17, 0.2);
+    }
+
+    .podium-rank {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.76rem;
+      color: var(--red-rock);
+      margin-right: 0.4rem;
+    }
+
+    .podium-time {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
     /* Channel & Sponsor List Styling */
     .channel-list {
       list-style: none;
@@ -1004,6 +1117,14 @@
           <p style="margin-top:0.5rem; font-size:0.82rem; color:var(--ink-muted);">
             Tip: Switch the Strava leaderboard filter to <strong>Clubs &rarr; Dusty Berms</strong> and <strong>This Month</strong>.
           </p>
+          <details class="podium-drawer" id="pastPodiumsDrawer">
+            <summary>Past Monthly Podiums</summary>
+            <div class="podium-list" id="pastPodiumsList">
+              <p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">
+                Connect your Google Sheet CSV link in <code>index.html</code> to display monthly top-3 finishers.
+              </p>
+            </div>
+          </details>
           <div class="vibe-note">Strava Club Members Only &bull; Eagle Mountain</div>
         </article>
 
@@ -1586,6 +1707,155 @@
 
     loadPastRides();
     loadGallery();
+
+    // =========================================================================
+    // GOOGLE SHEET CSV LOADER (CURRENT MONTH SEGMENT + PAST TOP 3 PODIUMS)
+    // =========================================================================
+    // Paste your Google Sheet "Publish to web -> CSV" URL between the quotes below:
+    const SEGMENT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT26xZG61GG3VIMuBBVuwA_bIXfBwX9LdToBwoHUZlSePZxN6qO37FeumqjrnyQRAG6Hfxutb0T3hzC/pub?output=csv";
+
+    function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+            if (ch === "\r") i++;
+            row.push(field.trim());
+            if (row.some(cell => cell !== "")) rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field !== "" || row.length > 0) {
+        row.push(field.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function ensureClubSegmentUrl(rawUrl) {
+      const clean = (rawUrl || "").trim();
+      if (!clean) return "";
+      const match = clean.match(/strava\.com\/segments\/(\d+)/i);
+      if (match) {
+        return `https://www.strava.com/segments/${match[1]}?filter=club&club_id=2371793`;
+      }
+      return clean;
+    }
+
+    function cleanBaseSegmentUrl(rawUrl) {
+      const clean = (rawUrl || "").trim();
+      if (!clean) return "";
+      const match = clean.match(/strava\.com\/segments\/(\d+)/i);
+      if (match) {
+        return `https://www.strava.com/segments/${match[1]}`;
+      }
+      return clean;
+    }
+
+    (async function loadSegmentSheet() {
+      if (!SEGMENT_SHEET_CSV_URL) return;
+
+      const linkEl = document.getElementById("segmentLeaderboardLink");
+      const listEl = document.getElementById("pastPodiumsList");
+
+      try {
+        const res = await fetch(SEGMENT_SHEET_CSV_URL);
+        if (!res.ok) return;
+        const csvText = await res.text();
+        const rows = parseCsvRows(csvText);
+        if (rows.length < 2) return;
+
+        // Skip header row (index 0); newest entries at top (Row 2)
+        const dataRows = rows.slice(1);
+
+        // Row 2 drives "This Month's Segment" button if Segment + URL are present
+        const currentRow = dataRows[0];
+        if (currentRow) {
+          const curSegName = currentRow[1] || "";
+          const curSegUrl = ensureClubSegmentUrl(currentRow[2] || "");
+          if (linkEl && curSegName) {
+            linkEl.textContent = `This Month’s Segment: ${curSegName} →`;
+          }
+          if (linkEl && curSegUrl) {
+            linkEl.href = curSegUrl;
+          }
+        }
+
+        // Any row that has at least a 1st-place rider shows in Past Monthly Podiums
+        const completedMonths = dataRows.filter(r => (r[3] || "").trim() !== "");
+        if (!listEl) return;
+
+        if (completedMonths.length === 0) {
+          listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">First monthly podium will appear here once logged in the sheet!</p>`;
+          return;
+        }
+
+        listEl.innerHTML = completedMonths
+          .map(r => {
+            const month = r[0] || "";
+            const segment = r[1] || "";
+            const baseSegUrl = cleanBaseSegmentUrl(r[2] || "");
+            const podium = [
+              { place: "1st", name: r[3], time: r[4] },
+              { place: "2nd", name: r[5], time: r[6] },
+              { place: "3rd", name: r[7], time: r[8] }
+            ].filter(p => (p.name || "").trim() !== "");
+
+            const rowsHtml = podium
+              .map(
+                p => `
+                <li>
+                  <span><span class="podium-rank">${p.place}</span>${p.name}</span>
+                  ${p.time ? `<span class="podium-time">${p.time}</span>` : ""}
+                </li>`
+              )
+              .join("");
+
+            const segHtml = segment
+              ? baseSegUrl
+                ? `<a href="${baseSegUrl}" target="_blank" rel="noopener" class="podium-month-seg">${segment} &rarr;</a>`
+                : `<span class="podium-month-seg">${segment}</span>`
+              : "";
+
+            return `
+              <div class="podium-month-box">
+                <div class="podium-month-head">
+                  <span>${month}</span>
+                  ${segHtml}
+                </div>
+                <ul class="podium-rows">${rowsHtml}</ul>
+              </div>`;
+          })
+          .join("");
+      } catch (err) {
+        // Silently fall back to hardcoded defaults if offline
+      }
+    })();
 
     // =========================================================================
     // CLUB MERCH DUAL PHOTO LOADER (images/merch-shirt-1 & merch-shirt-2)

@@ -7,7 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       target_month:
-        description: 'Optional YYYY-MM to log (defaults to previous month, e.g. 2026-12)'
+        description: 'Optional YYYY-MM to log (defaults to previous month, e.g. 2026-11)'
+        required: false
+      segment_url:
+        description: 'Optional Strava segment URL override (e.g. https://www.strava.com/segments/12345678)'
+        required: false
+      segment_name:
+        description: 'Optional segment name override (e.g. Deadwood DH)'
         required: false
 
 permissions:
@@ -31,6 +37,8 @@ jobs:
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
           TARGET_MONTH: ${{ github.event.inputs.target_month }}
+          OVERRIDE_SEGMENT_URL: ${{ github.event.inputs.segment_url }}
+          OVERRIDE_SEGMENT_NAME: ${{ github.event.inputs.segment_name }}
         run: node scripts/update-monthly-results.js
 
       - name: Commit updated monthly-results.json

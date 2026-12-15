@@ -10,10 +10,9 @@ function formatSeconds(sec) {
 }
 
 function getTargetMonth() {
-  if (process.env.TARGET_MONTH && /^\d{4}-\d{2}$/.test(process.env.TARGET_MONTH)) {
-    return process.env.TARGET_MONTH;
+  if (process.env.TARGET_MONTH && /^\d{4}-\d{2}$/.test(process.env.TARGET_MONTH.trim())) {
+    return process.env.TARGET_MONTH.trim();
   }
-  // Default: previous calendar month (UTC)
   const now = new Date();
   const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
   return `${prev.getUTCFullYear()}-${String(prev.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -30,8 +29,13 @@ function formatMonthLabel(yyyyMm) {
 
 async function run() {
   const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-  const segMatch = (data.currentSegmentUrl || "").match(/segments\/(\d+)/);
-  if (!segMatch) throw new Error("No valid segment ID in currentSegmentUrl");
+
+  // Use manual workflow override if provided, otherwise fall back to monthly-results.json
+  const activeUrl = (process.env.OVERRIDE_SEGMENT_URL || "").trim() || data.currentSegmentUrl || "";
+  const activeName = (process.env.OVERRIDE_SEGMENT_NAME || "").trim() || data.currentSegmentName;
+
+  const segMatch = activeUrl.match(/segments\/(\d+)/);
+  if (!segMatch) throw new Error("No valid segment ID found in URL");
   const segmentId = Number(segMatch[1]);
 
   // 1. Exchange refresh token for a fresh short-lived access token
@@ -92,16 +96,16 @@ async function run() {
     .slice(0, 10)
     .map(({ name, time }) => ({ name, time }));
 
-  // Replace existing entry for that month or prepend new one
+  // Replace existing entry for that month or prepend new one (leaves currentSegmentUrl untouched!)
   data.months = (data.months || []).filter(m => m.month !== monthLabel);
   data.months.unshift({
     month: monthLabel,
-    segment: data.currentSegmentName || `Segment #${segmentId}`,
+    segment: activeName || `Segment #${segmentId}`,
     results,
   });
 
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + "\n");
-  console.log(`Logged ${results.length} riders for ${monthLabel}`);
+  console.log(`Logged ${results.length} riders for ${monthLabel} (${activeName || segmentId})`);
 }
 
 run().catch(err => {

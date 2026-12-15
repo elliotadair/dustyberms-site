@@ -439,6 +439,107 @@
       color: var(--red-rock);
     }
 
+    .card-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.95rem;
+      padding: 0.65rem 1rem;
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: var(--border-thick);
+      border-radius: 7px;
+      box-shadow: 3px 3px 0px var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+
+    .card-cta-btn:hover {
+      background-color: var(--red-rock-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink-black);
+    }
+
+    .archive-details {
+      margin-top: 0.85rem;
+      border-top: 1.5px dashed rgba(17, 19, 17, 0.35);
+      padding-top: 0.75rem;
+    }
+
+    .archive-details summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-black);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .archive-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .archive-details summary::after {
+      content: "+";
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--red-rock);
+    }
+
+    .archive-details[open] summary::after {
+      content: "−";
+    }
+
+    .archive-list {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .archive-month-box {
+      background-color: var(--sage-tint);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 7px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+    }
+
+    .archive-month-header {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin-bottom: 0.35rem;
+    }
+
+    .archive-podium {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      color: var(--ink-muted);
+    }
+
+    .archive-podium li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
     /* Channel & Sponsor List Styling */
     .channel-list {
       list-style: none;
@@ -967,6 +1068,23 @@
           <p style="margin-top:0.65rem;">
             To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.
           </p>
+          <a
+            id="segmentLeaderboardLink"
+            href="https://www.strava.com/clubs/2371793"
+            target="_blank"
+            rel="noopener"
+            class="card-cta-btn"
+          >View Club Leaderboard on Strava &rarr;</a>
+
+          <details class="archive-details" id="monthlyArchiveDetails">
+            <summary>Past Monthly Results</summary>
+            <div class="archive-list" id="monthlyArchiveList">
+              <div class="archive-month-box">
+                <div class="archive-month-header">Season Standings</div>
+                <p style="font-size:0.84rem;">Monthly podium results will appear here at the end of each month.</p>
+              </div>
+            </div>
+          </details>
           <div class="vibe-note">Strava Club Members Only &bull; Eagle Mountain</div>
         </article>
 
@@ -1549,6 +1667,58 @@
 
     loadPastRides();
     loadGallery();
+
+    // =========================================================================
+    // MONTHLY SEGMENT DEEP LINK & ARCHIVE LOADER (monthly-results.json)
+    // =========================================================================
+    (async function loadMonthlySegmentData() {
+      const linkEl = document.getElementById("segmentLeaderboardLink");
+      const listEl = document.getElementById("monthlyArchiveList");
+      if (!linkEl || !listEl) return;
+
+      const candidates = [
+        resolveAssetUrl("monthly-results.json"),
+        getFallbackAssetUrl("monthly-results.json")
+      ];
+
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+
+          if (data.currentSegmentUrl) {
+            const baseUrl = data.currentSegmentUrl.split("?")[0];
+            linkEl.href = `${baseUrl}?filter=club&club_id=2371793&time_range=this_month`;
+            if (data.currentSegmentName) {
+              linkEl.textContent = `Leaderboard: ${data.currentSegmentName} →`;
+            }
+          }
+
+          if (Array.isArray(data.months) && data.months.length > 0) {
+            listEl.innerHTML = data.months
+              .map(m => {
+                const rows = (m.results || [])
+                  .map(
+                    (r, idx) =>
+                      `<li><span><strong>#${idx + 1}</strong> ${r.name}</span><span><strong>${r.time}</strong></span></li>`
+                  )
+                  .join("");
+                return `
+                  <div class="archive-month-box">
+                    <div class="archive-month-header">${m.month}${m.segment ? ` &bull; ${m.segment}` : ""}</div>
+                    <ul class="archive-podium">${rows}</ul>
+                  </div>
+                `;
+              })
+              .join("");
+          }
+          return;
+        } catch (err) {
+          // Ignore if monthly-results.json has not been created yet
+        }
+      }
+    })();
 
     // =========================================================================
     // CLUB MERCH DUAL PHOTO LOADER (images/merch-shirt-1 & merch-shirt-2)

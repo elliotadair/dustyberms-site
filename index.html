@@ -651,6 +651,7 @@
     .dirt-status-pill.hero { background-color: #2e6b3d; }
     .dirt-status-pill.mud { background-color: #6b4423; }
     .dirt-status-pill.wind { background-color: #3a5a78; }
+    .dirt-status-pill.snow { background-color: #2f5b7c; }
 
     .dirt-verdict {
       font-family: var(--font-display);
@@ -1320,7 +1321,7 @@
           <span class="dirt-status-pill" id="dirtBadge">Checking Sky...</span>
         </div>
         <div class="dirt-verdict" id="dirtVerdict">Sniffing the dirt out at Eagle Mountain...</div>
-        <div class="dirt-sub" id="dirtSub">Pulling live weather and 48-hour precip from Open-Meteo.</div>
+        <div class="dirt-sub" id="dirtSub">Pulling live weather, snow depth, and 48-hour precip from Open-Meteo.</div>
         <div class="dirt-stats">
           <div class="dirt-stat-box"><span>Temp</span><strong id="dirtTemp">--</strong></div>
           <div class="dirt-stat-box"><span>Wind</span><strong id="dirtWind">--</strong></div>
@@ -1533,22 +1534,36 @@
       const hEl = document.getElementById("dirtHum");
       const pEl = document.getElementById("dirtPrecip");
       try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m&hourly=precipitation&past_days=2&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation,snow_depth&past_days=2&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
         const res = await fetch(url);
         if (!res.ok) throw new Error("Weather fetch failed");
         const data = await res.json();
         const temp = Math.round(data.current.temperature_2m);
         const hum = Math.round(data.current.relative_humidity_2m);
         const wind = Math.round(data.current.wind_speed_10m);
+        const wCode = data.current.weather_code || 0;
         const precipArr = (data.hourly && data.hourly.precipitation) ? data.hourly.precipitation.slice(0, 48) : [];
         const precip48 = precipArr.reduce((a, b) => a + (b || 0), 0);
+        const snowDepthArr = (data.hourly && data.hourly.snow_depth) ? data.hourly.snow_depth : [];
+        const latestSnowDepth = snowDepthArr.length ? (snowDepthArr[snowDepthArr.length - 1] || 0) : 0;
+        const isSnowCode = (wCode >= 71 && wCode <= 77) || wCode === 85 || wCode === 86;
 
         tEl.textContent = `${temp}°F`;
         wEl.textContent = `${wind} mph`;
         hEl.textContent = `${hum}%`;
         pEl.textContent = `${precip48.toFixed(2)}"`;
 
-        if (precip48 >= 0.35) {
+        if (latestSnowDepth > 0 || isSnowCode) {
+          badge.textContent = "SNOW / ICE";
+          badge.className = "dirt-status-pill snow";
+          verdict.textContent = "Snow on the trails. Fat bike or ski day.";
+          sub.textContent = "Eagle Mountain has snow cover right now. Bring layers, studded tires, or hit the pump track/trainer.";
+        } else if (temp <= 34) {
+          badge.textContent = "FREEZE-THAW";
+          badge.className = "dirt-status-pill snow";
+          verdict.textContent = "Frozen stiff. Watch for sneaky ice patches.";
+          sub.textContent = "Sub-freezing temps in EaMo. Morning frost rides can be fun, but stay off if it thaws into peanut butter.";
+        } else if (precip48 >= 0.35) {
           badge.textContent = "PEANUT BUTTER";
           badge.className = "dirt-status-pill mud";
           verdict.textContent = "Stay off the clay, don't be that guy.";

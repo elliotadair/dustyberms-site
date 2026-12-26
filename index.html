@@ -52,6 +52,87 @@
     }
 
     /* ==========================================================================
+       CUSTOM KNOBBIE TIRE-TRACK SCROLLBAR (NEO-BRUTALIST MTB TREAD)
+       ========================================================================== */
+    ::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background-color: var(--sage-tint);
+      border-left: var(--border-thick);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--ink-black);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Crect x='2' y='2' width='5' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='9' y='2' width='5' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='5' y='10' width='6' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='2' y='18' width='5' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='9' y='18' width='5' height='4' rx='1' fill='%238FA391'/%3E%3C/svg%3E");
+      background-repeat: repeat-y;
+      background-position: center;
+      border: 2px solid var(--ink-black);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--red-rock);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Crect x='2' y='2' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='9' y='2' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='5' y='10' width='6' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='2' y='18' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='9' y='18' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       DUST PUFF & ROOST PARTICLE EFFECTS (CTA CLICKS + HERO HOVER)
+       ========================================================================== */
+    .dust-particle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 9999;
+      border: 1.5px solid var(--ink-black);
+      will-change: transform, opacity;
+      animation: dustPuff var(--duration, 520ms) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes dustPuff {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--end-scale, 0.2));
+        opacity: 0;
+      }
+    }
+
+    .roost-particle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--size, 7px);
+      height: var(--size, 7px);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 9999;
+      border: 1.5px solid var(--ink-black);
+      will-change: transform, opacity;
+      animation: roostFlick var(--duration, 560ms) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes roostFlick {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      60% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(var(--dx, 40px), var(--dy, -20px)) scale(0.15);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
        STICKY NAVIGATION (DBBC STACKED MONOGRAM MARK)
        ========================================================================== */
     header {
@@ -174,6 +255,8 @@
       max-width: 680px;
       overflow: visible;
       margin-bottom: 1.35rem;
+      position: relative;
+      cursor: pointer;
     }
 
     .hero-script-logo {
@@ -183,6 +266,12 @@
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
+      transform-origin: center bottom;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-logo-wrap:hover .hero-script-logo {
+      transform: rotate(-2deg) scale(1.03) translateX(4px);
     }
 
     .hero-title-fallback {
@@ -620,6 +709,151 @@
       margin-top: 0.9rem;
       font-size: 0.86rem;
       color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       LIVE EAMO DIRT & HERO DIRT WEATHER WIDGET
+       ========================================================================== */
+    .dirt-widget {
+      margin-top: 1.35rem;
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .dirt-widget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px dashed rgba(17, 19, 17, 0.25);
+    }
+
+    .dirt-widget-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .dirt-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--sage-tint);
+      color: var(--ink-black);
+      border: 1.5px solid var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .dirt-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--red-rock);
+      display: inline-block;
+    }
+
+    .dirt-widget-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--ink-black);
+      margin: 0;
+    }
+
+    .dirt-verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 2px 2px 0px var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .dirt-verdict-badge.is-hero {
+      background-color: #2D6A3E;
+    }
+
+    .dirt-verdict-badge.is-chill {
+      background-color: var(--ink-black);
+    }
+
+    .dirt-verdict-badge.is-dust {
+      background-color: var(--red-rock);
+    }
+
+    .dirt-verdict-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-black);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .dirt-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .dirt-stat-box {
+      background-color: var(--sage-tint);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .dirt-stat-label {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .dirt-stat-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      line-height: 1.15;
+    }
+
+    .dirt-widget-foot {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
     }
 
     .flyers-toggle-row {
@@ -1531,6 +1765,45 @@
         </div>
       </div>
 
+      <!-- LIVE EAMO DIRT & HERO DIRT WEATHER WIDGET -->
+      <div class="dirt-widget" id="eamoDirtWidget" aria-label="Live Eagle Mountain Dirt Report">
+        <div class="dirt-widget-top">
+          <div class="dirt-widget-title-wrap">
+            <span class="dirt-kicker"><span class="dirt-live-dot" aria-hidden="true"></span>Live &bull; Eagle Mountain</span>
+            <h3 class="dirt-widget-title">EaMo Dirt &amp; Hero Dirt Report</h3>
+          </div>
+          <span class="dirt-verdict-badge is-chill" id="dirtVerdictBadge">Sniffing the dirt...</span>
+        </div>
+
+        <p class="dirt-verdict-text" id="dirtVerdictText">
+          Checking live Open-Meteo telemetry for Eagle Mountain singletrack...
+        </p>
+
+        <div class="dirt-stats-grid">
+          <div class="dirt-stat-box">
+            <span class="dirt-stat-label">Temp</span>
+            <span class="dirt-stat-value" id="dirtStatTemp">--&deg;F</span>
+          </div>
+          <div class="dirt-stat-box">
+            <span class="dirt-stat-label">Wind</span>
+            <span class="dirt-stat-value" id="dirtStatWind">-- mph</span>
+          </div>
+          <div class="dirt-stat-box">
+            <span class="dirt-stat-label">Humidity</span>
+            <span class="dirt-stat-value" id="dirtStatHumidity">--%</span>
+          </div>
+          <div class="dirt-stat-box">
+            <span class="dirt-stat-label">48h Precip</span>
+            <span class="dirt-stat-value" id="dirtStatPrecip">-- in</span>
+          </div>
+        </div>
+
+        <div class="dirt-widget-foot">
+          <span>Highly unscientific readout powered by Open-Meteo &bull; 40.3141&deg;N, 112.0069&deg;W</span>
+          <span id="dirtUpdatedAt"></span>
+        </div>
+      </div>
+
       <!-- UPCOMING / RECENT RIDES SUBSECTION (TOP 3 MOST RECENT 00n FLYERS + SHOW ALL TOGGLE) -->
       <div class="subsection-wrap" id="recent-rides">
         <div class="subsection-header">
@@ -1726,6 +1999,177 @@
         toggle.setAttribute("aria-expanded", String(!isOpen));
         body.hidden = isOpen;
       });
+    })();
+
+    // =========================================================================
+    // UNHINGED CSS/JS EXTRAS: CTA DUST PUFF + HERO HOVER-TO-ROOST PARTICLES
+    // =========================================================================
+    (function initDustPuffAndRoost() {
+      const dustColors = ["#E6ECE6", "#8FA391", "#9DB09F", "#B84A32", "#FFFFFF"];
+
+      function spawnDustPuff(x, y) {
+        const count = 8; // 6-10 radiating sage/dust circles
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement("span");
+          dot.className = "dust-particle";
+          const size = 6 + Math.random() * 8;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const dist = 26 + Math.random() * 34;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist;
+          const duration = 380 + Math.random() * 240;
+
+          dot.style.width = `${size}px`;
+          dot.style.height = `${size}px`;
+          dot.style.left = `${x - size / 2}px`;
+          dot.style.top = `${y - size / 2}px`;
+          dot.style.backgroundColor = dustColors[i % dustColors.length];
+          dot.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+          dot.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+          dot.style.setProperty("--end-scale", (0.15 + Math.random() * 0.25).toFixed(2));
+          dot.style.setProperty("--duration", `${Math.round(duration)}ms`);
+
+          document.body.appendChild(dot);
+          setTimeout(() => dot.remove(), duration + 40);
+        }
+      }
+
+      document.addEventListener("click", e => {
+        const btn = e.target.closest(".btn-primary, .email-signup-btn");
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX || rect.left + rect.width / 2;
+        const y = e.clientY || rect.top + rect.height / 2;
+        spawnDustPuff(x, y);
+      });
+
+      const heroWrap = document.querySelector(".hero-logo-wrap");
+      if (heroWrap) {
+        let lastRoost = 0;
+        heroWrap.addEventListener("mouseenter", () => {
+          const now = Date.now();
+          if (now - lastRoost < 180) return;
+          lastRoost = now;
+
+          const rect = heroWrap.getBoundingClientRect();
+          const originX = rect.right - Math.min(48, rect.width * 0.12);
+          const originY = rect.bottom - Math.min(20, rect.height * 0.18);
+          const roostCount = 8;
+
+          for (let i = 0; i < roostCount; i++) {
+            const p = document.createElement("span");
+            p.className = "roost-particle";
+            const size = 5 + Math.random() * 7;
+            // Flick off the bottom-right corner upward & outward like tire roost
+            const dx = 22 + Math.random() * 58;
+            const dy = -38 + Math.random() * 44;
+            const duration = 420 + Math.random() * 260;
+
+            p.style.left = `${originX + (Math.random() - 0.5) * 14}px`;
+            p.style.top = `${originY + (Math.random() - 0.5) * 10}px`;
+            p.style.backgroundColor = dustColors[Math.floor(Math.random() * dustColors.length)];
+            p.style.setProperty("--size", `${size.toFixed(1)}px`);
+            p.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+            p.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+            p.style.setProperty("--duration", `${Math.round(duration)}ms`);
+
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), duration + 40);
+          }
+        });
+      }
+    })();
+
+    // =========================================================================
+    // LIVE EAMO DIRT & HERO DIRT REPORT (OPEN-METEO, NO API KEY REQUIRED)
+    // =========================================================================
+    (async function initEamoDirtReport() {
+      const badgeEl = document.getElementById("dirtVerdictBadge");
+      const textEl = document.getElementById("dirtVerdictText");
+      const tempEl = document.getElementById("dirtStatTemp");
+      const windEl = document.getElementById("dirtStatWind");
+      const humEl = document.getElementById("dirtStatHumidity");
+      const precipEl = document.getElementById("dirtStatPrecip");
+      const updatedEl = document.getElementById("dirtUpdatedAt");
+      if (!badgeEl || !textEl) return;
+
+      const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=40.3141&longitude=-112.0069" +
+        "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m" +
+        "&daily=precipitation_sum" +
+        "&past_days=2&forecast_days=1" +
+        "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch" +
+        "&timezone=America%2FDenver";
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const current = data.current || {};
+        const temp = typeof current.temperature_2m === "number" ? Math.round(current.temperature_2m) : null;
+        const wind = typeof current.wind_speed_10m === "number" ? Math.round(current.wind_speed_10m) : null;
+        const humidity = typeof current.relative_humidity_2m === "number" ? Math.round(current.relative_humidity_2m) : null;
+        const currentPrecip = typeof current.precipitation === "number" ? current.precipitation : 0;
+
+        const dailyPrecip = Array.isArray(data.daily && data.daily.precipitation_sum)
+          ? data.daily.precipitation_sum
+          : [];
+        // Sum the past 2 days + today so far (first 3 values when past_days=2&forecast_days=1)
+        const precip48h = dailyPrecip
+          .slice(0, 3)
+          .reduce((sum, v) => sum + (typeof v === "number" ? v : 0), 0);
+
+        if (tempEl && temp !== null) tempEl.innerHTML = `${temp}&deg;F`;
+        if (windEl && wind !== null) windEl.textContent = `${wind} mph`;
+        if (humEl && humidity !== null) humEl.textContent = `${humidity}%`;
+        if (precipEl) precipEl.textContent = `${precip48h.toFixed(2)} in`;
+
+        // Unscientific MTB Dirt Verdict logic
+        let verdict = "Prime Enough";
+        let verdictClass = "is-hero";
+        let message = "Standard Utah conditions. Pump the tires, grab some water, and go send it.";
+
+        if (currentPrecip > 0.01 || precip48h >= 0.35 || (temp !== null && temp <= 32 && precip48h >= 0.1)) {
+          verdict = "Peanut Butter / Clay Alert";
+          verdictClass = "is-dust";
+          message = "Stay off the clay, don’t be that guy. Your rear triangle will thank you—hit the trainer or tinker with CushCore today.";
+        } else if (precip48h >= 0.05 && precip48h < 0.35 && temp !== null && temp >= 36 && temp <= 72) {
+          verdict = "Hero Dirt Probability: High";
+          verdictClass = "is-hero";
+          message = "Recent moisture + cool temps. Call in sick, drop 2 PSI, and rail every berm like it owes you money.";
+        } else if (wind !== null && wind >= 20) {
+          verdict = "Wind Advisory";
+          verdictClass = "is-dust";
+          message = "Gusty crosswinds on the ridge. Hold onto your bars on the jumps and expect free tail-wind PRs on the climbs.";
+        } else if (precip48h < 0.05 && temp !== null && temp >= 78) {
+          verdict = "Moondust Alert";
+          verdictClass = "is-dust";
+          message = "Bone dry and loose out there. Bring goggles, extra sealant, and leave plenty of space behind the leader.";
+        } else if (temp !== null && temp <= 34) {
+          verdict = "Frozen Dirt / Crisp";
+          verdictClass = "is-chill";
+          message = "Early morning freeze = firm dirt and spicy grip. Layer up, warm the hands, and watch for shady ice patches.";
+        } else if (precip48h < 0.05 && humidity !== null && humidity < 30) {
+          verdict = "Dry & Fast";
+          verdictClass = "is-chill";
+          message = "Classic Eagle Mountain dust with fast-rolling hardpack. Tires may drift—embrace the loose.";
+        }
+
+        badgeEl.textContent = verdict;
+        badgeEl.className = `dirt-verdict-badge ${verdictClass}`;
+        textEl.textContent = message;
+
+        if (updatedEl) {
+          const now = new Date();
+          updatedEl.textContent = `Updated ${now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+        }
+      } catch (err) {
+        badgeEl.textContent = "Offline / Guessing";
+        badgeEl.className = "dirt-verdict-badge is-chill";
+        textEl.textContent = "Could not reach Open-Meteo right now. Stick your head outside—if it’s dry, go ride!";
+      }
     })();
 
     // =========================================================================

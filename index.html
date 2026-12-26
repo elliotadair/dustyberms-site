@@ -1527,6 +1527,249 @@
       mix-blend-mode: multiply;
     }
 
+    /* ==========================================================================
+       CLAVICLE-BREAKER / BERM DODGER MINI-GAME MODAL (ZERO EXTERNAL ASSETS)
+       ========================================================================== */
+    .cb-trigger-btn {
+      background-color: var(--ink-black);
+      color: var(--white);
+      border: 2px solid var(--ink-black);
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0px var(--red-rock);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .cb-trigger-btn:hover {
+      background-color: var(--red-rock);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      transform: translate(-1px, -1px);
+    }
+
+    .cb-trigger-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink-black);
+    }
+
+    .cb-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(17, 19, 17, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .cb-modal.open {
+      display: flex;
+    }
+
+    .cb-window {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      background-color: var(--sage-tint);
+      border: 4px solid #111311;
+      border-radius: 12px;
+      box-shadow: 8px 8px 0px #111311;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 3px solid var(--ink-black);
+      padding-bottom: 0.65rem;
+    }
+
+    .cb-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .cb-badge {
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: 2px solid var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .cb-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .cb-close-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background-color: var(--white);
+      color: var(--ink-black);
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 2px 2px 0px var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .cb-close-btn:hover {
+      background-color: var(--red-rock);
+      color: var(--white);
+      transform: translate(-1px, -1px);
+    }
+
+    .cb-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .cb-stat-pill {
+      background-color: var(--white);
+      border: 2px solid var(--ink-black);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      box-shadow: 2px 2px 0px var(--ink-black);
+    }
+
+    .cb-stat-pill span {
+      color: var(--red-rock);
+    }
+
+    .cb-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      min-height: 210px;
+      background-color: #DCE5DC;
+      border: 3px solid var(--ink-black);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .cb-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cb-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(230, 236, 230, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      gap: 0.65rem;
+    }
+
+    .cb-overlay.hidden {
+      display: none;
+    }
+
+    .cb-overlay-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 3.5vw, 1.55rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--red-rock);
+      margin: 0;
+    }
+
+    .cb-overlay-msg {
+      max-width: 44ch;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .cb-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .cb-restart-btn {
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: 2.5px solid var(--ink-black);
+      border-radius: 7px;
+      padding: 0.55rem 1.15rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0px var(--ink-black);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+    }
+
+    .cb-restart-btn:hover {
+      background-color: var(--red-rock-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink-black);
+    }
+
+    .cb-restart-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink-black);
+    }
+
     @media (max-width: 640px) {
       .nav-wrap {
         padding: 0.4rem 0.9rem;
@@ -1982,7 +2225,42 @@
       />
       <span>&copy; <span id="year"></span> Dusty Berms Bicycle Club &bull; dustyberms.org</span>
     </div>
+    <button type="button" class="cb-trigger-btn" id="openClavicleBreaker">
+      DO NOT PRESS: CLAVICLE-BREAKER
+    </button>
   </footer>
+
+  <!-- CLAVICLE-BREAKER / BERM DODGER MODAL -->
+  <div class="cb-modal" id="cbModal" role="dialog" aria-modal="true" aria-labelledby="cbModalTitle">
+    <div class="cb-window">
+      <div class="cb-header">
+        <div class="cb-title-group">
+          <span class="cb-badge">DBBC Mini-Game</span>
+          <h3 class="cb-title" id="cbModalTitle">Clavicle-Breaker: Berm Dodger</h3>
+        </div>
+        <button type="button" class="cb-close-btn" id="cbCloseBtn" aria-label="Close game">&times;</button>
+      </div>
+
+      <div class="cb-hud">
+        <div class="cb-stat-pill">Distance: <span id="cbScore">0m / 0ft</span></div>
+        <div class="cb-stat-pill">Best Lap: <span id="cbHighScore">0m / 0ft</span></div>
+      </div>
+
+      <div class="cb-canvas-wrap" id="cbCanvasWrap" title="Tap, Click, or Press Space to Jump">
+        <canvas id="cbCanvas"></canvas>
+        <div class="cb-overlay hidden" id="cbOverlay">
+          <h4 class="cb-overlay-title" id="cbOverlayTitle">CRASHED</h4>
+          <p class="cb-overlay-msg" id="cbOverlayMsg">Oop, washed the front wheel.</p>
+          <button type="button" class="cb-restart-btn" id="cbOverlayRestart">Restart Lap</button>
+        </div>
+      </div>
+
+      <div class="cb-controls-bar">
+        <span><strong>Controls:</strong> Space / &uarr; / Tap to jump &bull; Double-tap or hold for higher hop</span>
+        <button type="button" class="cb-restart-btn" id="cbRestartBtn">Restart Lap</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Auto-update copyright year
@@ -2769,6 +3047,662 @@
         }
       }
       wrap.style.display = "none";
+    })();
+
+    // =========================================================================
+    // CLAVICLE-BREAKER / BERM DODGER ENDLESS RUNNER (PURE CANVAS, ZERO ASSETS)
+    // =========================================================================
+    (function initClavicleBreaker() {
+      const modal = document.getElementById("cbModal");
+      const openBtn = document.getElementById("openClavicleBreaker");
+      const closeBtn = document.getElementById("cbCloseBtn");
+      const canvasWrap = document.getElementById("cbCanvasWrap");
+      const canvas = document.getElementById("cbCanvas");
+      const scoreEl = document.getElementById("cbScore");
+      const highScoreEl = document.getElementById("cbHighScore");
+      const overlay = document.getElementById("cbOverlay");
+      const overlayTitle = document.getElementById("cbOverlayTitle");
+      const overlayMsg = document.getElementById("cbOverlayMsg");
+      const overlayRestart = document.getElementById("cbOverlayRestart");
+      const restartBtn = document.getElementById("cbRestartBtn");
+      const navBrand = document.querySelector(".brand");
+
+      if (!modal || !canvas || !canvasWrap) return;
+
+      const ctx = canvas.getContext("2d");
+      const STORAGE_KEY = "dbbc_clavicle_breaker_best_m";
+
+      const CRASH_MESSAGES = [
+        "Oop, washed the front wheel. Time to restock the trailhead cooler.",
+        "Clavicle status: questionable. Grab a hydration packet.",
+        "DNF. Should've dropped 2 PSI in the rear.",
+        "Sent it a little too deep into the sagebrush.",
+        "Janky Doodle strikes again. Hit Space to send another lap."
+      ];
+
+      let bestMeters = 0;
+      try {
+        bestMeters = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0;
+      } catch (e) {
+        bestMeters = 0;
+      }
+
+      // Game dimensions (logical CSS pixels, scaled by DPR)
+      let width = 680;
+      let height = 290;
+      let groundY = 236;
+
+      // Game state
+      let rafId = null;
+      let isOpen = false;
+      let gameState = "ready"; // "ready" | "playing" | "gameover"
+      let distanceM = 0;
+      let speed = 5.4;
+      let frameCount = 0;
+      let spawnTimer = 55;
+      let jumpHeld = false;
+      let holdFrames = 0;
+      let lastTapTime = 0;
+
+      // Player bike object
+      const rider = {
+        x: 78,
+        y: 0,
+        vy: 0,
+        w: 44,
+        h: 34,
+        onGround: true,
+        jumpsUsed: 0,
+        wheelAngle: 0,
+        tilt: 0
+      };
+
+      let obstacles = [];
+      let dustTrail = [];
+      let clouds = [];
+      let floatingPopups = [];
+
+      function formatDist(m) {
+        const ft = Math.round(m * 3.28084);
+        return `${m}m / ${ft}ft`;
+      }
+
+      function updateHud() {
+        const rounded = Math.floor(distanceM);
+        if (scoreEl) scoreEl.textContent = formatDist(rounded);
+        if (highScoreEl) highScoreEl.textContent = formatDist(bestMeters);
+      }
+
+      function resizeCanvas() {
+        const rect = canvasWrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        groundY = height - 48;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (rider.onGround) {
+          rider.y = groundY - rider.h;
+        }
+      }
+
+      function seedClouds() {
+        clouds = [
+          { x: width * 0.2, y: 42, w: 68 },
+          { x: width * 0.62, y: 64, w: 54 },
+          { x: width * 0.9, y: 36, w: 76 }
+        ];
+      }
+
+      function resetLap(autoStart) {
+        distanceM = 0;
+        speed = 5.4;
+        frameCount = 0;
+        spawnTimer = 60;
+        obstacles = [];
+        dustTrail = [];
+        floatingPopups = [];
+        rider.y = groundY - rider.h;
+        rider.vy = 0;
+        rider.onGround = true;
+        rider.jumpsUsed = 0;
+        rider.tilt = 0;
+        jumpHeld = false;
+        holdFrames = 0;
+        gameState = autoStart ? "playing" : "ready";
+        overlay.classList.add("hidden");
+        updateHud();
+      }
+
+      function triggerJump() {
+        if (gameState === "ready") {
+          gameState = "playing";
+        }
+        if (gameState === "gameover") {
+          resetLap(true);
+          return;
+        }
+
+        const now = Date.now();
+        const isDoubleTap = now - lastTapTime < 260;
+        lastTapTime = now;
+
+        if (rider.onGround) {
+          rider.vy = -10.8;
+          rider.onGround = false;
+          rider.jumpsUsed = 1;
+          holdFrames = 0;
+          spawnRoost(rider.x + 8, groundY, 6);
+        } else if (rider.jumpsUsed < 2 && isDoubleTap) {
+          // Slight mid-air hop boost on double-tap
+          rider.vy = Math.min(rider.vy, -8.2);
+          rider.jumpsUsed = 2;
+          spawnRoost(rider.x + 12, rider.y + rider.h, 4);
+        }
+      }
+
+      function spawnRoost(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          dustTrail.push({
+            x: x + (Math.random() - 0.5) * 8,
+            y: y - Math.random() * 4,
+            vx: -speed * (0.4 + Math.random() * 0.5),
+            vy: -1 - Math.random() * 2.4,
+            size: 3 + Math.random() * 4,
+            life: 1,
+            color: i % 2 === 0 ? "#B84A32" : "#8FA391"
+          });
+        }
+      }
+
+      function spawnObstacle() {
+        const roll = Math.random();
+        let obs;
+        if (roll < 0.35) {
+          // Sketchy wooden kicker / gap jump (launchable ramp!)
+          const h = 32;
+          const w = 44;
+          obs = { type: "kicker", x: width + 24, y: groundY - h, w, h, launched: false };
+        } else if (roll < 0.7) {
+          // Jagged red-rock boulder
+          const h = 24 + Math.random() * 14;
+          const w = 26 + Math.random() * 12;
+          obs = { type: "rock", x: width + 24, y: groundY - h, w, h };
+        } else {
+          // Clump of Utah sagebrush
+          const h = 28 + Math.random() * 12;
+          const w = 32 + Math.random() * 10;
+          obs = { type: "sage", x: width + 24, y: groundY - h, w, h };
+        }
+        obstacles.push(obs);
+      }
+
+      function spawnPopup(x, y, text) {
+        floatingPopups.push({
+          x,
+          y,
+          text,
+          vy: -1.6,
+          life: 1
+        });
+      }
+
+      function checkCollision(obs) {
+        // Forgiving hitbox so it feels fair and fun
+        const rx = rider.x + 8;
+        const ry = rider.y + 6;
+        const rw = rider.w - 14;
+        const rh = rider.h - 8;
+
+        const ox = obs.x + 5;
+        const oy = obs.y + 5;
+        const ow = obs.w - 10;
+        const oh = obs.h - 6;
+
+        return rx < ox + ow && rx + rw > ox && ry < oy + oh && ry + rh > oy;
+      }
+
+      function endLap() {
+        gameState = "gameover";
+        const finalM = Math.floor(distanceM);
+        if (finalM > bestMeters) {
+          bestMeters = finalM;
+          try {
+            localStorage.setItem(STORAGE_KEY, String(bestMeters));
+          } catch (e) {
+            // ignore storage errors
+          }
+        }
+        updateHud();
+        const msg = CRASH_MESSAGES[Math.floor(Math.random() * CRASH_MESSAGES.length)];
+        overlayTitle.textContent = "CRASHED • " + formatDist(finalM);
+        overlayMsg.textContent = msg;
+        overlay.classList.remove("hidden");
+      }
+
+      function drawBackground() {
+        // Sky
+        ctx.fillStyle = "#DCE5DC";
+        ctx.fillRect(0, 0, width, groundY);
+
+        // Flat red-rock sun
+        ctx.fillStyle = "#B84A32";
+        ctx.beginPath();
+        ctx.arc(width - 68, 52, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#111311";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Clouds
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#111311";
+        ctx.lineWidth = 1.5;
+        clouds.forEach(c => {
+          ctx.beginPath();
+          ctx.roundRect(c.x, c.y, c.w, 16, 8);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Distant Wasatch/EaMo ridge silhouette
+        ctx.fillStyle = "#8FA391";
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        const step = width / 5;
+        const offset = (distanceM * 1.4) % step;
+        for (let i = -1; i <= 6; i++) {
+          const px = i * step - offset;
+          ctx.lineTo(px + step * 0.5, groundY - (34 + ((i * 17) % 24)));
+          ctx.lineTo(px + step, groundY);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Ground strip
+        ctx.fillStyle = "#E6ECE6";
+        ctx.fillRect(0, groundY, width, height - groundY);
+
+        // Thick neo-brutalist trail line
+        ctx.fillStyle = "#111311";
+        ctx.fillRect(0, groundY, width, 3.5);
+
+        // Scrolling dirt dashes
+        ctx.fillStyle = "#B84A32";
+        const dashOffset = (frameCount * speed) % 60;
+        for (let x = -dashOffset; x < width + 60; x += 60) {
+          ctx.fillRect(x, groundY + 14, 24, 4);
+          ctx.fillStyle = "#111311";
+          ctx.fillRect(x + 34, groundY + 28, 12, 3);
+          ctx.fillStyle = "#B84A32";
+        }
+      }
+
+      function drawRider() {
+        ctx.save();
+        ctx.translate(rider.x + rider.w / 2, rider.y + rider.h / 2);
+        ctx.rotate(rider.tilt);
+
+        const ox = -rider.w / 2;
+        const oy = -rider.h / 2;
+
+        // Rear & front wheels
+        const drawWheel = (cx, cy) => {
+          ctx.fillStyle = "#111311";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#E6ECE6";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+          ctx.fill();
+          // Spoke notch
+          ctx.strokeStyle = "#111311";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(rider.wheelAngle) * 4, cy + Math.sin(rider.wheelAngle) * 4);
+          ctx.stroke();
+        };
+
+        drawWheel(ox + 9, oy + 26);
+        drawWheel(ox + 35, oy + 26);
+
+        // Full-suspension frame (black & red-rock)
+        ctx.strokeStyle = "#B84A32";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(ox + 9, oy + 26);
+        ctx.lineTo(ox + 21, oy + 24);
+        ctx.lineTo(ox + 31, oy + 14);
+        ctx.lineTo(ox + 15, oy + 15);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Fork
+        ctx.strokeStyle = "#111311";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(ox + 31, oy + 14);
+        ctx.lineTo(ox + 35, oy + 26);
+        ctx.stroke();
+
+        // Rider body
+        ctx.fillStyle = "#111311";
+        ctx.fillRect(ox + 16, oy + 7, 10, 10);
+        // Arms to bars
+        ctx.strokeStyle = "#111311";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(ox + 23, oy + 10);
+        ctx.lineTo(ox + 30, oy + 13);
+        ctx.stroke();
+
+        // Full-face helmet
+        ctx.fillStyle = "#B84A32";
+        ctx.strokeStyle = "#111311";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(ox + 18, oy - 2, 13, 10, 3);
+        ctx.fill();
+        ctx.stroke();
+        // Goggles
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(ox + 25, oy + 1, 5, 3);
+
+        ctx.restore();
+      }
+
+      function drawObstacles() {
+        obstacles.forEach(obs => {
+          ctx.strokeStyle = "#111311";
+          ctx.lineWidth = 2.5;
+
+          if (obs.type === "rock") {
+            ctx.fillStyle = "#B84A32";
+            ctx.beginPath();
+            ctx.moveTo(obs.x, groundY);
+            ctx.lineTo(obs.x + obs.w * 0.2, obs.y + 4);
+            ctx.lineTo(obs.x + obs.w * 0.65, obs.y);
+            ctx.lineTo(obs.x + obs.w, obs.y + obs.h * 0.45);
+            ctx.lineTo(obs.x + obs.w, groundY);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          } else if (obs.type === "sage") {
+            ctx.fillStyle = "#5F7462";
+            ctx.beginPath();
+            ctx.arc(obs.x + obs.w * 0.3, groundY - obs.h * 0.45, obs.w * 0.28, 0, Math.PI * 2);
+            ctx.arc(obs.x + obs.w * 0.68, groundY - obs.h * 0.4, obs.w * 0.26, 0, Math.PI * 2);
+            ctx.arc(obs.x + obs.w * 0.5, groundY - obs.h * 0.68, obs.w * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            // Sketchy wooden kicker ramp
+            ctx.fillStyle = "#8C6239";
+            ctx.beginPath();
+            ctx.moveTo(obs.x, groundY);
+            ctx.lineTo(obs.x + obs.w, obs.y);
+            ctx.lineTo(obs.x + obs.w, groundY);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Wooden slats
+            ctx.strokeStyle = "#111311";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(obs.x + obs.w * 0.5, groundY);
+            ctx.lineTo(obs.x + obs.w * 0.5, obs.y + obs.h * 0.5);
+            ctx.moveTo(obs.x + obs.w * 0.78, groundY);
+            ctx.lineTo(obs.x + obs.w * 0.78, obs.y + obs.h * 0.22);
+            ctx.stroke();
+          }
+        });
+      }
+
+      function drawDust() {
+        dustTrail.forEach(p => {
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = "#111311";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      function drawPopups() {
+        floatingPopups.forEach(pop => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pop.life);
+          ctx.font = "800 16px Rubik, sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#111311";
+          ctx.strokeText(pop.text, pop.x, pop.y);
+          ctx.fillStyle = "#B84A32";
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        });
+      }
+
+      function step() {
+        if (!isOpen) return;
+
+        if (gameState === "playing") {
+          frameCount++;
+          distanceM += speed * 0.045;
+          speed = Math.min(11.5, 5.4 + distanceM * 0.012);
+
+          // Variable jump height when holding button/key
+          if (jumpHeld && !rider.onGround && holdFrames < 10 && rider.vy < 0) {
+            rider.vy -= 0.42;
+            holdFrames++;
+          }
+
+          // Physics
+          rider.vy += 0.62;
+          rider.y += rider.vy;
+
+          if (rider.y >= groundY - rider.h) {
+            if (!rider.onGround) {
+              spawnRoost(rider.x + 12, groundY, 4);
+            }
+            rider.y = groundY - rider.h;
+            rider.vy = 0;
+            rider.onGround = true;
+            rider.jumpsUsed = 0;
+            rider.tilt = 0;
+          } else {
+            rider.tilt = Math.max(-0.28, Math.min(0.28, rider.vy * 0.028));
+          }
+
+          rider.wheelAngle += speed * 0.08;
+
+          if (rider.onGround && frameCount % 5 === 0) {
+            spawnRoost(rider.x + 6, groundY, 1);
+          }
+
+          // Clouds
+          clouds.forEach(c => {
+            c.x -= speed * 0.14;
+            if (c.x + c.w < 0) {
+              c.x = width + 20;
+              c.y = 26 + Math.random() * 52;
+            }
+          });
+
+          // Obstacles
+          spawnTimer--;
+          if (spawnTimer <= 0) {
+            spawnObstacle();
+            const minGap = Math.max(46, 86 - speed * 3.5);
+            spawnTimer = minGap + Math.random() * 44;
+          }
+
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            const obs = obstacles[i];
+            obs.x -= speed;
+
+            if (obs.type === "kicker") {
+              // Launch the rider high into the air off the wooden ramp
+              const riderFrontX = rider.x + rider.w - 8;
+              const riderBackX = rider.x + 8;
+              const riderBottomY = rider.y + rider.h;
+              const onRampX = riderFrontX > obs.x + 4 && riderBackX < obs.x + obs.w - 2;
+              const nearRampY = riderBottomY >= obs.y + 4;
+
+              if (!obs.launched && onRampX && nearRampY) {
+                obs.launched = true;
+                rider.y = Math.min(rider.y, obs.y - rider.h + 4);
+                rider.vy = -14.2;
+                rider.onGround = false;
+                rider.jumpsUsed = 1;
+                rider.tilt = -0.34;
+                distanceM += 50;
+                spawnRoost(obs.x + obs.w * 0.75, obs.y + 6, 10);
+                spawnPopup(rider.x + rider.w / 2, rider.y - 12, "+50 SENT IT!");
+                updateHud();
+              }
+            } else if (checkCollision(obs)) {
+              endLap();
+              break;
+            }
+
+            if (obs.x + obs.w < -20) {
+              obstacles.splice(i, 1);
+            }
+          }
+
+          updateHud();
+        } else if (gameState === "ready") {
+          rider.wheelAngle += 0.08;
+        }
+
+        // Dust particles
+        for (let i = dustTrail.length - 1; i >= 0; i--) {
+          const p = dustTrail[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.life -= 0.045;
+          if (p.life <= 0) dustTrail.splice(i, 1);
+        }
+
+        // Floating popups
+        for (let i = floatingPopups.length - 1; i >= 0; i--) {
+          const pop = floatingPopups[i];
+          pop.y += pop.vy;
+          pop.life -= 0.024;
+          if (pop.life <= 0) floatingPopups.splice(i, 1);
+        }
+
+        drawBackground();
+        drawDust();
+        drawObstacles();
+        drawRider();
+        drawPopups();
+
+        if (gameState === "ready") {
+          ctx.fillStyle = "#111311";
+          ctx.font = "800 15px Rubik, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("PRESS SPACE OR TAP TO DROP IN", width / 2, groundY * 0.45);
+          ctx.textAlign = "left";
+        }
+
+        rafId = requestAnimationFrame(step);
+      }
+
+      function openGame() {
+        isOpen = true;
+        modal.classList.add("open");
+        resizeCanvas();
+        seedClouds();
+        resetLap(false);
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(step);
+      }
+
+      function closeGame() {
+        isOpen = false;
+        modal.classList.remove("open");
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      // Footer trigger button
+      if (openBtn) {
+        openBtn.addEventListener("click", openGame);
+      }
+
+      // Secret trigger: click the DBBC header logo 5 times within 3 seconds
+      if (navBrand) {
+        let logoClicks = 0;
+        let resetTimer = null;
+        navBrand.addEventListener("click", e => {
+          logoClicks++;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            logoClicks = 0;
+          }, 3000);
+          if (logoClicks >= 5) {
+            e.preventDefault();
+            logoClicks = 0;
+            openGame();
+          }
+        });
+      }
+
+      closeBtn.addEventListener("click", closeGame);
+      modal.addEventListener("click", e => {
+        if (e.target === modal) closeGame();
+      });
+
+      restartBtn.addEventListener("click", () => resetLap(true));
+      overlayRestart.addEventListener("click", () => resetLap(true));
+
+      // Pointer / touch controls on canvas
+      canvasWrap.addEventListener("pointerdown", e => {
+        if (e.target.closest("button")) return;
+        jumpHeld = true;
+        triggerJump();
+      });
+      window.addEventListener("pointerup", () => {
+        jumpHeld = false;
+      });
+
+      // Keyboard controls
+      document.addEventListener("keydown", e => {
+        if (!isOpen) return;
+        if (e.key === "Escape") {
+          closeGame();
+          return;
+        }
+        if (e.code === "Space" || e.code === "ArrowUp") {
+          e.preventDefault();
+          if (!e.repeat) {
+            jumpHeld = true;
+            triggerJump();
+          }
+        }
+      });
+      document.addEventListener("keyup", e => {
+        if (e.code === "Space" || e.code === "ArrowUp") {
+          jumpHeld = false;
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (isOpen) resizeCanvas();
+      });
     })();
   </script>
 </body>

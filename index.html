@@ -43,93 +43,34 @@
       scroll-behavior: smooth;
     }
 
+    /* ==========================================================================
+       KNOBBIE TIRE-TRACK SCROLLBAR
+       ========================================================================== */
+    ::-webkit-scrollbar {
+      width: 14px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--sage-tint);
+      border-left: 2px solid var(--ink-black);
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--ink-black);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24' viewBox='0 0 14 24'%3E%3Crect x='2' y='2' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='8' y='6' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='2' y='14' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='8' y='18' width='4' height='4' rx='1' fill='%238FA391'/%3E%3C/svg%3E");
+      background-repeat: repeat-y;
+      background-position: center;
+      border: 2px solid var(--ink-black);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--red-rock);
+    }
+
     body {
       font-family: var(--font-body);
       background-color: var(--bg-sage);
       color: var(--ink-black);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-    }
-
-    /* ==========================================================================
-       CUSTOM KNOBBIE TIRE-TRACK SCROLLBAR (NEO-BRUTALIST MTB TREAD)
-       ========================================================================== */
-    ::-webkit-scrollbar {
-      width: 16px;
-      height: 16px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background-color: var(--sage-tint);
-      border-left: var(--border-thick);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background-color: var(--ink-black);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Crect x='2' y='2' width='5' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='9' y='2' width='5' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='5' y='10' width='6' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='2' y='18' width='5' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='9' y='18' width='5' height='4' rx='1' fill='%238FA391'/%3E%3C/svg%3E");
-      background-repeat: repeat-y;
-      background-position: center;
-      border: 2px solid var(--ink-black);
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: var(--red-rock);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Crect x='2' y='2' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='9' y='2' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='5' y='10' width='6' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='2' y='18' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3Crect x='9' y='18' width='5' height='4' rx='1' fill='%23E6ECE6'/%3E%3C/svg%3E");
-    }
-
-    /* ==========================================================================
-       DUST PUFF & ROOST PARTICLE EFFECTS (CTA CLICKS + HERO HOVER)
-       ========================================================================== */
-    .dust-particle {
-      position: fixed;
-      top: 0;
-      left: 0;
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 9999;
-      border: 1.5px solid var(--ink-black);
-      will-change: transform, opacity;
-      animation: dustPuff var(--duration, 520ms) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-    }
-
-    @keyframes dustPuff {
-      0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 0.95;
-      }
-      100% {
-        transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--end-scale, 0.2));
-        opacity: 0;
-      }
-    }
-
-    .roost-particle {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: var(--size, 7px);
-      height: var(--size, 7px);
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 9999;
-      border: 1.5px solid var(--ink-black);
-      will-change: transform, opacity;
-      animation: roostFlick var(--duration, 560ms) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
-    }
-
-    @keyframes roostFlick {
-      0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
-      }
-      60% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translate(var(--dx, 40px), var(--dy, -20px)) scale(0.15);
-        opacity: 0;
-      }
     }
 
     /* ==========================================================================
@@ -216,7 +157,7 @@
     }
 
     /* ==========================================================================
-       HERO SECTION WITH DUSTY BERMS SCRIPT LOGO GRAPHIC
+       HERO SECTION WITH DUSTY BERMS SCRIPT LOGO GRAPHIC + HOVER-TO-ROOST
        ========================================================================== */
     .hero-banner {
       background-color: var(--sage-soft);
@@ -255,8 +196,13 @@
       max-width: 680px;
       overflow: visible;
       margin-bottom: 1.35rem;
-      position: relative;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: left center;
       cursor: pointer;
+    }
+
+    .hero-logo-wrap:hover {
+      transform: rotate(-2deg) scale(1.03) translateX(4px);
     }
 
     .hero-script-logo {
@@ -266,12 +212,6 @@
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
-      transform-origin: center bottom;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hero-logo-wrap:hover .hero-script-logo {
-      transform: rotate(-2deg) scale(1.03) translateX(4px);
     }
 
     .hero-title-fallback {
@@ -314,7 +254,6 @@
       border: var(--border-thick);
       box-shadow: var(--shadow-hard);
       transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
-      cursor: pointer;
     }
 
     .btn:hover {
@@ -327,7 +266,6 @@
       box-shadow: 1px 1px 0px var(--ink-black);
     }
 
-    /* Utah Red Rock reserved for primary CTA */
     .btn-primary {
       background-color: var(--red-rock);
       color: var(--white);
@@ -337,7 +275,6 @@
       background-color: var(--red-rock-hover);
     }
 
-    /* Crisp White & Black secondary CTAs */
     .btn-secondary {
       background-color: var(--white);
       color: var(--ink-black);
@@ -347,8 +284,21 @@
       background-color: var(--sage-tint);
     }
 
+    /* Dust Puff Particles */
+    .dust-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink-black);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+    }
+
     /* ==========================================================================
-       TOP CHANNELS & RIDE DROPS BAND (BELOW HERO, ABOVE RIDES & EVENTS)
+       TOP CHANNELS & RIDE DROPS BAND
        ========================================================================== */
     .channels-band {
       max-width: var(--max-w);
@@ -417,7 +367,6 @@
       color: var(--red-rock);
     }
 
-    /* Email Flyer Signup Box inside Ride Drops & Channels */
     .email-signup-box {
       margin-top: 1.15rem;
       padding-top: 1.1rem;
@@ -466,12 +415,6 @@
       font-size: 0.95rem;
       font-weight: 500;
       outline: none;
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .email-signup-input::placeholder {
-      color: var(--ink-muted);
-      opacity: 0.85;
     }
 
     .email-signup-input:focus {
@@ -492,34 +435,20 @@
       letter-spacing: 0.04em;
       box-shadow: 3px 3px 0px var(--ink-black);
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
     }
 
     .email-signup-btn:hover {
       background-color: var(--red-rock-hover);
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--ink-black);
-    }
-
-    .email-signup-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
     }
 
     .email-signup-status {
       font-size: 0.86rem;
       font-weight: 600;
-      color: var(--ink-black);
       min-height: 1.2em;
     }
 
-    .email-signup-status.success {
-      color: #1f5c2e;
-    }
-
-    .email-signup-status.error {
-      color: var(--red-rock);
-    }
+    .email-signup-status.success { color: #1f5c2e; }
+    .email-signup-status.error { color: var(--red-rock); }
 
     /* ==========================================================================
        SECTIONS & TYPOGRAPHY
@@ -531,13 +460,9 @@
       border-bottom: var(--border-thick);
     }
 
-    .section-header {
-      margin-bottom: 2rem;
-    }
-
+    .section-header { margin-bottom: 2rem; }
     .section-kicker {
       display: inline-block;
-      color: var(--ink-black);
       font-family: var(--font-display);
       font-size: 0.82rem;
       font-weight: 700;
@@ -552,13 +477,10 @@
       font-size: 2rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--ink-black);
-      letter-spacing: 0.01em;
       margin-bottom: 0.4rem;
     }
 
     .section-sub {
-      color: var(--ink-black);
       font-size: 1.02rem;
       font-weight: 500;
       max-width: 66ch;
@@ -570,27 +492,17 @@
       border-top: 2px dashed rgba(17, 19, 17, 0.35);
     }
 
-    .subsection-header {
-      margin-bottom: 1.35rem;
-    }
-
+    .subsection-header { margin-bottom: 1.35rem; }
     .subsection-header h3 {
       font-family: var(--font-display);
       font-size: 1.45rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--ink-black);
       margin-bottom: 0.25rem;
     }
 
-    .subsection-header p {
-      color: var(--ink-black);
-      font-size: 0.96rem;
-      font-weight: 500;
-    }
-
     /* ==========================================================================
-       FIRST-TIME RIDER SURVIVAL CARD (REPLACES .ride-checklist-bar)
+       FIRST-TIME RIDER SURVIVAL CARD
        ========================================================================== */
     .survival-card-wrap {
       margin-top: 1.35rem;
@@ -617,18 +529,14 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      transition: background-color 0.15s ease;
     }
 
-    .survival-toggle:hover {
-      background-color: var(--white);
-    }
+    .survival-toggle:hover { background-color: var(--white); }
 
     .survival-badge {
       background-color: var(--red-rock);
       color: var(--white);
       border: 1.5px solid var(--ink-black);
-      font-family: var(--font-display);
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.06em;
@@ -637,10 +545,7 @@
       flex-shrink: 0;
     }
 
-    .survival-title {
-      flex: 1;
-    }
-
+    .survival-title { flex: 1; }
     .survival-chevron {
       font-size: 1.35rem;
       line-height: 1;
@@ -648,7 +553,6 @@
       color: var(--red-rock);
       transition: transform 0.2s ease;
     }
-
     .survival-toggle[aria-expanded="true"] .survival-chevron {
       transform: rotate(45deg);
     }
@@ -697,19 +601,9 @@
       margin: 0;
     }
 
-    .survival-item ul {
-      padding-left: 1.15rem;
-    }
-
-    .survival-item li + li {
-      margin-top: 0.2rem;
-    }
-
-    .survival-footer {
-      margin-top: 0.9rem;
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-    }
+    .survival-item ul { padding-left: 1.15rem; }
+    .survival-item li + li { margin-top: 0.2rem; }
+    .survival-footer { margin-top: 0.9rem; font-size: 0.86rem; color: var(--ink-muted); }
 
     /* ==========================================================================
        LIVE EAMO DIRT & HERO DIRT WEATHER WIDGET
@@ -720,10 +614,7 @@
       border: var(--border-thick);
       border-radius: var(--radius);
       box-shadow: var(--shadow-hard);
-      padding: 1.15rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
+      padding: 1.15rem 1.3rem;
     }
 
     .dirt-widget-top {
@@ -731,174 +622,80 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px dashed rgba(17, 19, 17, 0.25);
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
     }
 
-    .dirt-widget-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .dirt-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background-color: var(--sage-tint);
-      color: var(--ink-black);
-      border: 1.5px solid var(--ink-black);
+    .dirt-widget-label {
       font-family: var(--font-display);
-      font-size: 0.72rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
+      letter-spacing: 0.05em;
     }
 
-    .dirt-live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background-color: var(--red-rock);
+    .dirt-status-pill {
       display: inline-block;
-    }
-
-    .dirt-widget-title {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--ink-black);
-      margin: 0;
-    }
-
-    .dirt-verdict-badge {
-      display: inline-flex;
-      align-items: center;
       background-color: var(--red-rock);
       color: var(--white);
       border: 1.5px solid var(--ink-black);
-      box-shadow: 2px 2px 0px var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.28rem 0.7rem;
       border-radius: 6px;
+      padding: 0.22rem 0.6rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .dirt-verdict-badge.is-hero {
-      background-color: #2D6A3E;
+    .dirt-status-pill.hero { background-color: #2e6b3d; }
+    .dirt-status-pill.mud { background-color: #6b4423; }
+    .dirt-status-pill.wind { background-color: #3a5a78; }
+
+    .dirt-verdict {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
     }
 
-    .dirt-verdict-badge.is-chill {
-      background-color: var(--ink-black);
+    .dirt-sub {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.85rem;
     }
 
-    .dirt-verdict-badge.is-dust {
-      background-color: var(--red-rock);
-    }
-
-    .dirt-verdict-text {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink-black);
-      margin: 0;
-      line-height: 1.45;
-    }
-
-    .dirt-stats-grid {
+    .dirt-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 0.65rem;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.6rem;
     }
 
     .dirt-stat-box {
       background-color: var(--sage-tint);
       border: 1.5px solid var(--ink-black);
-      border-radius: 8px;
-      padding: 0.6rem 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      border-radius: 7px;
+      padding: 0.5rem 0.7rem;
+      text-align: center;
     }
 
-    .dirt-stat-label {
+    .dirt-stat-box span {
+      display: block;
+      font-size: 0.72rem;
       font-family: var(--font-display);
-      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--ink-muted);
     }
 
-    .dirt-stat-value {
+    .dirt-stat-box strong {
       font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.02rem;
       color: var(--ink-black);
-      line-height: 1.15;
-    }
-
-    .dirt-widget-foot {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .flyers-toggle-row {
-      margin-top: 1.25rem;
-      display: flex;
-      justify-content: flex-start;
     }
 
     /* ==========================================================================
-       3-COLUMN RIDE VIBE BANNER INSIDE RIDES & EVENTS
-       ========================================================================== */
-    .vibe-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .sage-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.45rem;
-      background-color: var(--sage-tint);
-      border: var(--border-thick);
-      box-shadow: 3px 3px 0px var(--ink-black);
-      color: var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.7rem 0.95rem;
-      border-radius: 8px;
-    }
-
-    @media (max-width: 720px) {
-      .vibe-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ==========================================================================
-       CRISP WHITE CARDS ON SAGE BACKGROUND
+       CARDS & GRIDS
        ========================================================================== */
     .grid {
       display: grid;
@@ -920,7 +717,6 @@
       display: inline-block;
       align-self: flex-start;
       background-color: var(--sage-tint);
-      color: var(--ink-black);
       border: 1.5px solid var(--ink-black);
       font-family: var(--font-display);
       font-size: 0.76rem;
@@ -937,21 +733,11 @@
       font-size: 1.28rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.01em;
-      color: var(--ink-black);
       margin-bottom: 0.65rem;
     }
 
-    .card p,
-    .card li {
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-
-    .card strong {
-      color: var(--ink-black);
-      font-weight: 700;
-    }
+    .card p, .card li { color: var(--ink-muted); font-size: 0.95rem; }
+    .card strong { color: var(--ink-black); }
 
     .vibe-note {
       margin-top: auto;
@@ -969,18 +755,13 @@
       text-decoration: none;
       font-weight: 700;
       border-bottom: 2px solid var(--red-rock);
-      transition: color 0.15s ease;
     }
-
-    .ink-link:hover {
-      color: var(--red-rock);
-    }
+    .ink-link:hover { color: var(--red-rock); }
 
     .card-cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
       margin-top: 0.95rem;
       padding: 0.65rem 1rem;
       background-color: var(--red-rock);
@@ -991,161 +772,60 @@
       font-family: var(--font-display);
       font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
     }
 
-    .card-cta-btn:hover {
-      background-color: var(--red-rock-hover);
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--ink-black);
-    }
-
-    /* Monthly Segment Podium Archive Drawer */
     .podium-drawer {
       margin-top: 0.9rem;
       border-top: 1.5px dashed rgba(17, 19, 17, 0.3);
       padding-top: 0.75rem;
     }
-
     .podium-drawer summary {
       cursor: pointer;
       list-style: none;
       display: flex;
-      align-items: center;
       justify-content: space-between;
       font-family: var(--font-display);
       font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-black);
       padding: 0.45rem 0.65rem;
       background-color: var(--sage-tint);
       border: 1.5px solid var(--ink-black);
       border-radius: 7px;
-      user-select: none;
     }
-
-    .podium-drawer summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .podium-drawer summary::after {
-      content: "+";
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--red-rock);
-    }
-
-    .podium-drawer[open] summary::after {
-      content: "−";
-    }
-
-    .podium-list {
-      margin-top: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
+    .podium-list { margin-top: 0.65rem; display: flex; flex-direction: column; gap: 0.6rem; }
     .podium-month-box {
       background-color: var(--sage-tint);
       border: 1.5px solid var(--ink-black);
       border-radius: 7px;
       padding: 0.6rem 0.75rem;
     }
-
     .podium-month-head {
       font-family: var(--font-display);
       font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--ink-black);
       margin-bottom: 0.35rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.25rem;
     }
-
-    .podium-month-seg {
-      color: var(--red-rock);
-      text-decoration: none;
-      border-bottom: 1.5px solid transparent;
-      transition: border-color 0.15s ease;
-    }
-
-    a.podium-month-seg:hover {
-      border-bottom-color: var(--red-rock);
-    }
-
-    .podium-rows {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
+    .podium-month-seg { color: var(--red-rock); text-decoration: none; }
+    .podium-rows { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
     .podium-rows li {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-size: 0.84rem;
-      color: var(--ink-black);
       padding: 0.2rem 0.45rem;
       background-color: var(--white);
       border-radius: 5px;
       border: 1px solid rgba(17, 19, 17, 0.2);
     }
-
-    .podium-rank {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.76rem;
-      color: var(--red-rock);
-      margin-right: 0.4rem;
-    }
-
-    .podium-time {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
-
-    /* Channel & Sponsor List Styling */
-    .channel-list {
-      list-style: none;
-      padding-left: 0;
-      margin-top: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .channel-list li {
-      margin-bottom: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.6rem 0.8rem;
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 7px;
-    }
-
-    .channel-label {
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-black);
-    }
+    .podium-rank { font-family: var(--font-display); font-weight: 800; font-size: 0.76rem; color: var(--red-rock); margin-right: 0.4rem; }
+    .podium-time { font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; color: var(--ink-muted); }
 
     .sponsor-callout {
       margin-top: 0.85rem;
@@ -1155,54 +835,26 @@
       border-left: 5px solid var(--red-rock);
       border-radius: 8px;
     }
-
     .sponsor-kicker {
       display: block;
       font-family: var(--font-display);
       font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--ink-muted);
       margin-bottom: 0.45rem;
     }
-
     .sponsor-logo-link {
       display: inline-flex;
-      align-items: center;
       background-color: var(--white);
       border: 1.5px solid var(--ink-black);
       border-radius: 8px;
       padding: 0.55rem 0.85rem;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .sponsor-logo-img { height: 44px; width: auto; max-width: 100%; object-fit: contain; display: block; }
+    .sponsor-name-fallback { display: none; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: var(--ink-black); }
 
-    .sponsor-logo-link:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--ink-black);
-    }
-
-    .sponsor-logo-img {
-      height: 44px;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .sponsor-name-fallback {
-      display: none;
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-black);
-    }
-
-    /* ==========================================================================
-       FOUNDER PHOTO CARD STYLING (WHO WE ARE SECTION)
-       ========================================================================== */
     .founder-photo-wrap {
       width: 100%;
       max-height: 300px;
@@ -1213,66 +865,23 @@
       background-color: var(--sage-tint);
       margin-bottom: 1rem;
     }
+    .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 
-    .founder-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
-    /* ==========================================================================
-       CLUB MERCH DUAL PHOTO PREVIEW (COMMUNITY & LOCAL PARTNERS SECTION)
-       ========================================================================== */
-    .merch-photo-grid {
-      display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.65rem;
-      margin-bottom: 1rem;
-    }
-
-    .merch-photo-grid.has-photos {
-      display: grid;
-    }
-
-    .merch-photo-grid.single-photo {
-      grid-template-columns: 1fr;
-    }
-
+    .merch-photo-grid { display: none; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
+    .merch-photo-grid.has-photos { display: grid; }
+    .merch-photo-grid.single-photo { grid-template-columns: 1fr; }
     .merch-photo-wrap {
       display: none;
-      width: 100%;
       aspect-ratio: 4 / 5;
       border: var(--border-thick);
       border-radius: 8px;
       overflow: hidden;
-      background-color: var(--sage-tint);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .merch-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .merch-photo-wrap:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--ink-black);
-    }
-
-    .merch-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* ==========================================================================
-       PAST RIDE FLYERS GRID (REVERSE 00n ORDER FROM images/ride-flyers/)
-       ========================================================================== */
-    .flyers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-
+    .flyers-toggle-row { margin-top: 1.25rem; display: flex; }
+    .flyers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
     .flyer-card {
       background-color: var(--white);
       border: var(--border-thick);
@@ -1280,71 +889,19 @@
       box-shadow: var(--shadow-hard);
       overflow: hidden;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .flyer-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px var(--ink-black);
-    }
-
-    .flyer-frame {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background-color: var(--sage-tint);
-      overflow: hidden;
-    }
-
-    .flyer-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .flyer-card:hover .flyer-frame img {
-      transform: scale(1.03);
-    }
-
+    .flyer-frame { aspect-ratio: 3 / 4; background-color: var(--sage-tint); overflow: hidden; }
+    .flyer-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .flyer-meta {
       padding: 0.65rem 0.85rem;
       border-top: var(--border-thick);
-      background-color: var(--white);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
     }
+    .flyer-title { font-family: var(--font-display); font-size: 0.88rem; font-weight: 800; text-transform: uppercase; }
+    .flyer-zoom-hint { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--red-rock); }
 
-    .flyer-title {
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-black);
-    }
-
-    .flyer-zoom-hint {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--red-rock);
-    }
-
-    /* ==========================================================================
-       DYNAMIC GALLERY GRID & LIGHTBOX (AUTO-LOADED FROM images/gallery/)
-       ========================================================================== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
     .photo-card {
       background-color: var(--white);
       border: var(--border-thick);
@@ -1352,32 +909,9 @@
       box-shadow: var(--shadow-hard);
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .photo-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px var(--ink-black);
-    }
-
-    .photo-frame {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background-color: var(--sage-tint);
-      overflow: hidden;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .photo-card:hover .photo-frame img {
-      transform: scale(1.04);
-    }
+    .photo-frame { aspect-ratio: 4 / 3; background-color: var(--sage-tint); overflow: hidden; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .gallery-empty {
       background-color: var(--white);
@@ -1387,25 +921,9 @@
       padding: 2rem 1.5rem;
       text-align: center;
       color: var(--ink-muted);
-      font-weight: 500;
     }
 
-    .gallery-empty code {
-      color: var(--ink-black);
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      padding: 0.15rem 0.45rem;
-      border-radius: 5px;
-      font-weight: 700;
-    }
-
-    .gallery-diag {
-      margin-top: 0.75rem;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    /* Lightbox Overlay */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -1416,11 +934,7 @@
       justify-content: center;
       padding: 1.25rem;
     }
-
-    .lightbox.open {
-      display: flex;
-    }
-
+    .lightbox.open { display: flex; }
     .lightbox-inner {
       position: relative;
       max-width: 92vw;
@@ -1431,16 +945,7 @@
       padding: 0.5rem;
       box-shadow: 6px 6px 0px var(--ink-black);
     }
-
-    .lightbox-inner img {
-      max-width: 88vw;
-      max-height: 80vh;
-      width: auto;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-    }
-
+    .lightbox-inner img { max-width: 88vw; max-height: 80vh; display: block; border-radius: 6px; }
     .lightbox-close {
       position: absolute;
       top: -14px;
@@ -1455,54 +960,162 @@
       font-size: 1.1rem;
       font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 2px 2px 0px var(--ink-black);
     }
 
     /* ==========================================================================
-       CLOSING MOTTO BANNER & FOOTER (USING DBBC MONOGRAM LOGO)
+       CLAVICLE-BREAKER: BERM DODGER MINI-GAME MODAL (MOBILE-FRIENDLY)
        ========================================================================== */
+    .game-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(17, 19, 17, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .game-modal.open { display: flex; }
+
+    .game-card {
+      width: min(680px, 100%);
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius);
+      box-shadow: 8px 8px 0px var(--ink-black);
+      overflow: hidden;
+    }
+
+    .game-header {
+      background-color: var(--sage);
+      border-bottom: var(--border-thick);
+      padding: 0.7rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .game-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .game-hud {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .sugar-pill {
+      display: none;
+      background-color: #f4b400;
+      color: var(--ink-black);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 5px;
+      padding: 0.12rem 0.45rem;
+      font-size: 0.72rem;
+    }
+    .sugar-pill.active { display: inline-block; }
+
+    .game-btn-sm {
+      background-color: var(--white);
+      color: var(--ink-black);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 5px;
+      padding: 0.2rem 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .game-btn-sm.close { background-color: var(--red-rock); color: var(--white); }
+
+    .game-canvas-wrap {
+      position: relative;
+      background-color: var(--sage-tint);
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 240px;
+      cursor: pointer;
+    }
+
+    .game-controls-bar {
+      background-color: var(--white);
+      border-top: var(--border-thick);
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .touch-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .touch-btn {
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: var(--border-thick);
+      border-radius: 6px;
+      padding: 0.4rem 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink-black);
+    }
+    .touch-btn.alt { background-color: var(--sage); color: var(--ink-black); }
+    .touch-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--ink-black); }
+
+    .game-trigger-btn {
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: var(--border-thick);
+      border-radius: 7px;
+      padding: 0.45rem 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: 3px 3px 0px var(--ink-black);
+      cursor: pointer;
+    }
+
+    /* Banner & Footer */
     .signoff-banner {
       background-color: var(--sage-soft);
       border-bottom: var(--border-thick);
       padding: 2.5rem 1.25rem;
       text-align: center;
     }
-
-    .signoff-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .signoff-monogram {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: multiply;
-    }
-
-    .signoff-motto {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 4vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-black);
-    }
+    .signoff-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .signoff-monogram { width: 100%; max-width: 320px; height: auto; mix-blend-mode: multiply; }
+    .signoff-motto { font-family: var(--font-display); font-size: clamp(1.55rem, 4vw, 2.4rem); font-weight: 800; text-transform: uppercase; }
 
     footer {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 2rem 1.25rem 3rem;
-      color: var(--ink-black);
       font-size: 0.92rem;
       font-weight: 600;
       display: flex;
@@ -1511,302 +1124,27 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-
-    .footer-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .footer-logo {
-      height: 64px;
-      width: auto;
-      max-width: none;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: multiply;
-    }
-
-    /* ==========================================================================
-       CLAVICLE-BREAKER / BERM DODGER MINI-GAME MODAL (ZERO EXTERNAL ASSETS)
-       ========================================================================== */
-    .cb-trigger-btn {
-      background-color: var(--ink-black);
-      color: var(--white);
-      border: 2px solid var(--ink-black);
-      border-radius: 6px;
-      padding: 0.45rem 0.85rem;
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      box-shadow: 3px 3px 0px var(--red-rock);
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
-    }
-
-    .cb-trigger-btn:hover {
-      background-color: var(--red-rock);
-      box-shadow: 3px 3px 0px var(--ink-black);
-      transform: translate(-1px, -1px);
-    }
-
-    .cb-trigger-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink-black);
-    }
-
-    .cb-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background-color: rgba(17, 19, 17, 0.86);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .cb-modal.open {
-      display: flex;
-    }
-
-    .cb-window {
-      position: relative;
-      width: 100%;
-      max-width: 740px;
-      background-color: var(--sage-tint);
-      border: 4px solid #111311;
-      border-radius: 12px;
-      box-shadow: 8px 8px 0px #111311;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .cb-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      border-bottom: 3px solid var(--ink-black);
-      padding-bottom: 0.65rem;
-    }
-
-    .cb-title-group {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .cb-badge {
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: 2px solid var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.18rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .cb-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 3vw, 1.4rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-black);
-      letter-spacing: 0.02em;
-      margin: 0;
-    }
-
-    .cb-close-btn {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      border-radius: 8px;
-      background-color: var(--white);
-      color: var(--ink-black);
-      border: 2.5px solid var(--ink-black);
-      box-shadow: 2px 2px 0px var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .cb-close-btn:hover {
-      background-color: var(--red-rock);
-      color: var(--white);
-      transform: translate(-1px, -1px);
-    }
-
-    .cb-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-black);
-    }
-
-    .cb-stat-pill {
-      background-color: var(--white);
-      border: 2px solid var(--ink-black);
-      border-radius: 6px;
-      padding: 0.25rem 0.65rem;
-      box-shadow: 2px 2px 0px var(--ink-black);
-    }
-
-    .cb-stat-pill span {
-      color: var(--red-rock);
-    }
-
-    .cb-canvas-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 7;
-      min-height: 210px;
-      background-color: #DCE5DC;
-      border: 3px solid var(--ink-black);
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    .cb-canvas-wrap canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .cb-overlay {
-      position: absolute;
-      inset: 0;
-      background-color: rgba(230, 236, 230, 0.9);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1rem;
-      gap: 0.65rem;
-    }
-
-    .cb-overlay.hidden {
-      display: none;
-    }
-
-    .cb-overlay-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 3.5vw, 1.55rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--red-rock);
-      margin: 0;
-    }
-
-    .cb-overlay-msg {
-      max-width: 44ch;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink-black);
-      line-height: 1.4;
-      margin: 0;
-    }
-
-    .cb-controls-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .cb-restart-btn {
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: 2.5px solid var(--ink-black);
-      border-radius: 7px;
-      padding: 0.55rem 1.15rem;
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      box-shadow: 3px 3px 0px var(--ink-black);
-      cursor: pointer;
-      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
-    }
-
-    .cb-restart-btn:hover {
-      background-color: var(--red-rock-hover);
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--ink-black);
-    }
-
-    .cb-restart-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink-black);
-    }
+    .footer-left { display: inline-flex; align-items: center; gap: 0.75rem; }
+    .footer-logo { height: 64px; width: auto; mix-blend-mode: multiply; }
 
     @media (max-width: 640px) {
-      .nav-wrap {
-        padding: 0.4rem 0.9rem;
-        gap: 0.45rem;
-      }
-      .brand-monogram {
-        height: 34px;
-      }
-      .brand-fallback {
-        font-size: 0.95rem;
-        padding: 0.15rem 0.45rem;
-      }
-      nav {
-        gap: 0.65rem;
-      }
-      nav a {
-        font-size: 0.76rem;
-        letter-spacing: 0.02em;
-        padding: 0.2rem 0.1rem;
-      }
-      .nav-hide-mobile {
-        display: none;
-      }
-      .hero {
-        padding: 2.5rem 1.25rem 3rem;
-      }
+      .nav-wrap { padding: 0.4rem 0.9rem; gap: 0.45rem; }
+      .brand-monogram { height: 34px; }
+      nav { gap: 0.65rem; }
+      nav a { font-size: 0.76rem; }
+      .nav-hide-mobile { display: none; }
+      .hero { padding: 2.5rem 1.25rem 3rem; }
+      #gameCanvas { height: 210px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- STICKY NAVIGATION WITH STACKED DBBC MONOGRAM MARK -->
+  <!-- STICKY NAVIGATION -->
   <header>
     <div class="nav-wrap">
-      <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
+      <a href="#" class="brand" id="navBrandLogo" aria-label="Dusty Berms Bicycle Club Home">
         <img
-          data-asset="images/logo.png"
           src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
           alt="DBBC Monogram Logo"
           class="brand-monogram"
@@ -1824,16 +1162,13 @@
   </header>
 
   <main>
-    <!-- HERO SECTION FEATURING DUSTY BERMS SCRIPT LOGO -->
+    <!-- HERO SECTION -->
     <div class="hero-banner">
       <div class="hero">
         <div class="eyebrow">Utah-Based Social Enduro MTB Club</div>
 
-        <div class="hero-logo-wrap">
+        <div class="hero-logo-wrap" id="heroLogoWrap">
           <img
-            id="heroLogoImg"
-            data-asset="images/dusty_berms_script_logo.png"
-            data-fallback-asset="images/hero-banner.jpg"
             src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty_berms_script_logo.png"
             alt="Dusty Berms Bicycle Club"
             class="hero-script-logo"
@@ -1854,7 +1189,7 @@
       </div>
     </div>
 
-    <!-- RIDE DROPS & CHANNELS (PROMINENT TOP BOX BELOW HERO) -->
+    <!-- RIDE DROPS & CHANNELS -->
     <div class="channels-band" id="channels">
       <article class="channels-card">
         <div class="channels-card-top">
@@ -1873,27 +1208,19 @@
             <span class="channel-label">Strava</span>
             <span class="channel-value">Dusty Berms Club &rarr;</span>
           </a>
-          <a id="groupmeInviteLink" href="https://groupme.com/join_group/118223591/OW63mwVD" target="_blank" rel="noopener" class="channel-pill-link">
+          <a href="https://groupme.com/join_group/118223591/OW63mwVD" target="_blank" rel="noopener" class="channel-pill-link">
             <span class="channel-label">GroupMe</span>
             <span class="channel-value">Join Club Chat &rarr;</span>
           </a>
         </div>
 
-        <!-- EMAIL RIDE FLYERS SIGNUP -->
         <div class="email-signup-box">
           <div class="email-signup-header">
             <span class="email-signup-title">Get Ride Flyers by Email</span>
             <span class="email-signup-note">Ride flyers only, no spam &mdash; unsubscribe anytime.</span>
           </div>
           <form class="email-signup-form" id="flyerEmailForm">
-            <input
-              type="email"
-              id="flyerEmailInput"
-              class="email-signup-input"
-              placeholder="you@example.com"
-              aria-label="Email address for ride flyers"
-              required
-            />
+            <input type="email" id="flyerEmailInput" class="email-signup-input" placeholder="you@example.com" required />
             <button type="submit" class="email-signup-btn" id="flyerEmailBtn">Get Flyers</button>
           </form>
           <div class="email-signup-status" id="flyerEmailStatus" aria-live="polite"></div>
@@ -1926,22 +1253,11 @@
           <p style="margin-top:0.65rem;">
             To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.
           </p>
-          <a
-            id="segmentLeaderboardLink"
-            href="https://www.strava.com/segments/38455211?filter=club&club_id=2371793"
-            target="_blank"
-            rel="noopener"
-            class="card-cta-btn"
-          >This Month&rsquo;s Segment: Captain AHAB -&gt; Brass Monkey Short &rarr;</a>
-          <p style="margin-top:0.5rem; font-size:0.82rem; color:var(--ink-muted);">
-            Tip: Switch the Strava leaderboard filter to <strong>Clubs &rarr; Dusty Berms</strong> and <strong>This Month</strong>.
-          </p>
+          <a id="segmentLeaderboardLink" href="https://www.strava.com/segments/38455211?filter=club&club_id=2371793" target="_blank" rel="noopener" class="card-cta-btn">This Month&rsquo;s Segment: Captain AHAB -&gt; Brass Monkey Short &rarr;</a>
           <details class="podium-drawer" id="pastPodiumsDrawer">
             <summary>Past Monthly Podiums</summary>
             <div class="podium-list" id="pastPodiumsList">
-              <p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">
-                Connect your Google Sheet CSV link in <code>index.html</code> to display monthly top-3 finishers.
-              </p>
+              <p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">Loading monthly podiums...</p>
             </div>
           </details>
           <div class="vibe-note">Strava Club Members Only &bull; Eagle Mountain</div>
@@ -1956,15 +1272,9 @@
         </article>
       </div>
 
-      <!-- FIRST-TIME RIDER SURVIVAL CARD (REPLACES TRAIL LEVEL & GEAR CHECKLIST) -->
+      <!-- FIRST-TIME RIDER SURVIVAL CARD -->
       <div class="survival-card-wrap" aria-label="First-Time Rider Survival Card">
-        <button
-          type="button"
-          class="survival-toggle"
-          id="survivalToggle"
-          aria-expanded="false"
-          aria-controls="survivalBody"
-        >
+        <button type="button" class="survival-toggle" id="survivalToggle" aria-expanded="false" aria-controls="survivalBody">
           <span class="survival-badge">NEW HERE?</span>
           <span class="survival-title">First-Time Rider Survival Card</span>
           <span class="survival-chevron" aria-hidden="true">+</span>
@@ -1974,13 +1284,11 @@
           <p class="survival-intro">
             Showing up to a new group ride can feel weird. Here is what to expect so you can roll up relaxed and ready to ride.
           </p>
-
           <div class="survival-grid">
             <div class="survival-item">
               <strong>Trail Ratings &amp; Skill Level</strong>
               <p>Mostly blue &amp; black singletrack with optional ride/hike arounds and feature sessioning. No one gets dropped on the climbs, regroup after the descents.</p>
             </div>
-
             <div class="survival-item">
               <strong>What to Bring</strong>
               <ul>
@@ -1990,18 +1298,15 @@
               </ul>
               <p style="margin-top: 0.35rem;"><em>Ride at your own risk.</em></p>
             </div>
-
             <div class="survival-item">
               <strong>What Bike Do I Need?</strong>
-              <p>Most riders are on enduro or trail bikes, though nobody cares if you show up on a hardtail or an older rig. eMTBs are welcome too, just keep in mind the climb pace is set for standard MTBs. Working brakes and knobby tires will get it done.</p>
+              <p>Most riders are on enduro or trail bikes, though nobody cares if you show up on a hardtail or an older rig. eMTBs are welcome, but pace is for standard MTBs.</p>
             </div>
-
             <div class="survival-item">
               <strong>The Vibe</strong>
               <p>No egos, no gatekeeping, zero cost. Walk the features you do not feel like hitting, cheer for the crew, and introduce yourself at the trailhead.</p>
             </div>
           </div>
-
           <p class="survival-footer">
             Still have a question before rollout? Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a>.
           </p>
@@ -2009,45 +1314,22 @@
       </div>
 
       <!-- LIVE EAMO DIRT & HERO DIRT WEATHER WIDGET -->
-      <div class="dirt-widget" id="eamoDirtWidget" aria-label="Live Eagle Mountain Dirt Report">
+      <div class="dirt-widget" id="dirtWidget">
         <div class="dirt-widget-top">
-          <div class="dirt-widget-title-wrap">
-            <span class="dirt-kicker"><span class="dirt-live-dot" aria-hidden="true"></span>Live &bull; Eagle Mountain</span>
-            <h3 class="dirt-widget-title">EaMo Dirt &amp; Hero Dirt Report</h3>
-          </div>
-          <span class="dirt-verdict-badge is-chill" id="dirtVerdictBadge">Sniffing the dirt...</span>
+          <span class="dirt-widget-label">Live Eagle Mountain Dirt Report</span>
+          <span class="dirt-status-pill" id="dirtBadge">Checking Sky...</span>
         </div>
-
-        <p class="dirt-verdict-text" id="dirtVerdictText">
-          Checking live Open-Meteo telemetry for Eagle Mountain singletrack...
-        </p>
-
-        <div class="dirt-stats-grid">
-          <div class="dirt-stat-box">
-            <span class="dirt-stat-label">Temp</span>
-            <span class="dirt-stat-value" id="dirtStatTemp">--&deg;F</span>
-          </div>
-          <div class="dirt-stat-box">
-            <span class="dirt-stat-label">Wind</span>
-            <span class="dirt-stat-value" id="dirtStatWind">-- mph</span>
-          </div>
-          <div class="dirt-stat-box">
-            <span class="dirt-stat-label">Humidity</span>
-            <span class="dirt-stat-value" id="dirtStatHumidity">--%</span>
-          </div>
-          <div class="dirt-stat-box">
-            <span class="dirt-stat-label">48h Precip</span>
-            <span class="dirt-stat-value" id="dirtStatPrecip">-- in</span>
-          </div>
-        </div>
-
-        <div class="dirt-widget-foot">
-          <span>Highly unscientific readout powered by Open-Meteo &bull; 40.3141&deg;N, 112.0069&deg;W</span>
-          <span id="dirtUpdatedAt"></span>
+        <div class="dirt-verdict" id="dirtVerdict">Sniffing the dirt out at Eagle Mountain...</div>
+        <div class="dirt-sub" id="dirtSub">Pulling live weather and 48-hour precip from Open-Meteo.</div>
+        <div class="dirt-stats">
+          <div class="dirt-stat-box"><span>Temp</span><strong id="dirtTemp">--</strong></div>
+          <div class="dirt-stat-box"><span>Wind</span><strong id="dirtWind">--</strong></div>
+          <div class="dirt-stat-box"><span>Humidity</span><strong id="dirtHum">--</strong></div>
+          <div class="dirt-stat-box"><span>48h Precip</span><strong id="dirtPrecip">--</strong></div>
         </div>
       </div>
 
-      <!-- UPCOMING / RECENT RIDES SUBSECTION (TOP 3 MOST RECENT 00n FLYERS + SHOW ALL TOGGLE) -->
+      <!-- UPCOMING / RECENT RIDES -->
       <div class="subsection-wrap" id="recent-rides">
         <div class="subsection-header">
           <h3>Upcoming / Recent Rides</h3>
@@ -2073,38 +1355,21 @@
         <article class="card">
           <span class="badge">Club Sponsor</span>
           <h3>Powered by Local Bike Culture</h3>
-          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT. Check them out for all your MTB needs!</p>
+          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
           <div class="sponsor-callout">
             <span class="sponsor-kicker">Sponsored By</span>
-            <a
-              href="https://utahmountainbiking.com/"
-              target="_blank"
-              rel="noopener"
-              class="sponsor-logo-link"
-              aria-label="Utah Mountain Biking Website"
-            >
-              <img
-                data-asset="images/utah_mountain_biking.png"
-                src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png"
-                alt="Utah Mountain Biking"
-                class="sponsor-logo-img"
-                onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';"
-              />
+            <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="sponsor-logo-link">
+              <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png" alt="Utah Mountain Biking" class="sponsor-logo-img" onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';" />
               <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
             </a>
           </div>
-          <p style="margin-top:0.85rem;">
-            Want your brand to be part of DBBC rides and events? Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a>.
-          </p>
+          <p style="margin-top:0.85rem;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
         </article>
 
         <article class="card">
           <span class="badge">Trailhead Drives</span>
           <h3>Charity Events</h3>
           <p>Our enduro races double as fundraisers and collection drives for local charities and food banks. To date, we&rsquo;ve raised <strong>hundreds of dollars</strong> and collected <strong>over a hundred pounds of supplies</strong> for Utah families.</p>
-          <p style="margin-top:0.75rem;">
-            Want to sponsor, offer podium prizes, or otherwise team up on a future charity ride? Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> with ideas!
-          </p>
           <div class="vibe-note">Local Charities &amp; Food Banks &bull; Trailhead Giving</div>
         </article>
 
@@ -2112,32 +1377,11 @@
           <span class="badge">Club Merch &bull; $20</span>
           <h3>DBBC &times; Utah Mountain Biking Tee</h3>
           <div class="merch-photo-grid" id="merchPhotoGrid">
-            <div class="merch-photo-wrap" id="merchPhotoWrap1" title="Click to enlarge front/detail">
-              <img
-                id="merchPhotoImg1"
-                data-asset="images/merch-shirt-1.jpeg"
-                src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg"
-                alt="DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 1"
-                loading="lazy"
-              />
-            </div>
-            <div class="merch-photo-wrap" id="merchPhotoWrap2" title="Click to enlarge view 2">
-              <img
-                id="merchPhotoImg2"
-                data-asset="images/merch-shirt-2.jpeg"
-                src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg"
-                alt="DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 2"
-                loading="lazy"
-              />
-            </div>
+            <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
+            <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg" alt="DBBC Tee 2" loading="lazy" /></div>
           </div>
-          <p>
-            <strong>Hand bleach-dyed</strong> cotton tees featuring Dusty Berms and Utah Mountain Biking logos on the left chest.
-          </p>
-          <p style="margin-top:0.65rem;">
-            <strong>100% of profits</strong> go directly toward funding club rides, trailhead snacks, and community events. Grab one at a group ride or email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> for available sizes.
-          </p>
-          <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed &bull; All Profits Fund Club Rides</div>
+          <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club rides and snacks.</p>
+          <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed</div>
         </article>
       </div>
     </section>
@@ -2152,63 +1396,67 @@
         <article class="card">
           <span class="badge">Our Story</span>
           <h3>Community Over Competition</h3>
-          <p>
-            Dusty Berms started with a simple goal: build a welcoming local crew around enduro-style riding without the intimidation or entry fees. Whether you&rsquo;re looking for a low-pressure bridge into enduro racing or just want good people to hang out and grab snacks with at the trailhead after laps, there&rsquo;s a spot for you here.
-          </p>
-          <p style="margin-top:0.75rem;">
-            DBBC is <strong>free to join</strong> and <strong>not-for-profit</strong>, a grassroots club built for anyone who loves sharing the stoke of mountain biking and giving back to the trails and community.
-          </p>
+          <p>Dusty Berms started with a simple goal: build a welcoming local crew around enduro-style riding without the intimidation or entry fees.</p>
           <div class="vibe-note">Free to Join &bull; Not-For-Profit &bull; Trail-First</div>
         </article>
-
         <article class="card">
           <span class="badge">Club Founder</span>
           <h3>Elliot Adair</h3>
           <div class="founder-photo-wrap" id="founderPhotoWrap">
-            <img
-              id="founderPhotoImg"
-              data-asset="images/founder.jpeg"
-              src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/founder.jpeg"
-              alt="Elliot Adair, Dusty Berms Bicycle Club Founder"
-              loading="lazy"
-            />
+            <img id="founderPhotoImg" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/founder.jpeg" alt="Elliot Adair" loading="lazy" />
           </div>
-          <p>
-            What&rsquo;s up! I&rsquo;m Shmelliot, local amateur enduro racer, mountain and desert lover, and dad of three little dudes based in Utah County. I wanted to start Dusty Berms after I shattered my clavicle on Janky Doodle. Being sidelined for a few months caused me to reflect on my MTB journey, and I wanted to help build some local community and find more awesome people to ride with. Come join our crew!
-          </p>
+          <p>What&rsquo;s up! I&rsquo;m Shmelliot, local amateur enduro racer, mountain and desert lover, and dad of three little dudes based in Utah County.</p>
         </article>
       </div>
     </section>
 
-    <!-- DYNAMIC PHOTO GALLERY (AUTO-POPULATED FROM images/gallery/) -->
+    <!-- GALLERY -->
     <section id="gallery" style="border-bottom:none;">
-      <div class="section-header">
-        <h2>Gallery</h2>
-      </div>
+      <div class="section-header"><h2>Gallery</h2></div>
       <div id="galleryContainer">
-        <div class="gallery-empty" id="galleryStatus">Loading trail photos from <code>images/gallery/</code>...</div>
+        <div class="gallery-empty">Loading trail photos from <code>images/gallery/</code>...</div>
       </div>
     </section>
   </main>
 
-  <!-- LIGHTBOX FOR GALLERY & FLYERS -->
-  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
-      <img src="" alt="Enlarged Dusty Berms image" id="lightboxImg" />
+      <button type="button" class="lightbox-close" id="lightboxClose">&times;</button>
+      <img src="" alt="Enlarged image" id="lightboxImg" />
     </div>
   </div>
 
-  <!-- CLOSING BANNER WITH COMPACT SCRIPT LOGO -->
+  <!-- CLAVICLE-BREAKER MINI-GAME MODAL -->
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="Clavicle-Breaker Mini-Game">
+    <div class="game-card">
+      <div class="game-header">
+        <span class="game-title">Clavicle-Breaker: Berm Dodger</span>
+        <div class="game-hud">
+          <span class="sugar-pill" id="sugarPill">SUGAR RUSH 5s</span>
+          <span><span id="gameScore">0</span>m</span>
+          <span style="opacity:0.7;">HI <span id="gameHi">0</span>m</span>
+          <button type="button" class="game-btn-sm" id="sfxToggleBtn">SFX: ON</button>
+          <button type="button" class="game-btn-sm close" id="gameCloseBtn">&times;</button>
+        </div>
+      </div>
+      <div class="game-canvas-wrap">
+        <canvas id="gameCanvas" width="680" height="240"></canvas>
+      </div>
+      <div class="game-controls-bar">
+        <span>Desktop: <strong>Space / ↑</strong> Jump · <strong>B / Shift / ↓</strong> Backflip</span>
+        <div class="touch-controls">
+          <button type="button" class="touch-btn" id="touchJumpBtn">Jump</button>
+          <button type="button" class="touch-btn alt" id="touchFlipBtn">Backflip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING BANNER -->
   <div class="signoff-banner">
     <div class="signoff-inner">
-      <img
-        data-asset="images/dusty_berms_script_logo.png"
-        src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty_berms_script_logo.png"
-        alt="Dusty Berms Bicycle Club"
-        class="signoff-monogram"
-        onerror="this.style.display='none'"
-      />
+      <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty_berms_script_logo.png" alt="Dusty Berms Bicycle Club" class="signoff-monogram" onerror="this.style.display='none'" />
       <div class="signoff-motto">No Egos &bull; Everyone&rsquo;s Welcome</div>
     </div>
   </div>
@@ -2216,62 +1464,20 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-left">
-      <img
-        data-asset="images/logo.png"
-        src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
-        alt="DBBC"
-        class="footer-logo"
-        onerror="this.style.display='none'"
-      />
+      <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png" alt="DBBC" class="footer-logo" onerror="this.style.display='none'" />
       <span>&copy; <span id="year"></span> Dusty Berms Bicycle Club &bull; dustyberms.org</span>
     </div>
-    <button type="button" class="cb-trigger-btn" id="openClavicleBreaker">
-      DO NOT PRESS: CLAVICLE-BREAKER
-    </button>
+    <button type="button" class="game-trigger-btn" id="openGameBtn">DO NOT PRESS: CLAVICLE-BREAKER</button>
   </footer>
 
-  <!-- CLAVICLE-BREAKER / BERM DODGER MODAL -->
-  <div class="cb-modal" id="cbModal" role="dialog" aria-modal="true" aria-labelledby="cbModalTitle">
-    <div class="cb-window">
-      <div class="cb-header">
-        <div class="cb-title-group">
-          <span class="cb-badge">DBBC Mini-Game</span>
-          <h3 class="cb-title" id="cbModalTitle">Clavicle-Breaker: Berm Dodger</h3>
-        </div>
-        <button type="button" class="cb-close-btn" id="cbCloseBtn" aria-label="Close game">&times;</button>
-      </div>
-
-      <div class="cb-hud">
-        <div class="cb-stat-pill">Distance: <span id="cbScore">0m / 0ft</span></div>
-        <div class="cb-stat-pill">Best Lap: <span id="cbHighScore">0m / 0ft</span></div>
-      </div>
-
-      <div class="cb-canvas-wrap" id="cbCanvasWrap" title="Tap, Click, or Press Space to Jump">
-        <canvas id="cbCanvas"></canvas>
-        <div class="cb-overlay hidden" id="cbOverlay">
-          <h4 class="cb-overlay-title" id="cbOverlayTitle">CRASHED</h4>
-          <p class="cb-overlay-msg" id="cbOverlayMsg">Oop, washed the front wheel.</p>
-          <button type="button" class="cb-restart-btn" id="cbOverlayRestart">Restart Lap</button>
-        </div>
-      </div>
-
-      <div class="cb-controls-bar">
-        <span><strong>Controls:</strong> Space / &uarr; / Tap to jump &bull; Double-tap or hold for higher hop</span>
-        <button type="button" class="cb-restart-btn" id="cbRestartBtn">Restart Lap</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Auto-update copyright year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // First-Time Rider Survival Card Toggle
-    (function initSurvivalCard() {
+    // Survival Card Toggle
+    (function () {
       const toggle = document.getElementById("survivalToggle");
       const body = document.getElementById("survivalBody");
       if (!toggle || !body) return;
-
       toggle.addEventListener("click", () => {
         const isOpen = toggle.getAttribute("aria-expanded") === "true";
         toggle.setAttribute("aria-expanded", String(!isOpen));
@@ -2279,1310 +1485,512 @@
       });
     })();
 
-    // =========================================================================
-    // UNHINGED CSS/JS EXTRAS: CTA DUST PUFF + HERO HOVER-TO-ROOST PARTICLES
-    // =========================================================================
-    (function initDustPuffAndRoost() {
-      const dustColors = ["#E6ECE6", "#8FA391", "#9DB09F", "#B84A32", "#FFFFFF"];
+    // Dust Puff Particles on Primary CTA Click & Hero Hover-to-Roost
+    function spawnDustBurst(x, y, count = 8) {
+      const colors = ["#8FA391", "#E6ECE6", "#B84A32", "#FFFFFF"];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "dust-particle";
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        document.body.appendChild(dot);
 
-      function spawnDustPuff(x, y) {
-        const count = 8; // 6-10 radiating sage/dust circles
-        for (let i = 0; i < count; i++) {
-          const dot = document.createElement("span");
-          dot.className = "dust-particle";
-          const size = 6 + Math.random() * 8;
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-          const dist = 26 + Math.random() * 34;
-          const dx = Math.cos(angle) * dist;
-          const dy = Math.sin(angle) * dist;
-          const duration = 380 + Math.random() * 240;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 26 + Math.random() * 42;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 10;
 
-          dot.style.width = `${size}px`;
-          dot.style.height = `${size}px`;
-          dot.style.left = `${x - size / 2}px`;
-          dot.style.top = `${y - size / 2}px`;
-          dot.style.backgroundColor = dustColors[i % dustColors.length];
-          dot.style.setProperty("--dx", `${dx.toFixed(1)}px`);
-          dot.style.setProperty("--dy", `${dy.toFixed(1)}px`);
-          dot.style.setProperty("--end-scale", (0.15 + Math.random() * 0.25).toFixed(2));
-          dot.style.setProperty("--duration", `${Math.round(duration)}ms`);
-
-          document.body.appendChild(dot);
-          setTimeout(() => dot.remove(), duration + 40);
-        }
-      }
-
-      document.addEventListener("click", e => {
-        const btn = e.target.closest(".btn-primary, .email-signup-btn");
-        if (!btn) return;
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX || rect.left + rect.width / 2;
-        const y = e.clientY || rect.top + rect.height / 2;
-        spawnDustPuff(x, y);
-      });
-
-      const heroWrap = document.querySelector(".hero-logo-wrap");
-      if (heroWrap) {
-        let lastRoost = 0;
-        heroWrap.addEventListener("mouseenter", () => {
-          const now = Date.now();
-          if (now - lastRoost < 180) return;
-          lastRoost = now;
-
-          const rect = heroWrap.getBoundingClientRect();
-          const originX = rect.right - Math.min(48, rect.width * 0.12);
-          const originY = rect.bottom - Math.min(20, rect.height * 0.18);
-          const roostCount = 8;
-
-          for (let i = 0; i < roostCount; i++) {
-            const p = document.createElement("span");
-            p.className = "roost-particle";
-            const size = 5 + Math.random() * 7;
-            // Flick off the bottom-right corner upward & outward like tire roost
-            const dx = 22 + Math.random() * 58;
-            const dy = -38 + Math.random() * 44;
-            const duration = 420 + Math.random() * 260;
-
-            p.style.left = `${originX + (Math.random() - 0.5) * 14}px`;
-            p.style.top = `${originY + (Math.random() - 0.5) * 10}px`;
-            p.style.backgroundColor = dustColors[Math.floor(Math.random() * dustColors.length)];
-            p.style.setProperty("--size", `${size.toFixed(1)}px`);
-            p.style.setProperty("--dx", `${dx.toFixed(1)}px`);
-            p.style.setProperty("--dy", `${dy.toFixed(1)}px`);
-            p.style.setProperty("--duration", `${Math.round(duration)}ms`);
-
-            document.body.appendChild(p);
-            setTimeout(() => p.remove(), duration + 40);
-          }
+        requestAnimationFrame(() => {
+          dot.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`;
+          dot.style.opacity = "0";
         });
+        setTimeout(() => dot.remove(), 600);
       }
-    })();
+    }
 
-    // =========================================================================
-    // LIVE EAMO DIRT & HERO DIRT REPORT (OPEN-METEO, NO API KEY REQUIRED)
-    // =========================================================================
-    (async function initEamoDirtReport() {
-      const badgeEl = document.getElementById("dirtVerdictBadge");
-      const textEl = document.getElementById("dirtVerdictText");
-      const tempEl = document.getElementById("dirtStatTemp");
-      const windEl = document.getElementById("dirtStatWind");
-      const humEl = document.getElementById("dirtStatHumidity");
-      const precipEl = document.getElementById("dirtStatPrecip");
-      const updatedEl = document.getElementById("dirtUpdatedAt");
-      if (!badgeEl || !textEl) return;
+    document.querySelectorAll(".btn-primary, .email-signup-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        spawnDustBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
+      });
+    });
 
-      const url =
-        "https://api.open-meteo.com/v1/forecast" +
-        "?latitude=40.3141&longitude=-112.0069" +
-        "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m" +
-        "&daily=precipitation_sum" +
-        "&past_days=2&forecast_days=1" +
-        "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch" +
-        "&timezone=America%2FDenver";
+    const heroLogoWrap = document.getElementById("heroLogoWrap");
+    if (heroLogoWrap) {
+      heroLogoWrap.addEventListener("mouseenter", () => {
+        const r = heroLogoWrap.getBoundingClientRect();
+        spawnDustBurst(r.right - 20, r.bottom - 14, 10);
+      });
+    }
 
+    // Live Eagle Mountain Dirt Report (Open-Meteo, no key)
+    (async function loadEaMoDirt() {
+      const badge = document.getElementById("dirtBadge");
+      const verdict = document.getElementById("dirtVerdict");
+      const sub = document.getElementById("dirtSub");
+      const tEl = document.getElementById("dirtTemp");
+      const wEl = document.getElementById("dirtWind");
+      const hEl = document.getElementById("dirtHum");
+      const pEl = document.getElementById("dirtPrecip");
       try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m&hourly=precipitation&past_days=2&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
         const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error("Weather fetch failed");
         const data = await res.json();
+        const temp = Math.round(data.current.temperature_2m);
+        const hum = Math.round(data.current.relative_humidity_2m);
+        const wind = Math.round(data.current.wind_speed_10m);
+        const precipArr = (data.hourly && data.hourly.precipitation) ? data.hourly.precipitation.slice(0, 48) : [];
+        const precip48 = precipArr.reduce((a, b) => a + (b || 0), 0);
 
-        const current = data.current || {};
-        const temp = typeof current.temperature_2m === "number" ? Math.round(current.temperature_2m) : null;
-        const wind = typeof current.wind_speed_10m === "number" ? Math.round(current.wind_speed_10m) : null;
-        const humidity = typeof current.relative_humidity_2m === "number" ? Math.round(current.relative_humidity_2m) : null;
-        const currentPrecip = typeof current.precipitation === "number" ? current.precipitation : 0;
+        tEl.textContent = `${temp}°F`;
+        wEl.textContent = `${wind} mph`;
+        hEl.textContent = `${hum}%`;
+        pEl.textContent = `${precip48.toFixed(2)}"`;
 
-        const dailyPrecip = Array.isArray(data.daily && data.daily.precipitation_sum)
-          ? data.daily.precipitation_sum
-          : [];
-        // Sum the past 2 days + today so far (first 3 values when past_days=2&forecast_days=1)
-        const precip48h = dailyPrecip
-          .slice(0, 3)
-          .reduce((sum, v) => sum + (typeof v === "number" ? v : 0), 0);
-
-        if (tempEl && temp !== null) tempEl.innerHTML = `${temp}&deg;F`;
-        if (windEl && wind !== null) windEl.textContent = `${wind} mph`;
-        if (humEl && humidity !== null) humEl.textContent = `${humidity}%`;
-        if (precipEl) precipEl.textContent = `${precip48h.toFixed(2)} in`;
-
-        // Unscientific MTB Dirt Verdict logic
-        let verdict = "Prime Enough";
-        let verdictClass = "is-hero";
-        let message = "Standard Utah conditions. Pump the tires, grab some water, and go send it.";
-
-        if (currentPrecip > 0.01 || precip48h >= 0.35 || (temp !== null && temp <= 32 && precip48h >= 0.1)) {
-          verdict = "Peanut Butter / Clay Alert";
-          verdictClass = "is-dust";
-          message = "Stay off the clay, don’t be that guy. Your rear triangle will thank you—hit the trainer or tinker with CushCore today.";
-        } else if (precip48h >= 0.05 && precip48h < 0.35 && temp !== null && temp >= 36 && temp <= 72) {
-          verdict = "Hero Dirt Probability: High";
-          verdictClass = "is-hero";
-          message = "Recent moisture + cool temps. Call in sick, drop 2 PSI, and rail every berm like it owes you money.";
-        } else if (wind !== null && wind >= 20) {
-          verdict = "Wind Advisory";
-          verdictClass = "is-dust";
-          message = "Gusty crosswinds on the ridge. Hold onto your bars on the jumps and expect free tail-wind PRs on the climbs.";
-        } else if (precip48h < 0.05 && temp !== null && temp >= 78) {
-          verdict = "Moondust Alert";
-          verdictClass = "is-dust";
-          message = "Bone dry and loose out there. Bring goggles, extra sealant, and leave plenty of space behind the leader.";
-        } else if (temp !== null && temp <= 34) {
-          verdict = "Frozen Dirt / Crisp";
-          verdictClass = "is-chill";
-          message = "Early morning freeze = firm dirt and spicy grip. Layer up, warm the hands, and watch for shady ice patches.";
-        } else if (precip48h < 0.05 && humidity !== null && humidity < 30) {
-          verdict = "Dry & Fast";
-          verdictClass = "is-chill";
-          message = "Classic Eagle Mountain dust with fast-rolling hardpack. Tires may drift—embrace the loose.";
+        if (precip48 >= 0.35) {
+          badge.textContent = "PEANUT BUTTER";
+          badge.className = "dirt-status-pill mud";
+          verdict.textContent = "Stay off the clay, don't be that guy.";
+          sub.textContent = "Heavy recent precip in Eagle Mountain. Give it time to drain or tinker with CushCore.";
+        } else if (precip48 >= 0.05 && temp >= 40 && temp <= 78) {
+          badge.textContent = "HERO DIRT";
+          badge.className = "dirt-status-pill hero";
+          verdict.textContent = "Hero dirt probability: High. Call in sick.";
+          sub.textContent = "Fresh moisture with prime temps. Cropduster should be running tacky.";
+        } else if (wind >= 18) {
+          badge.textContent = "WIND ADVISORY";
+          badge.className = "dirt-status-pill wind";
+          verdict.textContent = "Gusty crosswinds on the ridge.";
+          sub.textContent = "Keep both wheels on the dirt and watch the gusts on exposed jumps.";
+        } else {
+          badge.textContent = "MOONDUST ALERT";
+          badge.className = "dirt-status-pill";
+          verdict.textContent = "Dry & dusty. Bring goggles and extra sealant.";
+          sub.textContent = "Classic loose-over-hard EaMo conditions. Leave a gap behind the wheel in front.";
         }
-
-        badgeEl.textContent = verdict;
-        badgeEl.className = `dirt-verdict-badge ${verdictClass}`;
-        textEl.textContent = message;
-
-        if (updatedEl) {
-          const now = new Date();
-          updatedEl.textContent = `Updated ${now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
-        }
-      } catch (err) {
-        badgeEl.textContent = "Offline / Guessing";
-        badgeEl.className = "dirt-verdict-badge is-chill";
-        textEl.textContent = "Could not reach Open-Meteo right now. Stick your head outside—if it’s dry, go ride!";
+      } catch (e) {
+        badge.textContent = "OFFLINE";
+        verdict.textContent = "Could not reach the EaMo weather satellite.";
+        sub.textContent = "Look out the window or check GroupMe before loading the rack.";
       }
     })();
 
-    // =========================================================================
-    // GOOGLE APPS SCRIPT WEB APP URL FOR EMAIL SIGNUP + ONE-CLICK UNSUBSCRIBE
-    // =========================================================================
+    // Email Signup
     const FLYER_SIGNUP_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
-
-    (function initFlyerEmailSignup() {
+    (function () {
       const form = document.getElementById("flyerEmailForm");
       const input = document.getElementById("flyerEmailInput");
       const btn = document.getElementById("flyerEmailBtn");
       const statusEl = document.getElementById("flyerEmailStatus");
-      if (!form || !input || !btn || !statusEl) return;
-
+      if (!form) return;
       form.addEventListener("submit", async e => {
         e.preventDefault();
         const email = (input.value || "").trim().toLowerCase();
         if (!email) return;
-
-        if (!FLYER_SIGNUP_WEBAPP_URL) {
-          statusEl.className = "email-signup-status error";
-          statusEl.textContent = "Almost live! Connect your Google Apps Script URL in index.html to activate signups.";
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = "Saving...";
-        statusEl.className = "email-signup-status";
-        statusEl.textContent = "";
-
+        btn.disabled = true; btn.textContent = "Saving...";
         try {
           await fetch(FLYER_SIGNUP_WEBAPP_URL, {
-            method: "POST",
-            mode: "no-cors",
+            method: "POST", mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ email })
           });
-
           input.value = "";
           statusEl.className = "email-signup-status success";
           statusEl.textContent = "You're on the list! Watch your inbox for the next ride flyer.";
         } catch (err) {
           statusEl.className = "email-signup-status error";
-          statusEl.textContent = "Something went wrong — try again or email elliot@dustyberms.org!";
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Get Flyers";
-        }
+          statusEl.textContent = "Something went wrong — email elliot@dustyberms.org!";
+        } finally { btn.disabled = false; btn.textContent = "Get Flyers"; }
       });
     })();
 
-    // =========================================================================
-    // GITHUB REPO CONFIG & SMART ASSET RESOLUTION (LIVE DOMAIN + PREVIEW SANDBOX)
-    // =========================================================================
-    const GITHUB_OWNER = "elliotadair";
-    const GITHUB_REPO = "dustyberms-site";
-    const GITHUB_BRANCH = "main";
+    // GitHub Assets & Lightbox
+    const GITHUB_OWNER = "elliotadair", GITHUB_REPO = "dustyberms-site", GITHUB_BRANCH = "main";
     const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
-
-    const isDeployedDomain =
-      window.location.hostname === "dustyberms.org" ||
-      window.location.hostname.endsWith(".dustyberms.org") ||
-      window.location.hostname.endsWith(".pages.dev");
-
-    function resolveAssetUrl(relPath) {
-      return isDeployedDomain ? relPath : `${RAW_BASE}/${relPath}`;
-    }
-
-    function getFallbackAssetUrl(relPath) {
-      return isDeployedDomain ? `${RAW_BASE}/${relPath}` : `https://dustyberms.org/${relPath}`;
-    }
-
-    function probeImageUrl(url) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => resolve(url);
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
-    }
-
-    // =========================================================================
-    // LIGHTBOX MODAL CONTROLS
-    // =========================================================================
+    const isDeployedDomain = window.location.hostname === "dustyberms.org" || window.location.hostname.endsWith(".dustyberms.org");
+    const resolveAssetUrl = p => isDeployedDomain ? p : `${RAW_BASE}/${p}`;
     const photoLightbox = document.getElementById("photoLightbox");
     const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxClose = document.getElementById("lightboxClose");
+    const openLightbox = (src, alt) => { lightboxImg.src = src; lightboxImg.alt = alt || ""; photoLightbox.classList.add("open"); };
+    document.getElementById("lightboxClose").addEventListener("click", () => photoLightbox.classList.remove("open"));
+    photoLightbox.addEventListener("click", e => { if (e.target === photoLightbox) photoLightbox.classList.remove("open"); });
 
-    function openLightbox(src, altText) {
-      lightboxImg.src = src;
-      lightboxImg.alt = altText || "Enlarged Dusty Berms image";
-      photoLightbox.classList.add("open");
-    }
-
-    function closeLightbox() {
-      photoLightbox.classList.remove("open");
-      lightboxImg.src = "";
-    }
-
-    lightboxClose.addEventListener("click", closeLightbox);
-    photoLightbox.addEventListener("click", e => {
-      if (e.target === photoLightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && photoLightbox.classList.contains("open")) {
-        closeLightbox();
-      }
-    });
-
-    // =========================================================================
-    // UPCOMING / RECENT RIDES LOADER (TOP 3 + VIEW ALL PAST FLYERS TOGGLE)
-    // =========================================================================
-    const FLYERS_PATH = "images/ride-flyers";
+    // Flyers & Gallery loaders
     const pastRidesContainer = document.getElementById("pastRidesContainer");
     const flyersToggleRow = document.getElementById("flyersToggleRow");
     const toggleAllFlyersBtn = document.getElementById("toggleAllFlyersBtn");
-    let allSortedFlyers = [];
-    let showingAllFlyers = false;
-
-    function extractRideNumber(filename) {
-      const match = filename.match(/(\d+)/);
-      return match ? parseInt(match[1], 10) : -1;
-    }
+    let allSortedFlyers = [], showingAllFlyers = false;
 
     function drawFlyerGrid() {
-      const visibleItems = showingAllFlyers ? allSortedFlyers : allSortedFlyers.slice(0, 3);
-      const grid = document.createElement("div");
-      grid.className = "flyers-grid";
-
-      visibleItems.forEach(item => {
-        const baseName = item.name.replace(/\.[^/.]+$/, "");
-        const numMatch = baseName.match(/(\d+)/);
-        const label = numMatch ? `Ride ${numMatch[1].padStart(3, "0")}` : baseName.replace(/[-_]+/g, " ");
-
-        const card = document.createElement("figure");
-        card.className = "flyer-card";
-        card.innerHTML = `
-          <div class="flyer-frame">
-            <img src="${item.src}" alt="${label} Flyer" loading="lazy" />
-          </div>
-          <figcaption class="flyer-meta">
-            <span class="flyer-title">${label}</span>
-            <span class="flyer-zoom-hint">View &rarr;</span>
-          </figcaption>
-        `;
-
-        const imgEl = card.querySelector("img");
-        imgEl.onerror = function () {
-          if (item.fallbackSrc && this.src !== item.fallbackSrc) {
-            this.src = item.fallbackSrc;
-          } else {
-            card.remove();
-          }
-        };
-
-        card.addEventListener("click", () => openLightbox(imgEl.src, `${label} Flyer`));
-        grid.appendChild(card);
-      });
-
-      pastRidesContainer.innerHTML = "";
-      pastRidesContainer.appendChild(grid);
-
-      if (allSortedFlyers.length > 3 && flyersToggleRow && toggleAllFlyersBtn) {
-        flyersToggleRow.style.display = "flex";
-        toggleAllFlyersBtn.textContent = showingAllFlyers
-          ? "Show Latest 3 Flyers"
-          : `View All Past Flyers (${allSortedFlyers.length})`;
-      }
-    }
-
-    if (toggleAllFlyersBtn) {
-      toggleAllFlyersBtn.addEventListener("click", () => {
-        showingAllFlyers = !showingAllFlyers;
-        drawFlyerGrid();
-      });
-    }
-
-    function renderFlyerCards(items) {
-      allSortedFlyers = [...items].sort((a, b) => {
-        const numDiff = extractRideNumber(b.name) - extractRideNumber(a.name);
-        if (numDiff !== 0) return numDiff;
-        return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" });
-      });
-      drawFlyerGrid();
-    }
-
-    async function loadPastRides() {
-      const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
-      const contentsApiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FLYERS_PATH}`;
-
-      // 1. Primary: GitHub Contents API
-      try {
-        const response = await fetch(contentsApiUrl);
-        if (response.ok) {
-          const files = await response.json();
-          if (Array.isArray(files)) {
-            const flyers = files
-              .filter(file => file.type === "file" && imagePattern.test(file.name))
-              .map(file => {
-                const relPath = `${FLYERS_PATH}/${encodeURIComponent(file.name)}`;
-                return {
-                  name: file.name,
-                  src: resolveAssetUrl(relPath),
-                  fallbackSrc: file.download_url || getFallbackAssetUrl(relPath)
-                };
-              });
-
-            if (flyers.length > 0) {
-              renderFlyerCards(flyers);
-              return;
-            }
-          }
-        }
-      } catch (err) {
-        // Fall through to Git Trees API backup
-      }
-
-      // 2. Backup: GitHub Git Trees API
-      try {
-        const treeApiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1`;
-        const treeResponse = await fetch(treeApiUrl);
-        if (treeResponse.ok) {
-          const treeData = await treeResponse.json();
-          if (treeData && Array.isArray(treeData.tree)) {
-            const prefix = `${FLYERS_PATH}/`;
-            const flyers = treeData.tree
-              .filter(entry => entry.type === "blob" && entry.path.startsWith(prefix))
-              .map(entry => entry.path.slice(prefix.length))
-              .filter(fileName => !fileName.includes("/") && imagePattern.test(fileName))
-              .map(fileName => {
-                const relPath = `${FLYERS_PATH}/${encodeURIComponent(fileName)}`;
-                return {
-                  name: fileName,
-                  src: resolveAssetUrl(relPath),
-                  fallbackSrc: getFallbackAssetUrl(relPath)
-                };
-              });
-
-            if (flyers.length > 0) {
-              renderFlyerCards(flyers);
-              return;
-            }
-          }
-        }
-      } catch (err) {
-        // Fall through to direct case-insensitive 00n probing
-      }
-
-      // 3. Emergency fallback probe for 001..015 across lowercase + uppercase extensions
-      const extensions = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG", "webp", "WEBP"];
-      const candidates = [];
-      for (let i = 15; i >= 1; i--) {
-        const padded = String(i).padStart(3, "0");
-        extensions.forEach(ext => {
-          candidates.push(`${padded}.${ext}`);
-        });
-      }
-
-      const found = [];
-      const seenNums = new Set();
-      await Promise.all(
-        candidates.map(async filename => {
-          const relPath = `${FLYERS_PATH}/${filename}`;
-          const primaryUrl = resolveAssetUrl(relPath);
-          const okUrl = await probeImageUrl(primaryUrl);
-          if (okUrl) {
-            const num = extractRideNumber(filename);
-            if (!seenNums.has(num)) {
-              seenNums.add(num);
-              found.push({
-                name: filename,
-                src: okUrl,
-                fallbackSrc: getFallbackAssetUrl(relPath)
-              });
-            }
-          }
-        })
-      );
-
-      if (found.length > 0) {
-        renderFlyerCards(found);
-      } else {
-        pastRidesContainer.innerHTML = `
-          <div class="gallery-empty">
-            No ride flyers found in <code>${FLYERS_PATH}/</code> yet. Upload files formatted like <code>001.jpg</code>, <code>002.jpg</code>, etc. into <code>${FLYERS_PATH}/</code> in <code>${GITHUB_OWNER}/${GITHUB_REPO}</code>.
-          </div>
-        `;
-      }
-    }
-
-    // =========================================================================
-    // GALLERY LOADER (images/gallery/ FROM GITHUB REPO + LOCAL FALLBACK)
-    // =========================================================================
-    const GALLERY_PATH = "images/gallery";
-    const galleryContainer = document.getElementById("galleryContainer");
-
-    function renderGalleryCards(items) {
-      const grid = document.createElement("div");
-      grid.className = "gallery-grid";
-
+      const items = showingAllFlyers ? allSortedFlyers : allSortedFlyers.slice(0, 3);
+      const grid = document.createElement("div"); grid.className = "flyers-grid";
       items.forEach(item => {
-        const cleanAlt = item.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
-        const card = document.createElement("figure");
-        card.className = "photo-card";
-        card.innerHTML = `
-          <div class="photo-frame">
-            <img src="${item.src}" alt="${cleanAlt}" loading="lazy" />
-          </div>
-        `;
-
-        const imgEl = card.querySelector("img");
-        imgEl.onerror = function () {
-          if (item.fallbackSrc && this.src !== item.fallbackSrc) {
-            this.src = item.fallbackSrc;
-          } else {
-            card.remove();
-          }
-        };
-
-        card.addEventListener("click", () => openLightbox(imgEl.src, cleanAlt));
+        const num = (item.name.match(/(\d+)/) || [0, ""])[1];
+        const label = num ? `Ride ${num.padStart(3, "0")}` : item.name;
+        const card = document.createElement("figure"); card.className = "flyer-card";
+        card.innerHTML = `<div class="flyer-frame"><img src="${item.src}" alt="${label}" loading="lazy"/></div><figcaption class="flyer-meta"><span class="flyer-title">${label}</span><span class="flyer-zoom-hint">View &rarr;</span></figcaption>`;
+        card.addEventListener("click", () => openLightbox(item.src, label));
         grid.appendChild(card);
       });
-
-      galleryContainer.innerHTML = "";
-      galleryContainer.appendChild(grid);
+      pastRidesContainer.innerHTML = ""; pastRidesContainer.appendChild(grid);
+      if (allSortedFlyers.length > 3) {
+        flyersToggleRow.style.display = "flex";
+        toggleAllFlyersBtn.textContent = showingAllFlyers ? "Show Latest 3 Flyers" : `View All Past Flyers (${allSortedFlyers.length})`;
+      }
     }
+    toggleAllFlyersBtn.addEventListener("click", () => { showingAllFlyers = !showingAllFlyers; drawFlyerGrid(); });
 
-    async function loadGallery() {
-      const imagePattern = /\.(jpe?g|png|webp|gif)$/i;
-      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GALLERY_PATH}`;
-      let apiDiagnostic = "";
-
+    (async () => {
       try {
-        const response = await fetch(apiUrl);
-        if (!response.ok) {
-          apiDiagnostic = response.status === 404
-            ? `GitHub folder "${GALLERY_PATH}/" was not found or repo "${GITHUB_OWNER}/${GITHUB_REPO}" is set to Private.`
-            : `GitHub API returned status ${response.status} (rate limit or network restriction).`;
-        } else {
-          const files = await response.json();
-          if (Array.isArray(files)) {
-            const photos = files
-              .filter(file => file.type === "file" && imagePattern.test(file.name))
-              .map(file => {
-                const relPath = `${GALLERY_PATH}/${encodeURIComponent(file.name)}`;
-                return {
-                  name: file.name,
-                  src: resolveAssetUrl(relPath),
-                  fallbackSrc: file.download_url || getFallbackAssetUrl(relPath)
-                };
-              });
-
-            if (photos.length > 0) {
-              renderGalleryCards(photos);
-              return;
-            }
-          }
-        }
-      } catch (err) {
-        apiDiagnostic = "Could not reach GitHub API from browser.";
-      }
-
-      galleryContainer.innerHTML = `
-        <div class="gallery-empty">
-          No photos found in <code>${GALLERY_PATH}/</code> yet. Upload <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> images to <code>${GALLERY_PATH}/</code> in <code>${GITHUB_OWNER}/${GITHUB_REPO}</code>.
-          ${apiDiagnostic ? `<div class="gallery-diag">Status: ${apiDiagnostic}</div>` : ""}
-        </div>
-      `;
-    }
-
-    loadPastRides();
-    loadGallery();
-
-    // =========================================================================
-    // GOOGLE SHEET CSV LOADER (CURRENT MONTH SEGMENT + PAST TOP 3 PODIUMS)
-    // =========================================================================
-    const SEGMENT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT26xZG61GG3VIMuBBVuwA_bIXfBwX9LdToBwoHUZlSePZxN6qO37FeumqjrnyQRAG6Hfxutb0T3hzC/pub?output=csv";
-
-    function parseCsvRows(text) {
-      const rows = [];
-      let row = [];
-      let field = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-
-        if (inQuotes) {
-          if (ch === '"' && next === '"') {
-            field += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = false;
-          } else {
-            field += ch;
-          }
-        } else {
-          if (ch === '"') {
-            inQuotes = true;
-          } else if (ch === ",") {
-            row.push(field.trim());
-            field = "";
-          } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
-            if (ch === "\r") i++;
-            row.push(field.trim());
-            if (row.some(cell => cell !== "")) rows.push(row);
-            row = [];
-            field = "";
-          } else {
-            field += ch;
-          }
-        }
-      }
-      if (field !== "" || row.length > 0) {
-        row.push(field.trim());
-        if (row.some(cell => cell !== "")) rows.push(row);
-      }
-      return rows;
-    }
-
-    function ensureClubSegmentUrl(rawUrl) {
-      const clean = (rawUrl || "").trim();
-      if (!clean) return "";
-      const match = clean.match(/strava\.com\/segments\/(\d+)/i);
-      if (match) {
-        return `https://www.strava.com/segments/${match[1]}?filter=club&club_id=2371793`;
-      }
-      return clean;
-    }
-
-    function cleanBaseSegmentUrl(rawUrl) {
-      const clean = (rawUrl || "").trim();
-      if (!clean) return "";
-      const match = clean.match(/strava\.com\/segments\/(\d+)/i);
-      if (match) {
-        return `https://www.strava.com/segments/${match[1]}`;
-      }
-      return clean;
-    }
-
-    (async function loadSegmentSheet() {
-      if (!SEGMENT_SHEET_CSV_URL) return;
-
-      const linkEl = document.getElementById("segmentLeaderboardLink");
-      const listEl = document.getElementById("pastPodiumsList");
-
+        const r = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/images/ride-flyers`);
+        const files = await r.json();
+        allSortedFlyers = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
+          .map(f => ({ name: f.name, src: resolveAssetUrl(`images/ride-flyers/${encodeURIComponent(f.name)}`) }))
+          .sort((a, b) => (parseInt((b.name.match(/(\d+)/) || [0, -1])[1], 10)) - (parseInt((a.name.match(/(\d+)/) || [0, -1])[1], 10)));
+        if (allSortedFlyers.length) drawFlyerGrid();
+      } catch (e) {}
       try {
-        const res = await fetch(SEGMENT_SHEET_CSV_URL);
-        if (!res.ok) return;
-        const csvText = await res.text();
-        const rows = parseCsvRows(csvText);
-        if (rows.length < 2) return;
-
-        // Skip header row (index 0); newest entries at top (Row 2)
-        const dataRows = rows.slice(1);
-
-        // Row 2 drives "This Month's Segment" button if Segment + URL are present
-        const currentRow = dataRows[0];
-        if (currentRow) {
-          const curSegName = currentRow[1] || "";
-          const curSegUrl = ensureClubSegmentUrl(currentRow[2] || "");
-          if (linkEl && curSegName) {
-            linkEl.textContent = `This Month’s Segment: ${curSegName} →`;
-          }
-          if (linkEl && curSegUrl) {
-            linkEl.href = curSegUrl;
-          }
-        }
-
-        // Any row that has at least a 1st-place rider shows in Past Monthly Podiums
-        const completedMonths = dataRows.filter(r => (r[3] || "").trim() !== "");
-        if (!listEl) return;
-
-        if (completedMonths.length === 0) {
-          listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">First monthly podium will appear here once logged in the sheet!</p>`;
-          return;
-        }
-
-        listEl.innerHTML = completedMonths
-          .map(r => {
-            const month = r[0] || "";
-            const segment = r[1] || "";
-            const baseSegUrl = cleanBaseSegmentUrl(r[2] || "");
-            const podium = [
-              { place: "1st", name: r[3], time: r[4] },
-              { place: "2nd", name: r[5], time: r[6] },
-              { place: "3rd", name: r[7], time: r[8] }
-            ].filter(p => (p.name || "").trim() !== "");
-
-            const rowsHtml = podium
-              .map(
-                p => `
-                <li>
-                  <span><span class="podium-rank">${p.place}</span>${p.name}</span>
-                  ${p.time ? `<span class="podium-time">${p.time}</span>` : ""}
-                </li>`
-              )
-              .join("");
-
-            const segHtml = segment
-              ? baseSegUrl
-                ? `<a href="${baseSegUrl}" target="_blank" rel="noopener" class="podium-month-seg">${segment} &rarr;</a>`
-                : `<span class="podium-month-seg">${segment}</span>`
-              : "";
-
-            return `
-              <div class="podium-month-box">
-                <div class="podium-month-head">
-                  <span>${month}</span>
-                  ${segHtml}
-                </div>
-                <ul class="podium-rows">${rowsHtml}</ul>
-              </div>`;
-          })
-          .join("");
-      } catch (err) {
-        // Silently fall back to hardcoded defaults if offline
-      }
+        const r = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/images/gallery`);
+        const files = await r.json();
+        const photos = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name));
+        const grid = document.createElement("div"); grid.className = "gallery-grid";
+        photos.forEach(p => {
+          const src = resolveAssetUrl(`images/gallery/${encodeURIComponent(p.name)}`);
+          const card = document.createElement("figure"); card.className = "photo-card";
+          card.innerHTML = `<div class="photo-frame"><img src="${src}" alt="${p.name}" loading="lazy"/></div>`;
+          card.addEventListener("click", () => openLightbox(src, p.name));
+          grid.appendChild(card);
+        });
+        const gc = document.getElementById("galleryContainer"); gc.innerHTML = ""; gc.appendChild(grid);
+      } catch (e) {}
     })();
 
     // =========================================================================
-    // CLUB MERCH DUAL PHOTO LOADER (images/merch-shirt-1 & merch-shirt-2)
-    // =========================================================================
-    (async function loadMerchPhotos() {
-      const grid = document.getElementById("merchPhotoGrid");
-      if (!grid) return;
-
-      const slots = [
-        {
-          wrap: document.getElementById("merchPhotoWrap1"),
-          img: document.getElementById("merchPhotoImg1"),
-          base: "images/merch-shirt-1",
-          alt: "DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 1"
-        },
-        {
-          wrap: document.getElementById("merchPhotoWrap2"),
-          img: document.getElementById("merchPhotoImg2"),
-          base: "images/merch-shirt-2",
-          alt: "DBBC x Utah Mountain Biking Hand Bleach-Dyed Tee - View 2"
-        }
-      ];
-
-      const extensions = ["jpeg", "jpg", "png", "webp", "JPEG", "JPG", "PNG", "WEBP"];
-      let loadedCount = 0;
-
-      await Promise.all(
-        slots.map(async slot => {
-          if (!slot.wrap || !slot.img) return;
-          for (const ext of extensions) {
-            const relPath = `${slot.base}.${ext}`;
-            const candidates = [resolveAssetUrl(relPath), getFallbackAssetUrl(relPath)];
-            for (const url of candidates) {
-              const validUrl = await probeImageUrl(url);
-              if (validUrl) {
-                slot.img.src = validUrl;
-                slot.wrap.style.display = "block";
-                slot.wrap.addEventListener("click", () => openLightbox(validUrl, slot.alt));
-                loadedCount++;
-                return;
-              }
-            }
-          }
-          slot.wrap.style.display = "none";
-        })
-      );
-
-      if (loadedCount > 0) {
-        grid.classList.add("has-photos");
-        if (loadedCount === 1) {
-          grid.classList.add("single-photo");
-        }
-      }
-    })();
-
-    // Load founder photo (supports founder.jpeg primary + fallback extensions)
-    (async function loadFounderPhoto() {
-      const wrap = document.getElementById("founderPhotoWrap");
-      const img = document.getElementById("founderPhotoImg");
-      if (!wrap || !img) return;
-
-      const candidates = [
-        resolveAssetUrl("images/founder.jpeg"),
-        getFallbackAssetUrl("images/founder.jpeg"),
-        resolveAssetUrl("images/founder.jpg"),
-        getFallbackAssetUrl("images/founder.jpg"),
-        resolveAssetUrl("images/founder.png"),
-        resolveAssetUrl("images/founder.webp")
-      ];
-
-      for (const url of candidates) {
-        const validUrl = await probeImageUrl(url);
-        if (validUrl) {
-          img.src = validUrl;
-          wrap.style.display = "block";
-          return;
-        }
-      }
-      wrap.style.display = "none";
-    })();
-
-    // =========================================================================
-    // CLAVICLE-BREAKER / BERM DODGER ENDLESS RUNNER (PURE CANVAS, ZERO ASSETS)
+    // CLAVICLE-BREAKER: BERM DODGER MINI-GAME (WITH BACKFLIP, KICKERS & MOBILE)
     // =========================================================================
     (function initClavicleBreaker() {
-      const modal = document.getElementById("cbModal");
-      const openBtn = document.getElementById("openClavicleBreaker");
-      const closeBtn = document.getElementById("cbCloseBtn");
-      const canvasWrap = document.getElementById("cbCanvasWrap");
-      const canvas = document.getElementById("cbCanvas");
-      const scoreEl = document.getElementById("cbScore");
-      const highScoreEl = document.getElementById("cbHighScore");
-      const overlay = document.getElementById("cbOverlay");
-      const overlayTitle = document.getElementById("cbOverlayTitle");
-      const overlayMsg = document.getElementById("cbOverlayMsg");
-      const overlayRestart = document.getElementById("cbOverlayRestart");
-      const restartBtn = document.getElementById("cbRestartBtn");
-      const navBrand = document.querySelector(".brand");
-
-      if (!modal || !canvas || !canvasWrap) return;
-
+      const modal = document.getElementById("gameModal");
+      const openBtn = document.getElementById("openGameBtn");
+      const closeBtn = document.getElementById("gameCloseBtn");
+      const sfxBtn = document.getElementById("sfxToggleBtn");
+      const touchJumpBtn = document.getElementById("touchJumpBtn");
+      const touchFlipBtn = document.getElementById("touchFlipBtn");
+      const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
-      const STORAGE_KEY = "dbbc_clavicle_breaker_best_m";
+      const scoreEl = document.getElementById("gameScore");
+      const hiEl = document.getElementById("gameHi");
+      const sugarPill = document.getElementById("sugarPill");
 
-      const CRASH_MESSAGES = [
-        "Oop, washed the front wheel. Time to restock the trailhead cooler.",
-        "Clavicle status: questionable. Grab a hydration packet.",
-        "DNF. Should've dropped 2 PSI in the rear.",
-        "Sent it a little too deep into the sagebrush.",
-        "Janky Doodle strikes again. Hit Space to send another lap."
-      ];
+      let width = 680, height = 240, groundY = 196;
+      let animId = null, running = false, gameOver = false, sfxOn = true;
+      let score = 0, hiScore = parseInt(localStorage.getItem("dbbc_hi") || "0", 10);
+      let speed = 5.4, frame = 0, sugarTimer = 0, mudTimer = 0, shakeTimer = 0;
+      let obstacles = [], powerups = [], dustTrail = [], floatingPopups = [], clouds = [];
+      hiEl.textContent = hiScore;
 
-      let bestMeters = 0;
-      try {
-        bestMeters = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0;
-      } catch (e) {
-        bestMeters = 0;
-      }
+      const rider = { x: 90, y: 0, vy: 0, w: 36, h: 30, onGround: true, tilt: 0, flipping: false, flipAngle: 0 };
 
-      // Game dimensions (logical CSS pixels, scaled by DPR)
-      let width = 680;
-      let height = 290;
-      let groundY = 236;
+      // Logo 5-click Easter Egg
+      let logoClicks = 0, logoTimer = null;
+      document.getElementById("navBrandLogo").addEventListener("click", e => {
+        logoClicks++;
+        clearTimeout(logoTimer);
+        logoTimer = setTimeout(() => { logoClicks = 0; }, 3000);
+        if (logoClicks >= 5) { e.preventDefault(); logoClicks = 0; openGame(); }
+      });
 
-      // Game state
-      let rafId = null;
-      let isOpen = false;
-      let gameState = "ready"; // "ready" | "playing" | "gameover"
-      let distanceM = 0;
-      let speed = 5.4;
-      let frameCount = 0;
-      let spawnTimer = 55;
-      let jumpHeld = false;
-      let holdFrames = 0;
-      let lastTapTime = 0;
-
-      // Player bike object
-      const rider = {
-        x: 78,
-        y: 0,
-        vy: 0,
-        w: 44,
-        h: 34,
-        onGround: true,
-        jumpsUsed: 0,
-        wheelAngle: 0,
-        tilt: 0
-      };
-
-      let obstacles = [];
-      let dustTrail = [];
-      let clouds = [];
-      let floatingPopups = [];
-
-      function formatDist(m) {
-        const ft = Math.round(m * 3.28084);
-        return `${m}m / ${ft}ft`;
-      }
-
-      function updateHud() {
-        const rounded = Math.floor(distanceM);
-        if (scoreEl) scoreEl.textContent = formatDist(rounded);
-        if (highScoreEl) highScoreEl.textContent = formatDist(bestMeters);
+      function playTone(freq, dur, type = "triangle", endFreq = null) {
+        if (!sfxOn) return;
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ac.currentTime + dur);
+          gain.gain.setValueAtTime(0.08, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+          osc.connect(gain); gain.connect(ac.destination);
+          osc.start(); osc.stop(ac.currentTime + dur);
+        } catch (e) {}
       }
 
       function resizeCanvas() {
-        const rect = canvasWrap.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = rect.width;
-        height = rect.height;
-        groundY = height - 48;
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width || 680;
+        height = rect.height || 240;
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (rider.onGround) {
-          rider.y = groundY - rider.h;
-        }
+        groundY = height - 42;
       }
 
       function seedClouds() {
         clouds = [
-          { x: width * 0.2, y: 42, w: 68 },
-          { x: width * 0.62, y: 64, w: 54 },
-          { x: width * 0.9, y: 36, w: 76 }
+          { x: 100, y: 40, s: 1 },
+          { x: 340, y: 28, s: 0.8 },
+          { x: 560, y: 52, s: 1.1 }
         ];
       }
 
-      function resetLap(autoStart) {
-        distanceM = 0;
-        speed = 5.4;
-        frameCount = 0;
-        spawnTimer = 60;
-        obstacles = [];
-        dustTrail = [];
-        floatingPopups = [];
-        rider.y = groundY - rider.h;
-        rider.vy = 0;
-        rider.onGround = true;
-        rider.jumpsUsed = 0;
-        rider.tilt = 0;
-        jumpHeld = false;
-        holdFrames = 0;
-        gameState = autoStart ? "playing" : "ready";
-        overlay.classList.add("hidden");
-        updateHud();
+      function addPopup(text, x, y, color = "#B84A32") {
+        floatingPopups.push({ text, x, y, vy: -1.4, life: 1, color });
       }
 
-      function triggerJump() {
-        if (gameState === "ready") {
-          gameState = "playing";
-        }
-        if (gameState === "gameover") {
-          resetLap(true);
-          return;
-        }
-
-        const now = Date.now();
-        const isDoubleTap = now - lastTapTime < 260;
-        lastTapTime = now;
-
-        if (rider.onGround) {
-          rider.vy = -10.8;
-          rider.onGround = false;
-          rider.jumpsUsed = 1;
-          holdFrames = 0;
-          spawnRoost(rider.x + 8, groundY, 6);
-        } else if (rider.jumpsUsed < 2 && isDoubleTap) {
-          // Slight mid-air hop boost on double-tap
-          rider.vy = Math.min(rider.vy, -8.2);
-          rider.jumpsUsed = 2;
-          spawnRoost(rider.x + 12, rider.y + rider.h, 4);
-        }
-      }
-
-      function spawnRoost(x, y, count) {
+      function spawnDust(x, y, count = 6, color = "#8FA391") {
         for (let i = 0; i < count; i++) {
           dustTrail.push({
-            x: x + (Math.random() - 0.5) * 8,
-            y: y - Math.random() * 4,
-            vx: -speed * (0.4 + Math.random() * 0.5),
-            vy: -1 - Math.random() * 2.4,
-            size: 3 + Math.random() * 4,
+            x, y,
+            vx: -Math.random() * 3 - 1,
+            vy: -Math.random() * 3.5,
             life: 1,
-            color: i % 2 === 0 ? "#B84A32" : "#8FA391"
+            r: 2.5 + Math.random() * 3,
+            color
           });
         }
       }
 
+      function resetGame() {
+        score = 0; speed = 5.4; frame = 0; sugarTimer = 0; mudTimer = 0; shakeTimer = 0; gameOver = false;
+        obstacles = []; powerups = []; dustTrail = []; floatingPopups = [];
+        rider.y = groundY - rider.h; rider.vy = 0; rider.onGround = true; rider.tilt = 0; rider.flipping = false; rider.flipAngle = 0;
+        sugarPill.classList.remove("active");
+        seedClouds();
+      }
+
+      function jump() {
+        if (!running) return;
+        if (gameOver) { resetGame(); return; }
+        if (rider.onGround) {
+          rider.vy = -11.4;
+          rider.onGround = false;
+          spawnDust(rider.x + 8, groundY, 7, "#8FA391");
+          playTone(220, 0.14, "sine", 420);
+        }
+      }
+
+      function triggerBackflip() {
+        if (!running || gameOver || rider.onGround || rider.flipping) return;
+        rider.flipping = true;
+        rider.flipAngle = 0;
+        playTone(300, 0.22, "triangle", 620);
+      }
+
       function spawnObstacle() {
         const roll = Math.random();
-        let obs;
-        if (roll < 0.35) {
-          // Sketchy wooden kicker / gap jump (launchable ramp!)
-          const h = 32;
-          const w = 44;
-          obs = { type: "kicker", x: width + 24, y: groundY - h, w, h, launched: false };
-        } else if (roll < 0.7) {
-          // Jagged red-rock boulder
-          const h = 24 + Math.random() * 14;
-          const w = 26 + Math.random() * 12;
-          obs = { type: "rock", x: width + 24, y: groundY - h, w, h };
+        if (roll < 0.32) {
+          obstacles.push({ type: "kicker", x: width + 20, y: groundY - 24, w: 48, h: 24, hit: false });
+        } else if (roll < 0.52) {
+          obstacles.push({ type: "mud", x: width + 20, y: groundY - 6, w: 54, h: 10, hit: false });
+        } else if (roll < 0.78) {
+          obstacles.push({ type: "rock", x: width + 20, y: groundY - 26, w: 30, h: 26 });
         } else {
-          // Clump of Utah sagebrush
-          const h = 28 + Math.random() * 12;
-          const w = 32 + Math.random() * 10;
-          obs = { type: "sage", x: width + 24, y: groundY - h, w, h };
+          obstacles.push({ type: "sage", x: width + 20, y: groundY - 28, w: 28, h: 28 });
         }
-        obstacles.push(obs);
-      }
-
-      function spawnPopup(x, y, text) {
-        floatingPopups.push({
-          x,
-          y,
-          text,
-          vy: -1.6,
-          life: 1
-        });
-      }
-
-      function checkCollision(obs) {
-        // Forgiving hitbox so it feels fair and fun
-        const rx = rider.x + 8;
-        const ry = rider.y + 6;
-        const rw = rider.w - 14;
-        const rh = rider.h - 8;
-
-        const ox = obs.x + 5;
-        const oy = obs.y + 5;
-        const ow = obs.w - 10;
-        const oh = obs.h - 6;
-
-        return rx < ox + ow && rx + rw > ox && ry < oy + oh && ry + rh > oy;
-      }
-
-      function endLap() {
-        gameState = "gameover";
-        const finalM = Math.floor(distanceM);
-        if (finalM > bestMeters) {
-          bestMeters = finalM;
-          try {
-            localStorage.setItem(STORAGE_KEY, String(bestMeters));
-          } catch (e) {
-            // ignore storage errors
-          }
-        }
-        updateHud();
-        const msg = CRASH_MESSAGES[Math.floor(Math.random() * CRASH_MESSAGES.length)];
-        overlayTitle.textContent = "CRASHED • " + formatDist(finalM);
-        overlayMsg.textContent = msg;
-        overlay.classList.remove("hidden");
-      }
-
-      function drawBackground() {
-        // Sky
-        ctx.fillStyle = "#DCE5DC";
-        ctx.fillRect(0, 0, width, groundY);
-
-        // Flat red-rock sun
-        ctx.fillStyle = "#B84A32";
-        ctx.beginPath();
-        ctx.arc(width - 68, 52, 22, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#111311";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Clouds
-        ctx.fillStyle = "#FFFFFF";
-        ctx.strokeStyle = "#111311";
-        ctx.lineWidth = 1.5;
-        clouds.forEach(c => {
-          ctx.beginPath();
-          ctx.roundRect(c.x, c.y, c.w, 16, 8);
-          ctx.fill();
-          ctx.stroke();
-        });
-
-        // Distant Wasatch/EaMo ridge silhouette
-        ctx.fillStyle = "#8FA391";
-        ctx.beginPath();
-        ctx.moveTo(0, groundY);
-        const step = width / 5;
-        const offset = (distanceM * 1.4) % step;
-        for (let i = -1; i <= 6; i++) {
-          const px = i * step - offset;
-          ctx.lineTo(px + step * 0.5, groundY - (34 + ((i * 17) % 24)));
-          ctx.lineTo(px + step, groundY);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        // Ground strip
-        ctx.fillStyle = "#E6ECE6";
-        ctx.fillRect(0, groundY, width, height - groundY);
-
-        // Thick neo-brutalist trail line
-        ctx.fillStyle = "#111311";
-        ctx.fillRect(0, groundY, width, 3.5);
-
-        // Scrolling dirt dashes
-        ctx.fillStyle = "#B84A32";
-        const dashOffset = (frameCount * speed) % 60;
-        for (let x = -dashOffset; x < width + 60; x += 60) {
-          ctx.fillRect(x, groundY + 14, 24, 4);
-          ctx.fillStyle = "#111311";
-          ctx.fillRect(x + 34, groundY + 28, 12, 3);
-          ctx.fillStyle = "#B84A32";
+        if (Math.random() < 0.25) {
+          powerups.push({ x: width + 110, y: groundY - (75 + Math.random() * 55), r: 12 });
         }
       }
 
       function drawRider() {
         ctx.save();
         ctx.translate(rider.x + rider.w / 2, rider.y + rider.h / 2);
-        ctx.rotate(rider.tilt);
-
-        const ox = -rider.w / 2;
-        const oy = -rider.h / 2;
-
-        // Rear & front wheels
-        const drawWheel = (cx, cy) => {
-          ctx.fillStyle = "#111311";
-          ctx.beginPath();
-          ctx.arc(cx, cy, 8.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#E6ECE6";
-          ctx.beginPath();
-          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-          ctx.fill();
-          // Spoke notch
-          ctx.strokeStyle = "#111311";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx + Math.cos(rider.wheelAngle) * 4, cy + Math.sin(rider.wheelAngle) * 4);
-          ctx.stroke();
-        };
-
-        drawWheel(ox + 9, oy + 26);
-        drawWheel(ox + 35, oy + 26);
-
-        // Full-suspension frame (black & red-rock)
-        ctx.strokeStyle = "#B84A32";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(ox + 9, oy + 26);
-        ctx.lineTo(ox + 21, oy + 24);
-        ctx.lineTo(ox + 31, oy + 14);
-        ctx.lineTo(ox + 15, oy + 15);
-        ctx.closePath();
-        ctx.stroke();
-
-        // Fork
-        ctx.strokeStyle = "#111311";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(ox + 31, oy + 14);
-        ctx.lineTo(ox + 35, oy + 26);
-        ctx.stroke();
-
-        // Rider body
+        ctx.rotate(rider.flipping ? -rider.flipAngle : rider.tilt);
+        if (sugarTimer > 0) {
+          ctx.shadowColor = "#f4b400";
+          ctx.shadowBlur = 14;
+        }
+        // Wheels
+        ctx.strokeStyle = "#111311"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(-12, 8, 8, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(12, 8, 8, 0, Math.PI * 2); ctx.stroke();
+        // Frame
+        ctx.strokeStyle = "#B84A32"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-12, 8); ctx.lineTo(-2, -3); ctx.lineTo(10, -2); ctx.lineTo(12, 8); ctx.moveTo(-2, -3); ctx.lineTo(3, 8); ctx.stroke();
+        // Rider
         ctx.fillStyle = "#111311";
-        ctx.fillRect(ox + 16, oy + 7, 10, 10);
-        // Arms to bars
-        ctx.strokeStyle = "#111311";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(ox + 23, oy + 10);
-        ctx.lineTo(ox + 30, oy + 13);
-        ctx.stroke();
-
-        // Full-face helmet
-        ctx.fillStyle = "#B84A32";
-        ctx.strokeStyle = "#111311";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(ox + 18, oy - 2, 13, 10, 3);
-        ctx.fill();
-        ctx.stroke();
-        // Goggles
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(ox + 25, oy + 1, 5, 3);
-
+        ctx.beginPath(); ctx.arc(0, -14, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#8FA391";
+        ctx.fillRect(-5, -9, 10, 9);
         ctx.restore();
       }
 
-      function drawObstacles() {
-        obstacles.forEach(obs => {
-          ctx.strokeStyle = "#111311";
-          ctx.lineWidth = 2.5;
+      function step() {
+        if (!running) return;
+        animId = requestAnimationFrame(step);
 
-          if (obs.type === "rock") {
-            ctx.fillStyle = "#B84A32";
-            ctx.beginPath();
-            ctx.moveTo(obs.x, groundY);
-            ctx.lineTo(obs.x + obs.w * 0.2, obs.y + 4);
-            ctx.lineTo(obs.x + obs.w * 0.65, obs.y);
-            ctx.lineTo(obs.x + obs.w, obs.y + obs.h * 0.45);
-            ctx.lineTo(obs.x + obs.w, groundY);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-          } else if (obs.type === "sage") {
-            ctx.fillStyle = "#5F7462";
-            ctx.beginPath();
-            ctx.arc(obs.x + obs.w * 0.3, groundY - obs.h * 0.45, obs.w * 0.28, 0, Math.PI * 2);
-            ctx.arc(obs.x + obs.w * 0.68, groundY - obs.h * 0.4, obs.w * 0.26, 0, Math.PI * 2);
-            ctx.arc(obs.x + obs.w * 0.5, groundY - obs.h * 0.68, obs.w * 0.28, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
+        ctx.save();
+        if (shakeTimer > 0) {
+          shakeTimer--;
+          ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+        }
+
+        // Sky & ground
+        ctx.fillStyle = "#E6ECE6";
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = "#8FA391";
+        ctx.fillRect(0, groundY, width, height - groundY);
+        ctx.fillStyle = "#111311";
+        ctx.fillRect(0, groundY, width, 3);
+
+        // Clouds
+        ctx.fillStyle = "#FFFFFF";
+        clouds.forEach(c => {
+          c.x -= speed * 0.2;
+          if (c.x < -60) c.x = width + 40;
+          ctx.fillRect(c.x, c.y, 44 * c.s, 14 * c.s);
+        });
+
+        if (!gameOver) {
+          frame++;
+          const effSpeed = mudTimer > 0 ? speed * 0.65 : speed;
+          score += effSpeed * 0.045;
+          if (frame % 95 === 0) spawnObstacle();
+          speed = Math.min(9.5, speed + 0.0008);
+          if (sugarTimer > 0) {
+            sugarTimer--;
+            sugarPill.classList.add("active");
+            sugarPill.textContent = `SUGAR RUSH ${Math.ceil(sugarTimer / 60)}s`;
           } else {
-            // Sketchy wooden kicker ramp
-            ctx.fillStyle = "#8C6239";
+            sugarPill.classList.remove("active");
+          }
+          if (mudTimer > 0) mudTimer--;
+
+          // Rider physics
+          rider.vy += 0.62;
+          rider.y += rider.vy;
+          if (rider.y >= groundY - rider.h) {
+            rider.y = groundY - rider.h;
+            rider.vy = 0;
+            rider.onGround = true;
+            if (rider.flipping) {
+              rider.flipping = false;
+              rider.flipAngle = 0;
+            }
+            rider.tilt *= 0.8;
+          } else {
+            if (rider.flipping) {
+              rider.flipAngle += 0.24;
+              if (rider.flipAngle >= Math.PI * 2) {
+                rider.flipping = false;
+                rider.flipAngle = 0;
+                score += 35;
+                addPopup("+35 BACKFLIP!", rider.x + 12, rider.y - 12, "#2e6b3d");
+                playTone(520, 0.16, "triangle", 820);
+              }
+            } else {
+              rider.tilt = Math.max(-0.38, Math.min(0.25, rider.vy * 0.03));
+            }
+          }
+
+          // Obstacles
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            const obs = obstacles[i];
+            obs.x -= effSpeed;
+            if (obs.x + obs.w < -20) { obstacles.splice(i, 1); continue; }
+
+            const hit = rider.x + rider.w - 6 > obs.x && rider.x + 6 < obs.x + obs.w &&
+                        rider.y + rider.h - 2 > obs.y && rider.y < obs.y + obs.h;
+
+            if (hit) {
+              if (obs.type === "kicker" && !obs.hit) {
+                obs.hit = true;
+                rider.vy = -14.2;
+                rider.onGround = false;
+                rider.tilt = -0.36;
+                score += 50;
+                spawnDust(obs.x + obs.w, groundY, 10, "#8FA391");
+                addPopup("+50 SENT IT!", obs.x, obs.y - 16, "#B84A32");
+                playTone(280, 0.2, "sawtooth", 580);
+              } else if (obs.type === "mud" && !obs.hit) {
+                obs.hit = true;
+                mudTimer = 70;
+                spawnDust(rider.x + 16, groundY, 10, "#6b4423");
+                addPopup("MUD! SPLAT", rider.x + 10, rider.y - 10, "#6b4423");
+                playTone(130, 0.18, "sawtooth", 70);
+              } else if ((obs.type === "rock" || obs.type === "sage")) {
+                if (sugarTimer > 0) {
+                  obstacles.splice(i, 1);
+                  score += 25;
+                  shakeTimer = 6;
+                  spawnDust(obs.x + 12, obs.y + 12, 10, "#f4b400");
+                  addPopup("+25 SMASH!", obs.x, obs.y - 12, "#f4b400");
+                  playTone(180, 0.12, "square", 90);
+                } else {
+                  gameOver = true;
+                  shakeTimer = 14;
+                  if (Math.floor(score) > hiScore) {
+                    hiScore = Math.floor(score);
+                    localStorage.setItem("dbbc_hi", String(hiScore));
+                    hiEl.textContent = hiScore;
+                  }
+                  playTone(150, 0.35, "sawtooth", 45);
+                }
+              }
+            }
+          }
+
+          // Power-ups (Uncrustables)
+          for (let i = powerups.length - 1; i >= 0; i--) {
+            const p = powerups[i];
+            p.x -= effSpeed;
+            if (p.x < -30) { powerups.splice(i, 1); continue; }
+            const dx = (rider.x + rider.w / 2) - p.x;
+            const dy = (rider.y + rider.h / 2) - p.y;
+            if (Math.hypot(dx, dy) < 28) {
+              powerups.splice(i, 1);
+              sugarTimer = 300;
+              addPopup("SUGAR RUSH!", rider.x, rider.y - 16, "#f4b400");
+              playTone(440, 0.25, "sine", 880);
+            }
+          }
+
+          scoreEl.textContent = Math.floor(score);
+        }
+
+        // Draw Obstacles
+        obstacles.forEach(obs => {
+          if (obs.type === "kicker") {
+            ctx.fillStyle = "#c48b55";
+            ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(obs.x, groundY);
             ctx.lineTo(obs.x + obs.w, obs.y);
             ctx.lineTo(obs.x + obs.w, groundY);
             ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            // Wooden slats
-            ctx.strokeStyle = "#111311";
-            ctx.lineWidth = 1.5;
+            ctx.fill(); ctx.stroke();
+          } else if (obs.type === "mud") {
+            ctx.fillStyle = "#6b4423";
+            ctx.fillRect(obs.x, groundY - 4, obs.w, 8);
+          } else if (obs.type === "rock") {
+            ctx.fillStyle = "#666b66";
+            ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(obs.x + obs.w * 0.5, groundY);
-            ctx.lineTo(obs.x + obs.w * 0.5, obs.y + obs.h * 0.5);
-            ctx.moveTo(obs.x + obs.w * 0.78, groundY);
-            ctx.lineTo(obs.x + obs.w * 0.78, obs.y + obs.h * 0.22);
-            ctx.stroke();
-          }
-        });
-      }
-
-      function drawDust() {
-        dustTrail.forEach(p => {
-          ctx.globalAlpha = Math.max(0, p.life);
-          ctx.fillStyle = p.color;
-          ctx.strokeStyle = "#111311";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        });
-        ctx.globalAlpha = 1;
-      }
-
-      function drawPopups() {
-        floatingPopups.forEach(pop => {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, pop.life);
-          ctx.font = "800 16px Rubik, sans-serif";
-          ctx.textAlign = "center";
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = "#111311";
-          ctx.strokeText(pop.text, pop.x, pop.y);
-          ctx.fillStyle = "#B84A32";
-          ctx.fillText(pop.text, pop.x, pop.y);
-          ctx.restore();
-        });
-      }
-
-      function step() {
-        if (!isOpen) return;
-
-        if (gameState === "playing") {
-          frameCount++;
-          distanceM += speed * 0.045;
-          speed = Math.min(11.5, 5.4 + distanceM * 0.012);
-
-          // Variable jump height when holding button/key
-          if (jumpHeld && !rider.onGround && holdFrames < 10 && rider.vy < 0) {
-            rider.vy -= 0.42;
-            holdFrames++;
-          }
-
-          // Physics
-          rider.vy += 0.62;
-          rider.y += rider.vy;
-
-          if (rider.y >= groundY - rider.h) {
-            if (!rider.onGround) {
-              spawnRoost(rider.x + 12, groundY, 4);
-            }
-            rider.y = groundY - rider.h;
-            rider.vy = 0;
-            rider.onGround = true;
-            rider.jumpsUsed = 0;
-            rider.tilt = 0;
+            ctx.moveTo(obs.x, groundY);
+            ctx.lineTo(obs.x + 8, obs.y);
+            ctx.lineTo(obs.x + obs.w - 6, obs.y + 4);
+            ctx.lineTo(obs.x + obs.w, groundY);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
           } else {
-            rider.tilt = Math.max(-0.28, Math.min(0.28, rider.vy * 0.028));
+            ctx.fillStyle = "#5f7561";
+            ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2, obs.w / 2, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
           }
+        });
 
-          rider.wheelAngle += speed * 0.08;
-
-          if (rider.onGround && frameCount % 5 === 0) {
-            spawnRoost(rider.x + 6, groundY, 1);
-          }
-
-          // Clouds
-          clouds.forEach(c => {
-            c.x -= speed * 0.14;
-            if (c.x + c.w < 0) {
-              c.x = width + 20;
-              c.y = 26 + Math.random() * 52;
-            }
-          });
-
-          // Obstacles
-          spawnTimer--;
-          if (spawnTimer <= 0) {
-            spawnObstacle();
-            const minGap = Math.max(46, 86 - speed * 3.5);
-            spawnTimer = minGap + Math.random() * 44;
-          }
-
-          for (let i = obstacles.length - 1; i >= 0; i--) {
-            const obs = obstacles[i];
-            obs.x -= speed;
-
-            if (obs.type === "kicker") {
-              // Launch the rider high into the air off the wooden ramp
-              const riderFrontX = rider.x + rider.w - 8;
-              const riderBackX = rider.x + 8;
-              const riderBottomY = rider.y + rider.h;
-              const onRampX = riderFrontX > obs.x + 4 && riderBackX < obs.x + obs.w - 2;
-              const nearRampY = riderBottomY >= obs.y + 4;
-
-              if (!obs.launched && onRampX && nearRampY) {
-                obs.launched = true;
-                rider.y = Math.min(rider.y, obs.y - rider.h + 4);
-                rider.vy = -14.2;
-                rider.onGround = false;
-                rider.jumpsUsed = 1;
-                rider.tilt = -0.34;
-                distanceM += 50;
-                spawnRoost(obs.x + obs.w * 0.75, obs.y + 6, 10);
-                spawnPopup(rider.x + rider.w / 2, rider.y - 12, "+50 SENT IT!");
-                updateHud();
-              }
-            } else if (checkCollision(obs)) {
-              endLap();
-              break;
-            }
-
-            if (obs.x + obs.w < -20) {
-              obstacles.splice(i, 1);
-            }
-          }
-
-          updateHud();
-        } else if (gameState === "ready") {
-          rider.wheelAngle += 0.08;
-        }
+        // Draw Uncrustables
+        powerups.forEach(p => {
+          ctx.fillStyle = "#f4e1c1";
+          ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#B84A32";
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.45, 0, Math.PI * 2); ctx.fill();
+        });
 
         // Dust particles
         for (let i = dustTrail.length - 1; i >= 0; i--) {
@@ -3591,118 +1999,82 @@
           p.y += p.vy;
           p.vy += 0.08;
           p.life -= 0.045;
-          if (p.life <= 0) dustTrail.splice(i, 1);
+          if (p.life <= 0) { dustTrail.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r);
         }
+        ctx.globalAlpha = 1;
 
-        // Floating popups
+        drawRider();
+
+        // Floating Popups (move up, fade out, remove cleanly)
         for (let i = floatingPopups.length - 1; i >= 0; i--) {
           const pop = floatingPopups[i];
           pop.y += pop.vy;
-          pop.life -= 0.024;
-          if (pop.life <= 0) floatingPopups.splice(i, 1);
-        }
-
-        drawBackground();
-        drawDust();
-        drawObstacles();
-        drawRider();
-        drawPopups();
-
-        if (gameState === "ready") {
-          ctx.fillStyle = "#111311";
-          ctx.font = "800 15px Rubik, sans-serif";
+          pop.life -= 0.025;
+          if (pop.life <= 0) { floatingPopups.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pop.life);
+          ctx.font = "800 14px Rubik, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("PRESS SPACE OR TAP TO DROP IN", width / 2, groundY * 0.45);
-          ctx.textAlign = "left";
+          ctx.strokeStyle = "#111311";
+          ctx.lineWidth = 3;
+          ctx.strokeText(pop.text, pop.x, pop.y);
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
         }
 
-        rafId = requestAnimationFrame(step);
+        if (gameOver) {
+          ctx.fillStyle = "rgba(17, 19, 17, 0.72)";
+          ctx.fillRect(0, 0, width, height);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.font = "800 22px Rubik, sans-serif";
+          ctx.fillText("Oop, washed the front wheel!", width / 2, height / 2 - 10);
+          ctx.font = "700 14px Inter, sans-serif";
+          ctx.fillText("Tap or press Space to drop back in", width / 2, height / 2 + 18);
+        }
+
+        ctx.restore();
       }
 
       function openGame() {
-        isOpen = true;
         modal.classList.add("open");
+        running = true;
         resizeCanvas();
-        seedClouds();
-        resetLap(false);
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(step);
+        resetGame();
+        cancelAnimationFrame(animId);
+        step();
       }
 
       function closeGame() {
-        isOpen = false;
+        running = false;
         modal.classList.remove("open");
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
+        cancelAnimationFrame(animId);
       }
 
-      // Footer trigger button
-      if (openBtn) {
-        openBtn.addEventListener("click", openGame);
-      }
-
-      // Secret trigger: click the DBBC header logo 5 times within 3 seconds
-      if (navBrand) {
-        let logoClicks = 0;
-        let resetTimer = null;
-        navBrand.addEventListener("click", e => {
-          logoClicks++;
-          clearTimeout(resetTimer);
-          resetTimer = setTimeout(() => {
-            logoClicks = 0;
-          }, 3000);
-          if (logoClicks >= 5) {
-            e.preventDefault();
-            logoClicks = 0;
-            openGame();
-          }
-        });
-      }
-
+      openBtn.addEventListener("click", openGame);
       closeBtn.addEventListener("click", closeGame);
-      modal.addEventListener("click", e => {
-        if (e.target === modal) closeGame();
-      });
+      modal.addEventListener("click", e => { if (e.target === modal) closeGame(); });
+      sfxBtn.addEventListener("click", () => { sfxOn = !sfxOn; sfxBtn.textContent = sfxOn ? "SFX: ON" : "SFX: OFF"; });
 
-      restartBtn.addEventListener("click", () => resetLap(true));
-      overlayRestart.addEventListener("click", () => resetLap(true));
+      canvas.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
+      touchJumpBtn.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
+      touchFlipBtn.addEventListener("pointerdown", e => { e.preventDefault(); triggerBackflip(); });
 
-      // Pointer / touch controls on canvas
-      canvasWrap.addEventListener("pointerdown", e => {
-        if (e.target.closest("button")) return;
-        jumpHeld = true;
-        triggerJump();
-      });
-      window.addEventListener("pointerup", () => {
-        jumpHeld = false;
-      });
-
-      // Keyboard controls
       document.addEventListener("keydown", e => {
-        if (!isOpen) return;
-        if (e.key === "Escape") {
-          closeGame();
-          return;
-        }
-        if (e.code === "Space" || e.code === "ArrowUp") {
+        if (!running) return;
+        if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); jump(); }
+        if (e.code === "KeyB" || e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "ArrowDown") {
           e.preventDefault();
-          if (!e.repeat) {
-            jumpHeld = true;
-            triggerJump();
-          }
+          triggerBackflip();
         }
-      });
-      document.addEventListener("keyup", e => {
-        if (e.code === "Space" || e.code === "ArrowUp") {
-          jumpHeld = false;
-        }
+        if (e.code === "Escape") closeGame();
       });
 
-      window.addEventListener("resize", () => {
-        if (isOpen) resizeCanvas();
-      });
+      window.addEventListener("resize", () => { if (running) resizeCanvas(); });
     })();
   </script>
 </body>

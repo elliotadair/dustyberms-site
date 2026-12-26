@@ -1555,8 +1555,10 @@
       });
     }
 
+    // Shared Google Apps Script Web App URL
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
+
     // Email Flyer Signup
-    const FLYER_SIGNUP_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
     (function initFlyerEmailSignup() {
       const form = document.getElementById("flyerEmailForm");
       const input = document.getElementById("flyerEmailInput");
@@ -1575,7 +1577,7 @@
         statusEl.textContent = "";
 
         try {
-          await fetch(FLYER_SIGNUP_WEBAPP_URL, {
+          await fetch(APPS_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1604,7 +1606,7 @@
       const hEl = document.getElementById("dirtHum");
       const pEl = document.getElementById("dirtPrecip");
       try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation,snow_depth&past_days=2&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation,snowfall,snow_depth&daily=temperature_2m_max,snowfall_sum&past_days=5&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
         const res = await fetch(url);
         if (!res.ok) throw new Error("Weather fetch failed");
         const data = await res.json();
@@ -1612,10 +1614,22 @@
         const hum = Math.round(data.current.relative_humidity_2m);
         const wind = Math.round(data.current.wind_speed_10m);
         const wCode = data.current.weather_code || 0;
-        const precipArr = (data.hourly && data.hourly.precipitation) ? data.hourly.precipitation.slice(0, 48) : [];
-        const precip48 = precipArr.reduce((a, b) => a + (b || 0), 0);
-        const snowDepthArr = (data.hourly && data.hourly.snow_depth) ? data.hourly.snow_depth : [];
-        const latestSnowDepth = snowDepthArr.length ? (snowDepthArr[snowDepthArr.length - 1] || 0) : 0;
+
+        // Past 5 days = 120 hourly steps (indices 0..119); last 48h = indices 72..119
+        const hourlyPrecip = (data.hourly && data.hourly.precipitation) ? data.hourly.precipitation : [];
+        const past48Precip = hourlyPrecip.slice(72, 120);
+        const precip48 = past48Precip.reduce((a, b) => a + (b || 0), 0);
+
+        const dailySnow = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum.slice(0, 5) : [];
+        const snow5d = dailySnow.reduce((a, b) => a + (b || 0), 0);
+
+        const dailyMaxTemps = (data.daily && data.daily.temperature_2m_max) ? data.daily.temperature_2m_max.slice(0, 5) : [];
+        const avgRecentHigh = dailyMaxTemps.length
+          ? dailyMaxTemps.reduce((a, b) => a + (b || 0), 0) / dailyMaxTemps.length
+          : temp;
+
+        const snowDepthArr = (data.hourly && data.hourly.snow_depth) ? data.hourly.snow_depth.slice(0, 120) : [];
+        const maxRecentSnowDepth = snowDepthArr.length ? Math.max(...snowDepthArr.map(v => v || 0)) : 0;
         const isSnowCode = (wCode >= 71 && wCode <= 77) || wCode === 85 || wCode === 86;
 
         tEl.textContent = `${temp}°F`;
@@ -1623,11 +1637,11 @@
         hEl.textContent = `${hum}%`;
         pEl.textContent = `${precip48.toFixed(2)}"`;
 
-        if (latestSnowDepth > 0 || isSnowCode) {
+        if (maxRecentSnowDepth > 0 || snow5d > 0.1 || isSnowCode || (temp <= 42 && avgRecentHigh <= 38)) {
           badge.textContent = "SNOW / ICE";
           badge.className = "dirt-status-pill snow";
-          verdict.textContent = "Snow on the trails. Fat bike or ski day.";
-          sub.textContent = "Eagle Mountain has snow cover right now. Bring layers, studded tires, or hit the pump track/trainer.";
+          verdict.textContent = "Snow on the trails. Layer up and watch for ice.";
+          sub.textContent = "Good times on a trail or enduro rig when it's firm—drop a couple PSI, dress warm, and bail if it softens into mud.";
         } else if (temp <= 34) {
           badge.textContent = "FREEZE-THAW";
           badge.className = "dirt-status-pill snow";

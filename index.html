@@ -502,7 +502,7 @@
     }
 
     /* ==========================================================================
-       FIRST-TIME RIDER SURVIVAL CARD
+       COLLAPSIBLE CARDS (SURVIVAL CARD, TRAIL ZONE FINDER, PSI CALCULATOR)
        ========================================================================== */
     .survival-card-wrap {
       margin-top: 1.35rem;
@@ -696,34 +696,8 @@
     }
 
     /* ==========================================================================
-       TRAIL ZONE QUICK-FINDER & TIRE PRESSURE REALITY CHECK
+       TRAIL ZONE QUICK-FINDER & TIRE PRESSURE CALCULATOR
        ========================================================================== */
-    .tool-widget {
-      margin-top: 1.35rem;
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-hard);
-      padding: 1.15rem 1.3rem;
-    }
-
-    .tool-widget-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .tool-widget-label {
-      font-family: var(--font-display);
-      font-size: 0.86rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
     .season-toggle {
       display: flex;
       flex-wrap: wrap;
@@ -1027,7 +1001,6 @@
     }
     .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 
-    .merch-photo-grid { display: none; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
     .merch-photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
     .merch-photo-grid.single-photo { grid-template-columns: 1fr; }
     .merch-photo-wrap {
@@ -1158,57 +1131,54 @@
     }
   </style>
 </head>
-      <!-- EAMO VS. WASATCH TRAIL ZONE QUICK-FINDER (COLLAPSIBLE) -->
-      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="EaMo vs. Wasatch Trail Zone Quick-Finder">
-        <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="false" aria-controls="trailZoneBody">
-          <span class="survival-badge">TRAILS</span>
-          <span class="survival-title">EaMo vs. Wasatch Trail Zone Quick-Finder</span>
-          <span class="survival-chevron" aria-hidden="true">+</span>
-        </button>
-        <div class="survival-body" id="trailZoneBody" hidden>
-          <div class="season-toggle" role="tablist" aria-label="Riding Season">
-            <button type="button" class="season-btn" data-season="spring">Early Spring</button>
-            <button type="button" class="season-btn" data-season="summer">Peak Summer</button>
-            <button type="button" class="season-btn active" data-season="winter">Snow / Shoulder Season</button>
-          </div>
-          <div class="zone-grid" id="zoneGrid"></div>
-        </div>
-      </div>
+<body>
 
-      <!-- TIRE PRESSURE CALCULATOR (COLLAPSIBLE) -->
-      <div class="survival-card-wrap" id="psiWidget" aria-label="Tire Pressure Calculator">
-        <button type="button" class="survival-toggle" id="psiToggle" aria-expanded="false" aria-controls="psiBody">
-          <span class="survival-badge">PSI</span>
-          <span class="survival-title">Tire Pressure Calculator</span>
-          <span class="survival-chevron" aria-hidden="true">+</span>
-        </button>
-        <div class="survival-body" id="psiBody" hidden>
-          <div class="psi-controls">
-            <div class="psi-field">
-              <label for="psiWeight">Rider Weight (lbs)</label>
-              <input type="number" id="psiWeight" min="90" max="320" value="185" />
-            </div>
-            <div class="psi-field">
-              <label for="psiCasing">Tire Casing</label>
-              <select id="psiCasing">
-                <option value="exo">EXO / Trail</option>
-                <option value="dd" selected>DoubleDown / Enduro</option>
-                <option value="dh">DH / Heavy</option>
-              </select>
-            </div>
-            <div class="psi-field">
-              <label for="psiTrail">Trail Zone</label>
-              <select id="psiTrail">
-                <option value="eamo">EaMo Moondust</option>
-                <option value="af">AF Canyon Rock</option>
-                <option value="cc">Corner Canyon Flow</option>
-              </select>
-            </div>
-          </div>
-          <div class="psi-output">
-            <div class="psi-numbers">F: <span id="psiFront">24-26</span> PSI &middot; R: <span id="psiRear">27-29</span> PSI</div>
-            <div class="psi-roast" id="psiRoast">Solid range for DoubleDowns. Start in the middle and pretend you can feel a half-pound difference.</div>
-          </div>
+  <!-- STICKY NAVIGATION -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
+        <img
+          src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
+          alt="DBBC Monogram Logo"
+          class="brand-monogram"
+          onerror="this.style.display='none'; document.getElementById('navFallback').style.display='inline-block';"
+        />
+        <span id="navFallback" class="brand-fallback">DBBC</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#rides">Rides<span class="nav-hide-mobile"> &amp; Events</span></a>
+        <a href="#community">Community<span class="nav-hide-mobile"> &amp; Local Partners</span></a>
+        <a href="#who-we-are">Who We Are</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <div class="hero-banner">
+      <div class="hero">
+        <div class="eyebrow">Utah-Based Social Enduro MTB Club</div>
+
+        <div class="hero-logo-wrap" id="heroLogoWrap">
+          <img
+            src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty_berms_script_logo.png"
+            alt="Dusty Berms Bicycle Club"
+            class="hero-script-logo"
+            onerror="this.style.display='none'; document.getElementById('heroTitleFallback').style.display='block';"
+          />
+          <h1 id="heroTitleFallback" class="hero-title-fallback">Dusty Berms Bicycle Club</h1>
+        </div>
+
+        <p>
+          Dusty Berms is a free-to-join enduro MTB club built around good rides and good people. Whether you&rsquo;re building your skills or a seasoned enduro racer, DBBC is a place for you to have fun, build community, and be a positive force in the local trail scene.
+        </p>
+
+        <div class="cta-row">
+          <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
+          <a href="#community" class="btn btn-secondary">Community &amp; Local Partners</a>
+          <a href="#who-we-are" class="btn btn-secondary">Who We Are</a>
+          <a href="#gallery" class="btn btn-secondary">Gallery</a>
         </div>
       </div>
     </div>
@@ -1296,7 +1266,7 @@
         </article>
       </div>
 
-      <!-- FIRST-TIME RIDER SURVIVAL CARD -->
+      <!-- FIRST-TIME RIDER SURVIVAL CARD (COLLAPSIBLE, DEFAULT MINIMIZED) -->
       <div class="survival-card-wrap" aria-label="First-Time Rider Survival Card">
         <button type="button" class="survival-toggle" id="survivalToggle" aria-expanded="false" aria-controls="survivalBody">
           <span class="survival-badge">NEW HERE?</span>
@@ -1361,51 +1331,57 @@
         </div>
       </div>
 
-      <!-- EAMO VS. WASATCH TRAIL ZONE QUICK-FINDER -->
-      <div class="tool-widget" id="trailZoneWidget">
-        <div class="tool-widget-header">
-          <span class="tool-widget-label">EaMo vs. Wasatch Trail Zone Quick-Finder</span>
-          <span class="badge" style="margin-bottom:0;">Where to Ride</span>
+      <!-- EAMO VS. WASATCH TRAIL ZONE QUICK-FINDER (COLLAPSIBLE, DEFAULT MINIMIZED) -->
+      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="EaMo vs. Wasatch Trail Zone Quick-Finder">
+        <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="false" aria-controls="trailZoneBody">
+          <span class="survival-badge">TRAILS</span>
+          <span class="survival-title">EaMo vs. Wasatch Trail Zone Quick-Finder</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="trailZoneBody" hidden>
+          <div class="season-toggle" role="tablist" aria-label="Riding Season">
+            <button type="button" class="season-btn" data-season="spring">Early Spring</button>
+            <button type="button" class="season-btn" data-season="summer">Peak Summer</button>
+            <button type="button" class="season-btn active" data-season="winter">Snow / Shoulder Season</button>
+          </div>
+          <div class="zone-grid" id="zoneGrid"></div>
         </div>
-        <div class="season-toggle" role="tablist" aria-label="Riding Season">
-          <button type="button" class="season-btn" data-season="spring">Early Spring</button>
-          <button type="button" class="season-btn" data-season="summer">Peak Summer</button>
-          <button type="button" class="season-btn active" data-season="winter">Snow / Shoulder Season</button>
-        </div>
-        <div class="zone-grid" id="zoneGrid"></div>
       </div>
 
-      <!-- TIRE PRESSURE & SETUP REALITY CHECK -->
-      <div class="tool-widget" id="psiWidget">
-        <div class="tool-widget-header">
-          <span class="tool-widget-label">Tire Pressure &amp; Setup Reality Check</span>
-          <span class="badge" style="margin-bottom:0;">Starting PSI</span>
-        </div>
-        <div class="psi-controls">
-          <div class="psi-field">
-            <label for="psiWeight">Rider Weight (lbs)</label>
-            <input type="number" id="psiWeight" min="90" max="320" value="185" />
+      <!-- TIRE PRESSURE CALCULATOR (COLLAPSIBLE, DEFAULT MINIMIZED) -->
+      <div class="survival-card-wrap" id="psiWidget" aria-label="Tire Pressure Calculator">
+        <button type="button" class="survival-toggle" id="psiToggle" aria-expanded="false" aria-controls="psiBody">
+          <span class="survival-badge">PSI</span>
+          <span class="survival-title">Tire Pressure Calculator</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="psiBody" hidden>
+          <div class="psi-controls">
+            <div class="psi-field">
+              <label for="psiWeight">Rider Weight (lbs)</label>
+              <input type="number" id="psiWeight" min="90" max="320" value="185" />
+            </div>
+            <div class="psi-field">
+              <label for="psiCasing">Tire Casing</label>
+              <select id="psiCasing">
+                <option value="exo">EXO / Trail</option>
+                <option value="dd" selected>DoubleDown / Enduro</option>
+                <option value="dh">DH / Heavy</option>
+              </select>
+            </div>
+            <div class="psi-field">
+              <label for="psiTrail">Trail Zone</label>
+              <select id="psiTrail">
+                <option value="eamo">EaMo Moondust</option>
+                <option value="af">AF Canyon Rock</option>
+                <option value="cc">Corner Canyon Flow</option>
+              </select>
+            </div>
           </div>
-          <div class="psi-field">
-            <label for="psiCasing">Tire Casing</label>
-            <select id="psiCasing">
-              <option value="exo">EXO / Trail</option>
-              <option value="dd" selected>DoubleDown / Enduro</option>
-              <option value="dh">DH / Heavy</option>
-            </select>
+          <div class="psi-output">
+            <div class="psi-numbers">F: <span id="psiFront">24-26</span> PSI &middot; R: <span id="psiRear">27-29</span> PSI</div>
+            <div class="psi-roast" id="psiRoast">Good starting range. Adjust up for heavy rocks or rim hits, down for extra grip.</div>
           </div>
-          <div class="psi-field">
-            <label for="psiTrail">Trail Zone</label>
-            <select id="psiTrail">
-              <option value="eamo">EaMo Moondust</option>
-              <option value="af">AF Canyon Rock</option>
-              <option value="cc">Corner Canyon Flow</option>
-            </select>
-          </div>
-        </div>
-        <div class="psi-output">
-          <div class="psi-numbers">F: <span id="psiFront">24-26</span> PSI &middot; R: <span id="psiRear">27-29</span> PSI</div>
-          <div class="psi-roast" id="psiRoast">Solid range for DoubleDowns. Start in the middle and tweak a pound at the trailhead.</div>
         </div>
       </div>
 
@@ -1541,30 +1517,6 @@
     initCollapsible("trailZoneToggle", "trailZoneBody");
     initCollapsible("psiToggle", "psiBody");
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-left">
-      <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png" alt="DBBC" class="footer-logo" onerror="this.style.display='none'" />
-      <span>&copy; <span id="year"></span> Dusty Berms Bicycle Club &bull; dustyberms.org</span>
-    </div>
-    <button type="button" class="game-trigger-btn" id="openGameBtn">DO NOT PRESS: CLAVICLE-BREAKER</button>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Survival Card Toggle
-    (function () {
-      const toggle = document.getElementById("survivalToggle");
-      const body = document.getElementById("survivalBody");
-      if (!toggle || !body) return;
-      toggle.addEventListener("click", () => {
-        const isOpen = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!isOpen));
-        body.hidden = isOpen;
-      });
-    })();
-
     // Dust Puff Particles on Primary CTA Click & Hero Hover-to-Roost
     function spawnDustBurst(x, y, count = 8) {
       const colors = ["#8FA391", "#E6ECE6", "#B84A32", "#FFFFFF"];
@@ -1603,8 +1555,46 @@
       });
     }
 
+    // Email Flyer Signup
+    const FLYER_SIGNUP_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
+    (function initFlyerEmailSignup() {
+      const form = document.getElementById("flyerEmailForm");
+      const input = document.getElementById("flyerEmailInput");
+      const btn = document.getElementById("flyerEmailBtn");
+      const statusEl = document.getElementById("flyerEmailStatus");
+      if (!form || !input || !btn || !statusEl) return;
+
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const email = (input.value || "").trim().toLowerCase();
+        if (!email) return;
+
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        statusEl.className = "email-signup-status";
+        statusEl.textContent = "";
+
+        try {
+          await fetch(FLYER_SIGNUP_WEBAPP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ email })
+          });
+          input.value = "";
+          statusEl.className = "email-signup-status success";
+          statusEl.textContent = "You're on the list! Watch your inbox for the next ride flyer.";
+        } catch (err) {
+          statusEl.className = "email-signup-status error";
+          statusEl.textContent = "Something went wrong — email elliot@dustyberms.org!";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Get Flyers";
+        }
+      });
+    })();
+
     // Live Eagle Mountain Dirt Report (Open-Meteo, no key)
-    window.DBBC_WEATHER_MODE = "normal";
     (async function loadEaMoDirt() {
       const badge = document.getElementById("dirtBadge");
       const verdict = document.getElementById("dirtVerdict");
@@ -1634,37 +1624,31 @@
         pEl.textContent = `${precip48.toFixed(2)}"`;
 
         if (latestSnowDepth > 0 || isSnowCode) {
-          window.DBBC_WEATHER_MODE = "snow";
           badge.textContent = "SNOW / ICE";
           badge.className = "dirt-status-pill snow";
           verdict.textContent = "Snow on the trails. Fat bike or ski day.";
           sub.textContent = "Eagle Mountain has snow cover right now. Bring layers, studded tires, or hit the pump track/trainer.";
         } else if (temp <= 34) {
-          window.DBBC_WEATHER_MODE = "snow";
           badge.textContent = "FREEZE-THAW";
           badge.className = "dirt-status-pill snow";
           verdict.textContent = "Frozen stiff. Watch for sneaky ice patches.";
           sub.textContent = "Sub-freezing temps in EaMo. Morning frost rides can be fun, but stay off if it thaws into peanut butter.";
         } else if (precip48 >= 0.35) {
-          window.DBBC_WEATHER_MODE = "mud";
           badge.textContent = "PEANUT BUTTER";
           badge.className = "dirt-status-pill mud";
           verdict.textContent = "Stay off the clay, don't be that guy.";
           sub.textContent = "Heavy recent precip in Eagle Mountain. Give it time to drain or tinker with CushCore.";
         } else if (precip48 >= 0.05 && temp >= 40 && temp <= 78) {
-          window.DBBC_WEATHER_MODE = "hero";
           badge.textContent = "HERO DIRT";
           badge.className = "dirt-status-pill hero";
           verdict.textContent = "Hero dirt probability: High. Call in sick.";
           sub.textContent = "Fresh moisture with prime temps. Cropduster should be running tacky.";
         } else if (wind >= 18) {
-          window.DBBC_WEATHER_MODE = "wind";
           badge.textContent = "WIND ADVISORY";
           badge.className = "dirt-status-pill wind";
           verdict.textContent = "Gusty crosswinds on the ridge.";
           sub.textContent = "Keep both wheels on the dirt and watch the gusts on exposed jumps.";
         } else {
-          window.DBBC_WEATHER_MODE = "moondust";
           badge.textContent = "MOONDUST ALERT";
           badge.className = "dirt-status-pill";
           verdict.textContent = "Dry & dusty. Bring goggles and extra sealant.";
@@ -1677,9 +1661,7 @@
       }
     })();
 
-    // =========================================================================
-    // EAMO VS. WASATCH TRAIL ZONE QUICK-FINDER
-    // =========================================================================
+    // EaMo vs. Wasatch Trail Zone Quick-Finder
     (function initTrailZoneFinder() {
       const grid = document.getElementById("zoneGrid");
       const btns = document.querySelectorAll(".season-btn");
@@ -1725,9 +1707,7 @@
       renderZones("winter");
     })();
 
-    // =========================================================================
-    // TIRE PRESSURE & SETUP REALITY CHECK
-    // =========================================================================
+    // Tire Pressure Calculator
     (function initPsiCalc() {
       const weightEl = document.getElementById("psiWeight");
       const casingEl = document.getElementById("psiCasing");
@@ -1759,37 +1739,44 @@
         fEl.textContent = `${fLow}-${fHigh}`;
         rEl.textContent = `${rLow}-${rHigh}`;
 
-        let roast = "";
-        if (rearMid >= 30) {
-          roast = `${rLow}-${rHigh} PSI in the rear? Bold choice for your fillings and your traction.`;
-        } else if (rearMid <= 21) {
-          roast = `${rLow}-${rHigh} PSI rear? Hope you packed two spare tubes, a plug kit, and a rim straightener.`;
-        } else if (trail === "af" && casing === "exo") {
-          roast = `EXO casing in AF Canyon granite? Stay at the top of ${rLow}-${rHigh} PSI unless you enjoy walking out in bike shoes.`;
-        } else if (trail === "eamo" && casing === "dh") {
-          roast = `DH casing for Eagle Mountain? Either you send huge gaps or you really hate climbing.`;
+        let note = "Good starting range. Adjust up if you hear rim hits, down a touch for extra grip.";
+        if (trail === "af" && casing === "exo") {
+          note = "Lighter casing on rocky AF Canyon trails: lean toward the top of this range to avoid pinch flats.";
         } else if (trail === "eamo") {
-          roast = `Decent range for EaMo moondust. Drop a pound if you are drifting the front on Cropduster like it is a rally car.`;
-        } else if (trail === "cc" && rearMid >= 27) {
-          roast = `${rLow}-${rHigh} PSI for Corner Canyon flow? Just say you want to bounce out of every berm.`;
-        } else if (casing === "exo") {
-          roast = `Paper-thin EXO vibes. Keep it near ${rLow}-${rHigh} PSI so you don't pinch-flat on a pinecone.`;
-        } else {
-          roast = `Reasonable starting range. Start in the middle and swear to your buddies you can feel a 1 PSI change.`;
+          note = "For loose-over-hardpack EaMo dirt, the lower half of this range will help front-wheel grip.";
+        } else if (trail === "af") {
+          note = "Chunky granite eats tires: lean higher if you charge hard or skip inserts.";
+        } else if (trail === "cc") {
+          note = "Higher speeds in berms benefit from the middle-to-upper end of this range for sidewall support.";
+        } else if (casing === "dh") {
+          note = "Stiff DH casings support lower pressures well without squirming in corners.";
         }
-        roastEl.textContent = roast;
+        roastEl.textContent = note;
       }
 
       [weightEl, casingEl, trailEl].forEach(el => el.addEventListener("input", updatePsi));
       updatePsi();
     })();
-    // Lightbox & Merch Photo Click Handlers
+
+    // GitHub Assets & Lightbox
+    const GITHUB_OWNER = "elliotadair", GITHUB_REPO = "dustyberms-site", GITHUB_BRANCH = "main";
+    const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
+    const isDeployedDomain = window.location.hostname === "dustyberms.org" || window.location.hostname.endsWith(".dustyberms.org");
+    const resolveAssetUrl = p => isDeployedDomain ? p : `${RAW_BASE}/${p}`;
+
     const photoLightbox = document.getElementById("photoLightbox");
     const lightboxImg = document.getElementById("lightboxImg");
-    const openLightbox = (src, alt) => { lightboxImg.src = src; lightboxImg.alt = alt || ""; photoLightbox.classList.add("open"); };
+    const openLightbox = (src, alt) => {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || "";
+      photoLightbox.classList.add("open");
+    };
     document.getElementById("lightboxClose").addEventListener("click", () => photoLightbox.classList.remove("open"));
-    photoLightbox.addEventListener("click", e => { if (e.target === photoLightbox) photoLightbox.classList.remove("open"); });
+    photoLightbox.addEventListener("click", e => {
+      if (e.target === photoLightbox) photoLightbox.classList.remove("open");
+    });
 
+    // Merch Photos Click & Fallback
     ["merchPhotoWrap1", "merchPhotoWrap2"].forEach(id => {
       const wrap = document.getElementById(id);
       const img = wrap ? wrap.querySelector("img") : null;
@@ -1804,26 +1791,6 @@
         wrap.addEventListener("click", () => openLightbox(img.src, img.alt));
       }
     });
-          input.value = "";
-          statusEl.className = "email-signup-status success";
-          statusEl.textContent = "You're on the list! Watch your inbox for the next ride flyer.";
-        } catch (err) {
-          statusEl.className = "email-signup-status error";
-          statusEl.textContent = "Something went wrong — email elliot@dustyberms.org!";
-        } finally { btn.disabled = false; btn.textContent = "Get Flyers"; }
-      });
-    })();
-
-    // GitHub Assets & Lightbox
-    const GITHUB_OWNER = "elliotadair", GITHUB_REPO = "dustyberms-site", GITHUB_BRANCH = "main";
-    const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
-    const isDeployedDomain = window.location.hostname === "dustyberms.org" || window.location.hostname.endsWith(".dustyberms.org");
-    const resolveAssetUrl = p => isDeployedDomain ? p : `${RAW_BASE}/${p}`;
-    const photoLightbox = document.getElementById("photoLightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const openLightbox = (src, alt) => { lightboxImg.src = src; lightboxImg.alt = alt || ""; photoLightbox.classList.add("open"); };
-    document.getElementById("lightboxClose").addEventListener("click", () => photoLightbox.classList.remove("open"));
-    photoLightbox.addEventListener("click", e => { if (e.target === photoLightbox) photoLightbox.classList.remove("open"); });
 
     // Flyers & Gallery loaders
     const pastRidesContainer = document.getElementById("pastRidesContainer");
@@ -1833,45 +1800,57 @@
 
     function drawFlyerGrid() {
       const items = showingAllFlyers ? allSortedFlyers : allSortedFlyers.slice(0, 3);
-      const grid = document.createElement("div"); grid.className = "flyers-grid";
+      const grid = document.createElement("div");
+      grid.className = "flyers-grid";
       items.forEach(item => {
         const num = (item.name.match(/(\d+)/) || [0, ""])[1];
         const label = num ? `Ride ${num.padStart(3, "0")}` : item.name;
-        const card = document.createElement("figure"); card.className = "flyer-card";
+        const card = document.createElement("figure");
+        card.className = "flyer-card";
         card.innerHTML = `<div class="flyer-frame"><img src="${item.src}" alt="${label}" loading="lazy"/></div><figcaption class="flyer-meta"><span class="flyer-title">${label}</span><span class="flyer-zoom-hint">View &rarr;</span></figcaption>`;
         card.addEventListener("click", () => openLightbox(item.src, label));
         grid.appendChild(card);
       });
-      pastRidesContainer.innerHTML = ""; pastRidesContainer.appendChild(grid);
+      pastRidesContainer.innerHTML = "";
+      pastRidesContainer.appendChild(grid);
       if (allSortedFlyers.length > 3) {
         flyersToggleRow.style.display = "flex";
         toggleAllFlyersBtn.textContent = showingAllFlyers ? "Show Latest 3 Flyers" : `View All Past Flyers (${allSortedFlyers.length})`;
       }
     }
-    toggleAllFlyersBtn.addEventListener("click", () => { showingAllFlyers = !showingAllFlyers; drawFlyerGrid(); });
+    toggleAllFlyersBtn.addEventListener("click", () => {
+      showingAllFlyers = !showingAllFlyers;
+      drawFlyerGrid();
+    });
 
     (async () => {
       try {
         const r = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/images/ride-flyers`);
         const files = await r.json();
-        allSortedFlyers = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
+        allSortedFlyers = files
+          .filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
           .map(f => ({ name: f.name, src: resolveAssetUrl(`images/ride-flyers/${encodeURIComponent(f.name)}`) }))
           .sort((a, b) => (parseInt((b.name.match(/(\d+)/) || [0, -1])[1], 10)) - (parseInt((a.name.match(/(\d+)/) || [0, -1])[1], 10)));
         if (allSortedFlyers.length) drawFlyerGrid();
       } catch (e) {}
+
       try {
         const r = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/images/gallery`);
         const files = await r.json();
         const photos = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name));
-        const grid = document.createElement("div"); grid.className = "gallery-grid";
+        const grid = document.createElement("div");
+        grid.className = "gallery-grid";
         photos.forEach(p => {
           const src = resolveAssetUrl(`images/gallery/${encodeURIComponent(p.name)}`);
-          const card = document.createElement("figure"); card.className = "photo-card";
+          const card = document.createElement("figure");
+          card.className = "photo-card";
           card.innerHTML = `<div class="photo-frame"><img src="${src}" alt="${p.name}" loading="lazy"/></div>`;
           card.addEventListener("click", () => openLightbox(src, p.name));
           grid.appendChild(card);
         });
-        const gc = document.getElementById("galleryContainer"); gc.innerHTML = ""; gc.appendChild(grid);
+        const gc = document.getElementById("galleryContainer");
+        gc.innerHTML = "";
+        gc.appendChild(grid);
       } catch (e) {}
     })();
   </script>

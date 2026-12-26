@@ -1028,10 +1028,10 @@
     .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 
     .merch-photo-grid { display: none; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
-    .merch-photo-grid.has-photos { display: grid; }
+    .merch-photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
     .merch-photo-grid.single-photo { grid-template-columns: 1fr; }
     .merch-photo-wrap {
-      display: none;
+      display: block;
       aspect-ratio: 4 / 5;
       border: var(--border-thick);
       border-radius: 8px;
@@ -1122,145 +1122,6 @@
       cursor: pointer;
     }
 
-    /* ==========================================================================
-       CLAVICLE-BREAKER: BERM DODGER MINI-GAME MODAL (MOBILE-FRIENDLY)
-       ========================================================================== */
-    .game-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background-color: rgba(17, 19, 17, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .game-modal.open { display: flex; }
-
-    .game-card {
-      width: min(680px, 100%);
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: 8px 8px 0px var(--ink-black);
-      overflow: hidden;
-    }
-
-    .game-header {
-      background-color: var(--sage);
-      border-bottom: var(--border-thick);
-      padding: 0.7rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .game-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-black);
-    }
-
-    .game-hud {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .sugar-pill {
-      display: none;
-      background-color: #f4b400;
-      color: var(--ink-black);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 5px;
-      padding: 0.12rem 0.45rem;
-      font-size: 0.72rem;
-    }
-    .sugar-pill.active { display: inline-block; }
-
-    .game-btn-sm {
-      background-color: var(--white);
-      color: var(--ink-black);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 5px;
-      padding: 0.2rem 0.5rem;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .game-btn-sm.close { background-color: var(--red-rock); color: var(--white); }
-
-    .game-canvas-wrap {
-      position: relative;
-      background-color: var(--sage-tint);
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    #gameCanvas {
-      display: block;
-      width: 100%;
-      height: 240px;
-      cursor: pointer;
-    }
-
-    .game-controls-bar {
-      background-color: var(--white);
-      border-top: var(--border-thick);
-      padding: 0.65rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
-
-    .touch-controls {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .touch-btn {
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: var(--border-thick);
-      border-radius: 6px;
-      padding: 0.4rem 0.85rem;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 2px 2px 0px var(--ink-black);
-    }
-    .touch-btn.alt { background-color: var(--sage); color: var(--ink-black); }
-    .touch-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--ink-black); }
-
-    .game-trigger-btn {
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: var(--border-thick);
-      border-radius: 7px;
-      padding: 0.45rem 0.85rem;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      box-shadow: 3px 3px 0px var(--ink-black);
-      cursor: pointer;
-    }
-
     /* Banner & Footer */
     .signoff-banner {
       background-color: var(--sage-soft);
@@ -1294,57 +1155,60 @@
       nav a { font-size: 0.76rem; }
       .nav-hide-mobile { display: none; }
       .hero { padding: 2.5rem 1.25rem 3rem; }
-      #gameCanvas { height: 210px; }
     }
   </style>
 </head>
-<body>
-
-  <!-- STICKY NAVIGATION -->
-  <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand" id="navBrandLogo" aria-label="Dusty Berms Bicycle Club Home">
-        <img
-          src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
-          alt="DBBC Monogram Logo"
-          class="brand-monogram"
-          onerror="this.style.display='none'; document.getElementById('navFallback').style.display='inline-block';"
-        />
-        <span id="navFallback" class="brand-fallback">DBBC</span>
-      </a>
-      <nav aria-label="Primary Navigation">
-        <a href="#rides">Rides<span class="nav-hide-mobile"> &amp; Events</span></a>
-        <a href="#community">Community<span class="nav-hide-mobile"> &amp; Local Partners</span></a>
-        <a href="#who-we-are">Who We Are</a>
-        <a href="#gallery">Gallery</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO SECTION -->
-    <div class="hero-banner">
-      <div class="hero">
-        <div class="eyebrow">Utah-Based Social Enduro MTB Club</div>
-
-        <div class="hero-logo-wrap" id="heroLogoWrap">
-          <img
-            src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty_berms_script_logo.png"
-            alt="Dusty Berms Bicycle Club"
-            class="hero-script-logo"
-          />
-          <h1 id="heroTitleFallback" class="hero-title-fallback">Dusty Berms Bicycle Club</h1>
+      <!-- EAMO VS. WASATCH TRAIL ZONE QUICK-FINDER (COLLAPSIBLE) -->
+      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="EaMo vs. Wasatch Trail Zone Quick-Finder">
+        <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="false" aria-controls="trailZoneBody">
+          <span class="survival-badge">TRAILS</span>
+          <span class="survival-title">EaMo vs. Wasatch Trail Zone Quick-Finder</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="trailZoneBody" hidden>
+          <div class="season-toggle" role="tablist" aria-label="Riding Season">
+            <button type="button" class="season-btn" data-season="spring">Early Spring</button>
+            <button type="button" class="season-btn" data-season="summer">Peak Summer</button>
+            <button type="button" class="season-btn active" data-season="winter">Snow / Shoulder Season</button>
+          </div>
+          <div class="zone-grid" id="zoneGrid"></div>
         </div>
+      </div>
 
-        <p>
-          Dusty Berms is a free-to-join enduro MTB club built around good rides and good people. Whether you&rsquo;re building your skills or a seasoned enduro racer, DBBC is a place for you to have fun, build community, and be a positive force in the local trail scene.
-        </p>
-
-        <div class="cta-row">
-          <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
-          <a href="#community" class="btn btn-secondary">Community &amp; Local Partners</a>
-          <a href="#who-we-are" class="btn btn-secondary">Who We Are</a>
-          <a href="#gallery" class="btn btn-secondary">Gallery</a>
+      <!-- TIRE PRESSURE CALCULATOR (COLLAPSIBLE) -->
+      <div class="survival-card-wrap" id="psiWidget" aria-label="Tire Pressure Calculator">
+        <button type="button" class="survival-toggle" id="psiToggle" aria-expanded="false" aria-controls="psiBody">
+          <span class="survival-badge">PSI</span>
+          <span class="survival-title">Tire Pressure Calculator</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="psiBody" hidden>
+          <div class="psi-controls">
+            <div class="psi-field">
+              <label for="psiWeight">Rider Weight (lbs)</label>
+              <input type="number" id="psiWeight" min="90" max="320" value="185" />
+            </div>
+            <div class="psi-field">
+              <label for="psiCasing">Tire Casing</label>
+              <select id="psiCasing">
+                <option value="exo">EXO / Trail</option>
+                <option value="dd" selected>DoubleDown / Enduro</option>
+                <option value="dh">DH / Heavy</option>
+              </select>
+            </div>
+            <div class="psi-field">
+              <label for="psiTrail">Trail Zone</label>
+              <select id="psiTrail">
+                <option value="eamo">EaMo Moondust</option>
+                <option value="af">AF Canyon Rock</option>
+                <option value="cc">Corner Canyon Flow</option>
+              </select>
+            </div>
+          </div>
+          <div class="psi-output">
+            <div class="psi-numbers">F: <span id="psiFront">24-26</span> PSI &middot; R: <span id="psiRear">27-29</span> PSI</div>
+            <div class="psi-roast" id="psiRoast">Solid range for DoubleDowns. Start in the middle and pretend you can feel a half-pound difference.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1643,32 +1507,6 @@
     </div>
   </div>
 
-  <!-- CLAVICLE-BREAKER MINI-GAME MODAL -->
-  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="Clavicle-Breaker Mini-Game">
-    <div class="game-card">
-      <div class="game-header">
-        <span class="game-title">Clavicle-Breaker: Berm Dodger</span>
-        <div class="game-hud">
-          <span class="sugar-pill" id="sugarPill">SUGAR RUSH 5s</span>
-          <span><span id="gameScore">0</span>m</span>
-          <span style="opacity:0.7;">HI <span id="gameHi">0</span>m</span>
-          <button type="button" class="game-btn-sm" id="sfxToggleBtn">SFX: ON</button>
-          <button type="button" class="game-btn-sm close" id="gameCloseBtn">&times;</button>
-        </div>
-      </div>
-      <div class="game-canvas-wrap">
-        <canvas id="gameCanvas" width="680" height="240"></canvas>
-      </div>
-      <div class="game-controls-bar">
-        <span>Desktop: <strong>Space / ↑</strong> Jump · <strong>B / Shift / ↓</strong> Backflip</span>
-        <div class="touch-controls">
-          <button type="button" class="touch-btn" id="touchJumpBtn">Jump</button>
-          <button type="button" class="touch-btn alt" id="touchFlipBtn">Backflip</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- CLOSING BANNER -->
   <div class="signoff-banner">
     <div class="signoff-inner">
@@ -1676,6 +1514,32 @@
       <div class="signoff-motto">No Egos &bull; Everyone&rsquo;s Welcome</div>
     </div>
   </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png" alt="DBBC" class="footer-logo" onerror="this.style.display='none'" />
+      <span>&copy; <span id="year"></span> Dusty Berms Bicycle Club &bull; dustyberms.org</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Collapsible Card Toggle Helper (Survival Card, Trail Zone Finder, PSI Calculator)
+    function initCollapsible(toggleId, bodyId) {
+      const toggle = document.getElementById(toggleId);
+      const body = document.getElementById(bodyId);
+      if (!toggle || !body) return;
+      toggle.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        body.hidden = isOpen;
+      });
+    }
+    initCollapsible("survivalToggle", "survivalBody");
+    initCollapsible("trailZoneToggle", "trailZoneBody");
+    initCollapsible("psiToggle", "psiBody");
 
   <!-- FOOTER -->
   <footer>
@@ -1897,15 +1761,21 @@
 
         let roast = "";
         if (rearMid >= 30) {
-          roast = `${rLow}-${rHigh} PSI in the rear? Bold choice for your fillings.`;
+          roast = `${rLow}-${rHigh} PSI in the rear? Bold choice for your fillings and your traction.`;
         } else if (rearMid <= 21) {
-          roast = `${rLow}-${rHigh} PSI rear? Hope you brought two spare tubes and a rim straightener.`;
+          roast = `${rLow}-${rHigh} PSI rear? Hope you packed two spare tubes, a plug kit, and a rim straightener.`;
         } else if (trail === "af" && casing === "exo") {
-          roast = `EXO casing in AF Canyon rock? Stay near the top of that ${rLow}-${rHigh} PSI range or say goodbye to your rear hoop.`;
+          roast = `EXO casing in AF Canyon granite? Stay at the top of ${rLow}-${rHigh} PSI unless you enjoy walking out in bike shoes.`;
+        } else if (trail === "eamo" && casing === "dh") {
+          roast = `DH casing for Eagle Mountain? Either you send huge gaps or you really hate climbing.`;
         } else if (trail === "eamo") {
-          roast = `Solid starting range for EaMo moondust. Try the lower end if you are washing the front on Cropduster.`;
+          roast = `Decent range for EaMo moondust. Drop a pound if you are drifting the front on Cropduster like it is a rally car.`;
+        } else if (trail === "cc" && rearMid >= 27) {
+          roast = `${rLow}-${rHigh} PSI for Corner Canyon flow? Just say you want to bounce out of every berm.`;
+        } else if (casing === "exo") {
+          roast = `Paper-thin EXO vibes. Keep it near ${rLow}-${rHigh} PSI so you don't pinch-flat on a pinecone.`;
         } else {
-          roast = `Dialed baseline range. Start in the middle and drop a pound if it feels pingy.`;
+          roast = `Reasonable starting range. Start in the middle and swear to your buddies you can feel a 1 PSI change.`;
         }
         roastEl.textContent = roast;
       }
@@ -1913,26 +1783,27 @@
       [weightEl, casingEl, trailEl].forEach(el => el.addEventListener("input", updatePsi));
       updatePsi();
     })();
+    // Lightbox & Merch Photo Click Handlers
+    const photoLightbox = document.getElementById("photoLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const openLightbox = (src, alt) => { lightboxImg.src = src; lightboxImg.alt = alt || ""; photoLightbox.classList.add("open"); };
+    document.getElementById("lightboxClose").addEventListener("click", () => photoLightbox.classList.remove("open"));
+    photoLightbox.addEventListener("click", e => { if (e.target === photoLightbox) photoLightbox.classList.remove("open"); });
 
-    // Email Signup
-    const FLYER_SIGNUP_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
-    (function () {
-      const form = document.getElementById("flyerEmailForm");
-      const input = document.getElementById("flyerEmailInput");
-      const btn = document.getElementById("flyerEmailBtn");
-      const statusEl = document.getElementById("flyerEmailStatus");
-      if (!form) return;
-      form.addEventListener("submit", async e => {
-        e.preventDefault();
-        const email = (input.value || "").trim().toLowerCase();
-        if (!email) return;
-        btn.disabled = true; btn.textContent = "Saving...";
-        try {
-          await fetch(FLYER_SIGNUP_WEBAPP_URL, {
-            method: "POST", mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ email })
-          });
+    ["merchPhotoWrap1", "merchPhotoWrap2"].forEach(id => {
+      const wrap = document.getElementById(id);
+      const img = wrap ? wrap.querySelector("img") : null;
+      if (wrap && img) {
+        img.onerror = () => {
+          if (img.src.endsWith(".jpeg")) {
+            img.src = img.src.replace(/\.jpeg$/, ".jpg");
+          } else {
+            wrap.style.display = "none";
+          }
+        };
+        wrap.addEventListener("click", () => openLightbox(img.src, img.alt));
+      }
+    });
           input.value = "";
           statusEl.className = "email-signup-status success";
           statusEl.textContent = "You're on the list! Watch your inbox for the next ride flyer.";
@@ -2002,450 +1873,6 @@
         });
         const gc = document.getElementById("galleryContainer"); gc.innerHTML = ""; gc.appendChild(grid);
       } catch (e) {}
-    })();
-
-    // =========================================================================
-    // CLAVICLE-BREAKER: BERM DODGER MINI-GAME (WITH BACKFLIP, KICKERS & MOBILE)
-    // =========================================================================
-    (function initClavicleBreaker() {
-      const modal = document.getElementById("gameModal");
-      const openBtn = document.getElementById("openGameBtn");
-      const closeBtn = document.getElementById("gameCloseBtn");
-      const sfxBtn = document.getElementById("sfxToggleBtn");
-      const touchJumpBtn = document.getElementById("touchJumpBtn");
-      const touchFlipBtn = document.getElementById("touchFlipBtn");
-      const canvas = document.getElementById("gameCanvas");
-      const ctx = canvas.getContext("2d");
-      const scoreEl = document.getElementById("gameScore");
-      const hiEl = document.getElementById("gameHi");
-      const sugarPill = document.getElementById("sugarPill");
-
-      let width = 680, height = 240, groundY = 196;
-      let animId = null, running = false, gameOver = false, sfxOn = true;
-      let score = 0, hiScore = parseInt(localStorage.getItem("dbbc_hi") || "0", 10);
-      let speed = 5.4, frame = 0, sugarTimer = 0, mudTimer = 0, shakeTimer = 0;
-      let obstacles = [], powerups = [], dustTrail = [], floatingPopups = [], clouds = [], snowflakes = [], commuters = [];
-      hiEl.textContent = hiScore;
-
-      const rider = { x: 90, y: 0, vy: 0, w: 36, h: 30, onGround: true, tilt: 0, flipping: false, flipAngle: 0 };
-
-      // Logo 5-click Easter Egg
-      let logoClicks = 0, logoTimer = null;
-      document.getElementById("navBrandLogo").addEventListener("click", e => {
-        logoClicks++;
-        clearTimeout(logoTimer);
-        logoTimer = setTimeout(() => { logoClicks = 0; }, 3000);
-        if (logoClicks >= 5) { e.preventDefault(); logoClicks = 0; openGame(); }
-      });
-
-      function playTone(freq, dur, type = "triangle", endFreq = null) {
-        if (!sfxOn) return;
-        try {
-          const ac = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, ac.currentTime);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ac.currentTime + dur);
-          gain.gain.setValueAtTime(0.08, ac.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-          osc.connect(gain); gain.connect(ac.destination);
-          osc.start(); osc.stop(ac.currentTime + dur);
-        } catch (e) {}
-      }
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        width = rect.width || 680;
-        height = rect.height || 240;
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        groundY = height - 42;
-      }
-
-      function seedClouds() {
-        clouds = [
-          { x: 100, y: 40, s: 1 },
-          { x: 340, y: 28, s: 0.8 },
-          { x: 560, y: 52, s: 1.1 }
-        ];
-        snowflakes = Array.from({ length: 28 }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * groundY,
-          r: 1.8 + Math.random() * 2.2,
-          vy: 0.8 + Math.random() * 1.4,
-          vx: -0.6 - Math.random() * 0.8
-        }));
-      }
-
-      function addPopup(text, x, y, color = "#B84A32") {
-        floatingPopups.push({ text, x, y, vy: -1.4, life: 1, color });
-      }
-
-      function spawnDust(x, y, count = 6, color = "#8FA391") {
-        const sizeMult = window.DBBC_WEATHER_MODE === "moondust" ? 2 : 1;
-        for (let i = 0; i < count; i++) {
-          dustTrail.push({
-            x, y,
-            vx: -Math.random() * 3 - 1,
-            vy: -Math.random() * 3.5,
-            life: 1,
-            r: (2.5 + Math.random() * 3) * sizeMult,
-            color
-          });
-        }
-      }
-
-      function resetGame() {
-        score = 0; speed = 5.4; frame = 0; sugarTimer = 0; mudTimer = 0; shakeTimer = 0; gameOver = false;
-        obstacles = []; powerups = []; dustTrail = []; floatingPopups = []; commuters = [];
-        rider.y = groundY - rider.h; rider.vy = 0; rider.onGround = true; rider.tilt = 0; rider.flipping = false; rider.flipAngle = 0;
-        sugarPill.classList.remove("active");
-        seedClouds();
-      }
-
-      function jump() {
-        if (!running) return;
-        if (gameOver) { resetGame(); return; }
-        if (rider.onGround) {
-          rider.vy = -11.4;
-          rider.onGround = false;
-          spawnDust(rider.x + 8, groundY, 7, "#8FA391");
-          playTone(220, 0.14, "sine", 420);
-        }
-      }
-
-      function triggerBackflip() {
-        if (!running || gameOver || rider.onGround || rider.flipping) return;
-        rider.flipping = true;
-        rider.flipAngle = 0;
-        playTone(300, 0.22, "triangle", 620);
-      }
-
-      function spawnObstacle() {
-        const roll = Math.random();
-        if (roll < 0.32) {
-          obstacles.push({ type: "kicker", x: width + 20, y: groundY - 24, w: 48, h: 24, hit: false });
-        } else if (roll < 0.52) {
-          obstacles.push({ type: "mud", x: width + 20, y: groundY - 6, w: 54, h: 10, hit: false });
-        } else if (roll < 0.78) {
-          obstacles.push({ type: "rock", x: width + 20, y: groundY - 26, w: 30, h: 26 });
-        } else {
-          obstacles.push({ type: "sage", x: width + 20, y: groundY - 28, w: 28, h: 28 });
-        }
-        if (Math.random() < 0.25) {
-          powerups.push({ x: width + 110, y: groundY - (75 + Math.random() * 55), r: 12 });
-        }
-      }
-
-      function drawRider() {
-        ctx.save();
-        ctx.translate(rider.x + rider.w / 2, rider.y + rider.h / 2);
-        ctx.rotate(rider.flipping ? -rider.flipAngle : rider.tilt);
-        if (sugarTimer > 0) {
-          ctx.shadowColor = "#f4b400";
-          ctx.shadowBlur = 14;
-        }
-        // Wheels
-        ctx.strokeStyle = "#111311"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(-12, 8, 8, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(12, 8, 8, 0, Math.PI * 2); ctx.stroke();
-        // Frame
-        ctx.strokeStyle = "#B84A32"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(-12, 8); ctx.lineTo(-2, -3); ctx.lineTo(10, -2); ctx.lineTo(12, 8); ctx.moveTo(-2, -3); ctx.lineTo(3, 8); ctx.stroke();
-        // Sky & ground (syncs with live EaMo Dirt Report)
-        const isSnowMode = window.DBBC_WEATHER_MODE === "snow";
-        ctx.fillStyle = isSnowMode ? "#dde6ec" : "#E6ECE6";
-        ctx.fillRect(0, 0, width, height);
-        ctx.fillStyle = isSnowMode ? "#c8d6df" : "#8FA391";
-        ctx.fillRect(0, groundY, width, height - groundY);
-        ctx.fillStyle = "#111311";
-        ctx.fillRect(0, groundY, width, 3);
-
-        // Clouds
-        ctx.fillStyle = "#FFFFFF";
-        clouds.forEach(c => {
-          c.x -= speed * 0.2;
-          if (c.x < -60) c.x = width + 40;
-          ctx.fillRect(c.x, c.y, 44 * c.s, 14 * c.s);
-        });
-
-        // Falling snowflakes when EaMo is SNOW / ICE
-        if (isSnowMode) {
-          ctx.fillStyle = "#FFFFFF";
-          snowflakes.forEach(sf => {
-            sf.x += sf.vx;
-            sf.y += sf.vy;
-            if (sf.y > groundY) { sf.y = -4; sf.x = Math.random() * width; }
-            if (sf.x < -4) sf.x = width + 4;
-            ctx.fillRect(sf.x, sf.y, sf.r, sf.r);
-          });
-        }
-
-        if (!gameOver) {
-          frame++;
-          const effSpeed = (mudTimer > 0 ? speed * 0.65 : speed) * (isSnowMode ? 1.08 : 1);
-          score += effSpeed * 0.045;
-          if (frame % 95 === 0) spawnObstacle();
-          // Rare Stray E-Bike Commuter passing uphill at 28 mph whistling calmly
-          if (frame % 420 === 210 && Math.random() < 0.55) {
-            commuters.push({ x: -60, y: groundY - 30, vx: 8.5 });
-            addPopup("28 MPH E-BIKE ♪", 120, groundY - 46, "#2f5b7c");
-          }
-          speed = Math.min(9.5, speed + 0.0008);
-          if (sugarTimer > 0) {
-            sugarTimer--;
-            sugarPill.classList.add("active");
-            sugarPill.textContent = `SUGAR RUSH ${Math.ceil(sugarTimer / 60)}s`;
-          } else {
-            sugarPill.classList.remove("active");
-          }
-          if (mudTimer > 0) mudTimer--;
-
-          // Rider physics
-          rider.vy += 0.62;
-          rider.y += rider.vy;
-          if (rider.y >= groundY - rider.h) {
-            rider.y = groundY - rider.h;
-            rider.vy = 0;
-            rider.onGround = true;
-            if (rider.flipping) {
-              rider.flipping = false;
-              rider.flipAngle = 0;
-            }
-            rider.tilt *= 0.8;
-          } else {
-            if (rider.flipping) {
-              rider.flipAngle += 0.24;
-              if (rider.flipAngle >= Math.PI * 2) {
-                rider.flipping = false;
-                rider.flipAngle = 0;
-                score += 35;
-                addPopup("+35 BACKFLIP!", rider.x + 12, rider.y - 12, "#2e6b3d");
-                playTone(520, 0.16, "triangle", 820);
-              }
-            } else {
-              rider.tilt = Math.max(-0.38, Math.min(0.25, rider.vy * 0.03));
-            }
-          }
-
-          // Obstacles
-          for (let i = obstacles.length - 1; i >= 0; i--) {
-            const obs = obstacles[i];
-            obs.x -= effSpeed;
-            if (obs.x + obs.w < -20) { obstacles.splice(i, 1); continue; }
-
-            const hit = rider.x + rider.w - 6 > obs.x && rider.x + 6 < obs.x + obs.w &&
-                        rider.y + rider.h - 2 > obs.y && rider.y < obs.y + obs.h;
-
-            if (hit) {
-              if (obs.type === "kicker" && !obs.hit) {
-                obs.hit = true;
-                rider.vy = -14.2;
-                rider.onGround = false;
-                rider.tilt = -0.36;
-                score += 50;
-                spawnDust(obs.x + obs.w, groundY, 10, "#8FA391");
-                addPopup("+50 SENT IT!", obs.x, obs.y - 16, "#B84A32");
-                playTone(280, 0.2, "sawtooth", 580);
-              } else if (obs.type === "mud" && !obs.hit) {
-                obs.hit = true;
-                mudTimer = 70;
-                spawnDust(rider.x + 16, groundY, 10, "#6b4423");
-                addPopup("MUD! SPLAT", rider.x + 10, rider.y - 10, "#6b4423");
-                playTone(130, 0.18, "sawtooth", 70);
-              } else if ((obs.type === "rock" || obs.type === "sage")) {
-                if (sugarTimer > 0) {
-                  obstacles.splice(i, 1);
-                  score += 25;
-                  shakeTimer = 6;
-                  spawnDust(obs.x + 12, obs.y + 12, 10, "#f4b400");
-                  addPopup("+25 SMASH!", obs.x, obs.y - 12, "#f4b400");
-                  playTone(180, 0.12, "square", 90);
-                } else {
-                  gameOver = true;
-                  shakeTimer = 14;
-                  if (Math.floor(score) > hiScore) {
-                    hiScore = Math.floor(score);
-                    localStorage.setItem("dbbc_hi", String(hiScore));
-                    hiEl.textContent = hiScore;
-                  }
-                  playTone(150, 0.35, "sawtooth", 45);
-                }
-              }
-            }
-          }
-
-          // Power-ups (Uncrustables)
-          for (let i = powerups.length - 1; i >= 0; i--) {
-            const p = powerups[i];
-            p.x -= effSpeed;
-            if (p.x < -30) { powerups.splice(i, 1); continue; }
-            const dx = (rider.x + rider.w / 2) - p.x;
-            const dy = (rider.y + rider.h / 2) - p.y;
-            if (Math.hypot(dx, dy) < 28) {
-              powerups.splice(i, 1);
-              sugarTimer = 300;
-              addPopup("SUGAR RUSH!", rider.x, rider.y - 16, "#f4b400");
-              playTone(440, 0.25, "sine", 880);
-            }
-          }
-
-          // Stray E-Bike Commuters (background uphill flyby)
-          for (let i = commuters.length - 1; i >= 0; i--) {
-            const c = commuters[i];
-            c.x += c.vx;
-            if (c.x > width + 80) commuters.splice(i, 1);
-          }
-
-          scoreEl.textContent = Math.floor(score);
-        }
-
-        // Draw Obstacles
-        obstacles.forEach(obs => {
-          if (obs.type === "kicker") {
-            ctx.fillStyle = "#c48b55";
-            ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(obs.x, groundY);
-            ctx.lineTo(obs.x + obs.w, obs.y);
-            ctx.lineTo(obs.x + obs.w, groundY);
-            ctx.closePath();
-            ctx.fill(); ctx.stroke();
-          } else if (obs.type === "mud") {
-            ctx.fillStyle = "#6b4423";
-            ctx.fillRect(obs.x, groundY - 4, obs.w, 8);
-          } else if (obs.type === "rock") {
-            ctx.fillStyle = "#666b66";
-            ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(obs.x, groundY);
-            ctx.lineTo(obs.x + 8, obs.y);
-            ctx.lineTo(obs.x + obs.w - 6, obs.y + 4);
-            ctx.lineTo(obs.x + obs.w, groundY);
-            ctx.closePath();
-            ctx.fill(); ctx.stroke();
-          } else {
-            ctx.fillStyle = "#5f7561";
-            ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2, obs.w / 2, 0, Math.PI * 2);
-            ctx.fill(); ctx.stroke();
-          }
-        });
-
-        // Draw Uncrustables
-        powerups.forEach(p => {
-          ctx.fillStyle = "#f4e1c1";
-          ctx.strokeStyle = "#111311"; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#B84A32";
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.45, 0, Math.PI * 2); ctx.fill();
-        });
-
-        // Draw Stray E-Bike Commuter (whistling calmly past you uphill)
-        commuters.forEach(c => {
-          ctx.save();
-          ctx.translate(c.x, c.y);
-          ctx.strokeStyle = "#2f5b7c"; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.arc(-10, 22, 7, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.arc(12, 22, 7, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = "#111311";
-          ctx.beginPath(); ctx.moveTo(-10, 22); ctx.lineTo(0, 12); ctx.lineTo(12, 22); ctx.stroke();
-          ctx.fillStyle = "#2f5b7c";
-          ctx.fillRect(-3, 2, 8, 12);
-          ctx.beginPath(); ctx.arc(1, -2, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#B84A32";
-          ctx.font = "800 12px Inter, sans-serif";
-          ctx.fillText("♪", 10, -4);
-          ctx.restore();
-        });
-
-        // Dust particles
-        for (let i = dustTrail.length - 1; i >= 0; i--) {
-          const p = dustTrail[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.08;
-          p.life -= 0.045;
-          if (p.life <= 0) { dustTrail.splice(i, 1); continue; }
-          ctx.globalAlpha = p.life;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.r, p.r);
-        }
-        ctx.globalAlpha = 1;
-
-        drawRider();
-
-        // Floating Popups (move up, fade out, remove cleanly)
-        for (let i = floatingPopups.length - 1; i >= 0; i--) {
-          const pop = floatingPopups[i];
-          pop.y += pop.vy;
-          pop.life -= 0.025;
-          if (pop.life <= 0) { floatingPopups.splice(i, 1); continue; }
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, pop.life);
-          ctx.font = "800 14px Rubik, sans-serif";
-          ctx.textAlign = "center";
-          ctx.strokeStyle = "#111311";
-          ctx.lineWidth = 3;
-          ctx.strokeText(pop.text, pop.x, pop.y);
-          ctx.fillStyle = pop.color;
-          ctx.fillText(pop.text, pop.x, pop.y);
-          ctx.restore();
-        }
-
-        if (gameOver) {
-          ctx.fillStyle = "rgba(17, 19, 17, 0.72)";
-          ctx.fillRect(0, 0, width, height);
-          ctx.fillStyle = "#FFFFFF";
-          ctx.textAlign = "center";
-          ctx.font = "800 22px Rubik, sans-serif";
-          ctx.fillText("Oop, washed the front wheel!", width / 2, height / 2 - 10);
-          ctx.font = "700 14px Inter, sans-serif";
-          ctx.fillText("Tap or press Space to drop back in", width / 2, height / 2 + 18);
-        }
-
-        ctx.restore();
-      }
-
-      function openGame() {
-        modal.classList.add("open");
-        running = true;
-        resizeCanvas();
-        resetGame();
-        cancelAnimationFrame(animId);
-        step();
-      }
-
-      function closeGame() {
-        running = false;
-        modal.classList.remove("open");
-        cancelAnimationFrame(animId);
-      }
-
-      openBtn.addEventListener("click", openGame);
-      closeBtn.addEventListener("click", closeGame);
-      modal.addEventListener("click", e => { if (e.target === modal) closeGame(); });
-      sfxBtn.addEventListener("click", () => { sfxOn = !sfxOn; sfxBtn.textContent = sfxOn ? "SFX: ON" : "SFX: OFF"; });
-
-      canvas.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
-      touchJumpBtn.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
-      touchFlipBtn.addEventListener("pointerdown", e => { e.preventDefault(); triggerBackflip(); });
-
-      document.addEventListener("keydown", e => {
-        if (!running) return;
-        if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); jump(); }
-        if (e.code === "KeyB" || e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "ArrowDown") {
-          e.preventDefault();
-          triggerBackflip();
-        }
-        if (e.code === "Escape") closeGame();
-      });
-
-      window.addEventListener("resize", () => { if (running) resizeCanvas(); });
     })();
   </script>
 </body>

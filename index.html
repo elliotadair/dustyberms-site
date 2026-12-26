@@ -225,6 +225,7 @@
       border: var(--border-thick);
       box-shadow: var(--shadow-hard);
       transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -500,21 +501,95 @@
     }
 
     /* ==========================================================================
-       TRAIL LEVEL & GEAR CHECKLIST CALLOUT BANNER
+       FIRST-TIME RIDER SURVIVAL CARD (REPLACES .ride-checklist-bar)
        ========================================================================== */
-    .ride-checklist-bar {
+    .survival-card-wrap {
       margin-top: 1.35rem;
-      background-color: var(--sage-tint);
+      background-color: var(--white);
       border: var(--border-thick);
       border-radius: var(--radius);
-      box-shadow: 3px 3px 0px var(--ink-black);
-      padding: 1rem 1.25rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
     }
 
-    .checklist-item strong {
+    .survival-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.15rem;
+      background-color: var(--sage-tint);
+      color: var(--ink-black);
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transition: background-color 0.15s ease;
+    }
+
+    .survival-toggle:hover {
+      background-color: var(--white);
+    }
+
+    .survival-badge {
+      background-color: var(--red-rock);
+      color: var(--white);
+      border: 1.5px solid var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .survival-title {
+      flex: 1;
+    }
+
+    .survival-chevron {
+      font-size: 1.35rem;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--red-rock);
+      transition: transform 0.2s ease;
+    }
+
+    .survival-toggle[aria-expanded="true"] .survival-chevron {
+      transform: rotate(45deg);
+    }
+
+    .survival-body {
+      padding: 1.15rem 1.25rem 1.25rem;
+      background-color: var(--white);
+      border-top: var(--border-thick);
+    }
+
+    .survival-intro {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.95rem;
+    }
+
+    .survival-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .survival-item {
+      background-color: var(--sage-tint);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .survival-item strong {
       display: block;
       font-family: var(--font-display);
       font-size: 0.82rem;
@@ -522,14 +597,29 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--red-rock);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
-    .checklist-item span {
+    .survival-item p,
+    .survival-item ul {
       font-size: 0.9rem;
       color: var(--ink-black);
       line-height: 1.45;
-      display: block;
+      margin: 0;
+    }
+
+    .survival-item ul {
+      padding-left: 1.15rem;
+    }
+
+    .survival-item li + li {
+      margin-top: 0.2rem;
+    }
+
+    .survival-footer {
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
     }
 
     .flyers-toggle-row {
@@ -1389,15 +1479,55 @@
         </article>
       </div>
 
-      <!-- TRAIL LEVEL & GEAR CHECKLIST -->
-      <div class="ride-checklist-bar">
-        <div class="checklist-item">
-          <strong>Trail Ratings &amp; Skill Level</strong>
-          <span>Mostly blue &amp; black singletrack with optional ride/hike arounds and feature sessioning. No one gets dropped on the climbs, regroup after the descents.</span>
-        </div>
-        <div class="checklist-item">
-          <strong>What to Bring</strong>
-          <span>Helmet (required), pads (recommended), water, trail snacks, and stuff you need for trailside fixes. Ride at your own risk.</span>
+      <!-- FIRST-TIME RIDER SURVIVAL CARD (REPLACES TRAIL LEVEL & GEAR CHECKLIST) -->
+      <div class="survival-card-wrap" aria-label="First-Time Rider Survival Card">
+        <button
+          type="button"
+          class="survival-toggle"
+          id="survivalToggle"
+          aria-expanded="false"
+          aria-controls="survivalBody"
+        >
+          <span class="survival-badge">NEW HERE?</span>
+          <span class="survival-title">First-Time Rider Survival Card</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+
+        <div class="survival-body" id="survivalBody" hidden>
+          <p class="survival-intro">
+            Showing up to a new group ride can feel weird. Here is what to expect so you can roll up relaxed and ready to ride.
+          </p>
+
+          <div class="survival-grid">
+            <div class="survival-item">
+              <strong>Trail Ratings &amp; Skill Level</strong>
+              <p>Mostly blue &amp; black singletrack with optional ride/hike arounds and feature sessioning. No one gets dropped on the climbs, regroup after the descents.</p>
+            </div>
+
+            <div class="survival-item">
+              <strong>What to Bring</strong>
+              <ul>
+                <li>Helmet (required)</li>
+                <li>Pads (recommended)</li>
+                <li>Water, trail snacks, and stuff you need for trailside fixes</li>
+              </ul>
+              <p style="margin-top: 0.35rem;"><em>Ride at your own risk.</em></p>
+            </div>
+
+            <div class="survival-item">
+              <strong>What Bike Do I Need?</strong>
+              <p>Most riders are on enduro or trail bikes, though nobody cares if you show up on a hardtail or an older rig. Working brakes and knobby tires will get it done.</p>
+            </div>
+
+            <div class="survival-item">
+              <strong>The Vibe</strong>
+              <p>No egos, no gatekeeping, zero cost. Walk the features you do not feel like hitting, cheer for the crew, and introduce yourself at the trailhead.</p>
+            </div>
+          </div>
+
+          <p class="survival-footer">
+            Still have a question before rollout? Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a>.
+          </p>
         </div>
       </div>
 
@@ -1585,10 +1715,22 @@
     // Auto-update copyright year
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // First-Time Rider Survival Card Toggle
+    (function initSurvivalCard() {
+      const toggle = document.getElementById("survivalToggle");
+      const body = document.getElementById("survivalBody");
+      if (!toggle || !body) return;
+
+      toggle.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        body.hidden = isOpen;
+      });
+    })();
+
     // =========================================================================
     // GOOGLE APPS SCRIPT WEB APP URL FOR EMAIL SIGNUP + ONE-CLICK UNSUBSCRIBE
     // =========================================================================
-    // Paste your deployed Google Apps Script Web App URL between the quotes below:
     const FLYER_SIGNUP_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
 
     (function initFlyerEmailSignup() {

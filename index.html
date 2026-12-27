@@ -837,6 +837,10 @@
       gap: 1.35rem;
     }
 
+    #rides .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .card {
       background-color: var(--white);
       border: var(--border-thick);
@@ -1128,6 +1132,7 @@
       nav a { font-size: 0.76rem; }
       .nav-hide-mobile { display: none; }
       .hero { padding: 2.5rem 1.25rem 3rem; }
+      #rides .grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
       .photo-card { border-radius: 7px; box-shadow: 2px 2px 0px var(--ink-black); }
     }

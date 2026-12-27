@@ -1154,8 +1154,9 @@
       </a>
       <nav aria-label="Primary Navigation">
         <a href="#rides">Rides<span class="nav-hide-mobile"> &amp; Events</span></a>
-        <a href="#extras">Merch &amp; Extras</a>
+        <a href="#trail-recs">Trail Recs</a>
         <a href="#community">Partners</a>
+        <a href="#extras">Merch &amp; Extras</a>
         <a href="#who-we-are">Who We Are</a>
         <a href="#gallery">Gallery</a>
       </nav>
@@ -1184,8 +1185,9 @@
 
         <div class="cta-row">
           <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
-          <a href="#extras" class="btn btn-secondary">Merch &amp; Extras</a>
+          <a href="#trail-recs" class="btn btn-secondary">Trail Recs</a>
           <a href="#community" class="btn btn-secondary">Partners</a>
+          <a href="#extras" class="btn btn-secondary">Merch &amp; Extras</a>
           <a href="#who-we-are" class="btn btn-secondary">Who We Are</a>
           <a href="#gallery" class="btn btn-secondary">Gallery</a>
         </div>
@@ -1347,12 +1349,58 @@
       </div>
     </section>
 
+    <!-- TRAIL RECS -->
+    <section id="trail-recs">
+      <div class="section-header">
+        <h2>Trail Recs</h2>
+      </div>
+
+      <!-- SHMELLIOT'S RECOMMENDED TRAILS BY REGION (OPEN ON DESKTOP, COLLAPSED ON MOBILE) -->
+      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Trails He's Ridden and Recommends">
+        <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="true" aria-controls="trailZoneBody">
+          <span class="survival-badge">TRAILS</span>
+          <span class="survival-title">Shmelliot&rsquo;s Trails He&rsquo;s Ridden and Recommends</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="trailZoneBody">
+          <div class="season-toggle" role="tablist" aria-label="Utah Trail Regions">
+            <button type="button" class="season-btn active" data-region="favorites">&#9733; Top Favorites in Utah</button>
+            <button type="button" class="season-btn" data-region="eamo">EaMo</button>
+            <button type="button" class="season-btn" data-region="cc">Corner Canyon</button>
+            <button type="button" class="season-btn" data-region="utbench">UT County Bench</button>
+            <button type="button" class="season-btn" data-region="stg">St. George</button>
+            <button type="button" class="season-btn" data-region="moab">Moab</button>
+            <button type="button" class="season-btn" data-region="other">Other Areas</button>
+          </div>
+          <div class="zone-grid" id="zoneGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY & LOCAL PARTNERS -->
+    <section id="community">
+      <div class="section-header">
+        <h2>Club Partners</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Utah Mountain Biking</h3>
+          <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="sponsor-logo-link" style="align-self:flex-start; margin:0.25rem 0 0.85rem;">
+            <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png" alt="Utah Mountain Biking" class="sponsor-logo-img" onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';" />
+            <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
+          </a>
+          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
+        </article>
+      </div>
+      <p style="margin-top:1.1rem; font-weight:500;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
+    </section>
+
     <!-- MERCH & EXTRAS -->
     <section id="extras">
       <div class="section-header">
         <span class="section-kicker">Club Gear &amp; Trail Tools</span>
         <h2>Merch &amp; Extras</h2>
-        <p class="section-sub">Grab a club tee, check the live Eagle Mountain dirt report, find where to ride this season, or dial in your starting tire pressure.</p>
+        <p class="section-sub">Grab a club tee, check the live Eagle Mountain dirt report, or dial in your starting tire pressure.</p>
       </div>
 
       <article class="card" style="max-width: 560px; margin-bottom: 1.35rem;">
@@ -1362,7 +1410,7 @@
           <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg" alt="DBBC Tee 1" /></div>
           <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg" alt="DBBC Tee 2" /></div>
         </div>
-        <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club rides and snacks. Pick one up at the next ride!</p>
+        <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club activities. Pick one up at the next ride!</p>
         <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed</div>
       </article>
 
@@ -1379,27 +1427,6 @@
           <div class="dirt-stat-box"><span>Wind</span><strong id="dirtWind">--</strong></div>
           <div class="dirt-stat-box"><span>Humidity</span><strong id="dirtHum">--</strong></div>
           <div class="dirt-stat-box"><span>48h Precip</span><strong id="dirtPrecip">--</strong></div>
-        </div>
-      </div>
-
-      <!-- SHMELLIOT'S RECOMMENDED TRAILS BY REGION (COLLAPSIBLE, DEFAULT MINIMIZED) -->
-      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Trails He's Ridden and Recommends">
-        <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="false" aria-controls="trailZoneBody">
-          <span class="survival-badge">TRAILS</span>
-          <span class="survival-title">Shmelliot&rsquo;s Trails He&rsquo;s Ridden and Recommends</span>
-          <span class="survival-chevron" aria-hidden="true">+</span>
-        </button>
-        <div class="survival-body" id="trailZoneBody" hidden>
-          <div class="season-toggle" role="tablist" aria-label="Utah Trail Regions">
-            <button type="button" class="season-btn active" data-region="favorites">&#9733; Top Favorites in Utah</button>
-            <button type="button" class="season-btn" data-region="eamo">EaMo</button>
-            <button type="button" class="season-btn" data-region="cc">Corner Canyon</button>
-            <button type="button" class="season-btn" data-region="utbench">UT County Bench</button>
-            <button type="button" class="season-btn" data-region="stg">St. George</button>
-            <button type="button" class="season-btn" data-region="moab">Moab</button>
-            <button type="button" class="season-btn" data-region="other">Other Areas</button>
-          </div>
-          <div class="zone-grid" id="zoneGrid"></div>
         </div>
       </div>
 
@@ -1441,24 +1468,6 @@
       </div>
     </section>
 
-    <!-- COMMUNITY & LOCAL PARTNERS -->
-    <section id="community">
-      <div class="section-header">
-        <h2>Club Partners</h2>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Utah Mountain Biking</h3>
-          <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="sponsor-logo-link" style="align-self:flex-start; margin:0.25rem 0 0.85rem;">
-            <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png" alt="Utah Mountain Biking" class="sponsor-logo-img" onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';" />
-            <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
-          </a>
-          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
-        </article>
-      </div>
-      <p style="margin-top:1.1rem; font-weight:500;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
-    </section>
-
     <!-- WHO WE ARE -->
     <section id="who-we-are">
       <div class="section-header">
@@ -1470,7 +1479,7 @@
           <span class="badge">Our Story</span>
           <h3>Community Over Competition</h3>
           <p>Dusty Berms started with a simple goal: build a welcoming local crew around enduro-style riding without the intimidation, egos, or entry fees.</p>
-          <p style="margin-top:0.75rem;">You don&rsquo;t need a race plate, the newest carbon bike, or a huge Strava following to roll with us. Whether you&rsquo;re sessioning your first steep roll or chasing PRs on Eagle Mountain and Wasatch singletrack, we ride together at a no-drop social pace up and keep things fun on the way down.</p>
+          <p style="margin-top:0.75rem;">Whether you&rsquo;re sessioning your first steep roll or chasing PRs on Eagle Mountain and Wasatch singletrack, we ride together at a no-drop social pace up and keep things fun on the way down.</p>
           <p style="margin-top:0.75rem;">DBBC is completely <strong>free to join</strong> and <strong>not-for-profit</strong>. Anything we raise through charity enduros and club tees goes right back into local food banks, trailhead snacks, cold drinks after the ride, and keeping the crew rolling.</p>
           <div class="vibe-note">Free to Join &bull; Not-For-Profit &bull; Trail-First</div>
         </article>
@@ -1480,7 +1489,7 @@
           <div class="founder-photo-wrap" id="founderPhotoWrap">
             <img id="founderPhotoImg" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/founder.jpeg" alt="Elliot Adair" loading="lazy" />
           </div>
-          <p>What&rsquo;s up! I&rsquo;m Shmelliot, local amateur enduro racer, mountain and desert lover, and dad of three little dudes based in Utah County. I wanted to start Dusty Berms after I shattered my clavicle on Janky Doodle. Being sidelined for a few months caused me to reflect on my MTB journey, and I wanted to help build some local community and find more awesome people to ride with. Come join our crew!</p>
+          <p>What&rsquo;s up! I&rsquo;m Shmelliot, local amateur enduro racer, mountain and desert lover, and dad of three little dudes based in Utah County. I wanted to start Dusty Berms after I shattered my clavicle on Janky Doodle. Being sidelined for a few months caused me to reflect on my MTB journey, and I wanted to help build some local community and find more awesome people to ride with. Come ride with us!</p>
         </article>
       </div>
     </section>
@@ -1490,6 +1499,9 @@
       <div class="section-header"><h2>Gallery</h2></div>
       <div id="galleryContainer">
         <div class="gallery-empty">Loading trail photos from <code>images/gallery/</code>...</div>
+      </div>
+      <div class="flyers-toggle-row" id="galleryToggleRow" style="display:none;">
+        <button type="button" class="btn btn-secondary" id="toggleAllGalleryBtn">View All Photos</button>
       </div>
     </section>
   </main>
@@ -1511,7 +1523,7 @@
         class="signoff-monogram"
         onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png';}else{this.style.display='none';}"
       />
-      <div class="signoff-motto">See You Out There</div>
+      <div class="signoff-motto">See You On the Trail</div>
     </div>
   </div>
 
@@ -1545,95 +1557,14 @@
     initCollapsible("trailZoneToggle", "trailZoneBody");
     initCollapsible("psiToggle", "psiBody");
 
-    // Dust Puff Particles on Primary CTA Click & Hero Hover-to-Roost
-    function spawnDustBurst(x, y, count = 8) {
-      const colors = ["#8FA391", "#E6ECE6", "#B84A32", "#FFFFFF"];
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement("span");
-        dot.className = "dust-particle";
-        dot.style.left = `${x}px`;
-        dot.style.top = `${y}px`;
-        dot.style.backgroundColor = colors[i % colors.length];
-        document.body.appendChild(dot);
-
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const dist = 26 + Math.random() * 42;
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - 10;
-
-        requestAnimationFrame(() => {
-          dot.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`;
-          dot.style.opacity = "0";
-        });
-        setTimeout(() => dot.remove(), 600);
-      }
-    }
-
-    document.querySelectorAll(".btn-primary, .email-signup-btn").forEach(btn => {
-      btn.addEventListener("click", e => {
-        spawnDustBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 8);
-      });
-    });
-
-    const heroLogoWrap = document.getElementById("heroLogoWrap");
-    if (heroLogoWrap) {
-      heroLogoWrap.addEventListener("mouseenter", () => {
-        const r = heroLogoWrap.getBoundingClientRect();
-        spawnDustBurst(r.right - 20, r.bottom - 14, 10);
-      });
-    }
-
-    // Shared Google Apps Script Web App URL
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
-
-    // Past Monthly Podiums & Current Segment Loader
-    (async function loadPastPodiums() {
-      const listEl = document.getElementById("pastPodiumsList");
-      const segLinkEl = document.getElementById("segmentLeaderboardLink");
-      if (!listEl) return;
-
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=podiums`);
-        if (!res.ok) throw new Error("Failed to fetch podiums");
-        const data = await res.json();
-
-        // Optionally update the current segment button if provided by the Sheet
-        if (data && data.currentSegment && segLinkEl) {
-          if (data.currentSegment.url) segLinkEl.href = data.currentSegment.url;
-          if (data.currentSegment.name) {
-            segLinkEl.textContent = `This Month's Segment: ${data.currentSegment.name} →`;
-          }
-        }
-
-        const podiums = Array.isArray(data) ? data : (data.podiums || []);
-        if (!podiums.length) {
-          listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">No past podiums posted yet — check back after this month&rsquo;s segment wraps up!</p>`;
-          return;
-        }
-
-        listEl.innerHTML = podiums.map(month => {
-          const rows = (month.results || []).map((r, idx) => `
-            <li>
-              <span><span class="podium-rank">#${r.rank || idx + 1}</span>${r.name || "Rider"}</span>
-              <span class="podium-time">${r.time || ""}</span>
-            </li>
-          `).join("");
-          const segHtml = month.segmentUrl
-            ? `<a href="${month.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${month.segmentName || "Segment"}</a>`
-            : `<span class="podium-month-seg">${month.segmentName || ""}</span>`;
-          return `
-            <div class="podium-month-box">
-              <div class="podium-month-head">
-                <span>${month.month || "Month"}</span>
-                ${segHtml}
-              </div>
-              <ul class="podium-rows">${rows}</ul>
-            </div>
-          `;
-        }).join("");
-      } catch (err) {
-        listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">Could not load past podiums right now. Check the <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Strava club</a> for full leaderboards.</p>`;
-      }
+    // Keep Trail Recs open on desktop (>640px) and collapsed on mobile (<=640px)
+    (function setInitialTrailRecsState() {
+      const btn = document.getElementById("trailZoneToggle");
+      const body = document.getElementById("trailZoneBody");
+      if (!btn || !body) return;
+      const isMobile = window.innerWidth <= 640;
+      btn.setAttribute("aria-expanded", String(!isMobile));
+      body.hidden = isMobile;
     })();
 
     // Email Flyer Signup
@@ -1790,8 +1721,8 @@
         cc: [
           { name: "Levitate", desc: "Fast, big-air jump line with sculpted berms and tall senders.", url: "https://utahmountainbiking.com/trails/levitate/" },
           { name: "Zooropa", desc: "Smooth, playful flow that makes a great stepping stone up to Levitate.", url: "https://utahmountainbiking.com/posts/zooropa-mtb-trail-updates/" },
-          { name: "Jacob's Ladder", desc: "Steep, loose, and rowdy downhill with plenty of chunk.", url: "https://utahmountainbiking.com/trails/jacobsladder/" },
-          { name: "Rush", desc: "Corner Canyon's longest descent, and a blast at night with good lights.", url: "https://utahmountainbiking.com/trails/rush/" }
+          { name: "Jacob's Ladder", desc: "Steep, loose, and rowdy downhill with plenty of chunk.", url: "https://www.trailforks.com/trails/jacobsladder/" },
+          { name: "Rush", desc: "Corner Canyon's longest descent, and a blast at night with good lights.", url: "https://www.trailforks.com/trails/rush/" }
         ],
         utbench: [
           { name: "Rodeo", desc: "Classic blue flow with swoopy berms and rolling speed.", url: "https://utahmountainbiking.com/trails/lambert-north/" },
@@ -1974,19 +1905,51 @@
         const r = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/images/gallery`);
         const files = await r.json();
         const photos = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name));
-        const grid = document.createElement("div");
-        grid.className = "gallery-grid";
-        photos.forEach(p => {
-          const src = resolveAssetUrl(`images/gallery/${encodeURIComponent(p.name)}`);
-          const card = document.createElement("figure");
-          card.className = "photo-card";
-          card.innerHTML = `<div class="photo-frame"><img src="${src}" alt="${p.name}" loading="lazy"/></div>`;
-          card.addEventListener("click", () => openLightbox(src, p.name));
-          grid.appendChild(card);
-        });
-        const gc = document.getElementById("galleryContainer");
-        gc.innerHTML = "";
-        gc.appendChild(grid);
+        // Shuffle photos randomly (Fisher-Yates)
+        for (let i = photos.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [photos[i], photos[j]] = [photos[j], photos[i]];
+        }
+
+        const galleryContainer = document.getElementById("galleryContainer");
+        const galleryToggleRow = document.getElementById("galleryToggleRow");
+        const toggleAllGalleryBtn = document.getElementById("toggleAllGalleryBtn");
+        let showingAllGallery = false;
+
+        function drawGalleryGrid() {
+          const items = showingAllGallery ? photos : photos.slice(0, 4);
+          const grid = document.createElement("div");
+          grid.className = "gallery-grid";
+          items.forEach(p => {
+            const src = resolveAssetUrl(`images/gallery/${encodeURIComponent(p.name)}`);
+            const card = document.createElement("figure");
+            card.className = "photo-card";
+            card.innerHTML = `<div class="photo-frame"><img src="${src}" alt="${p.name}" loading="lazy"/></div>`;
+            card.addEventListener("click", () => openLightbox(src, p.name));
+            grid.appendChild(card);
+          });
+          galleryContainer.innerHTML = "";
+          galleryContainer.appendChild(grid);
+          if (photos.length > 4) {
+            galleryToggleRow.style.display = "flex";
+            toggleAllGalleryBtn.textContent = showingAllGallery
+              ? "Minimize"
+              : `View All Photos (${photos.length})`;
+          }
+        }
+
+        if (toggleAllGalleryBtn) {
+          toggleAllGalleryBtn.addEventListener("click", () => {
+            showingAllGallery = !showingAllGallery;
+            drawGalleryGrid();
+          });
+        }
+
+        if (photos.length) {
+          drawGalleryGrid();
+        } else {
+          galleryContainer.innerHTML = `<div class="gallery-empty">No photos found yet in <code>images/gallery/</code>.</div>`;
+        }
       } catch (e) {}
     })();
   </script>

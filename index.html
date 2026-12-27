@@ -67,7 +67,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     /* Custom Knobby Tire Scrollbar */
     ::-webkit-scrollbar { width: 14px; }
@@ -90,7 +90,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* Fine Screenprint Stipple & Paper Grain Overlay */
@@ -258,7 +258,7 @@
     .channels-card-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
     .channels-card-top h2 { font-size: 1.45rem; margin-bottom: 0.15rem; }
     .channels-card-top p { color: var(--text-muted); font-size: 0.95rem; }
-    .channels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; }
+    .channels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 0.85rem; }
     .channel-pill-link {
       display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 0.76rem 0.98rem;
       background-color: var(--bg-inset); border: var(--border-main); border-radius: 8px;
@@ -319,8 +319,8 @@
     /* =========================================================================
        CARDS & GRIDS
        ========================================================================= */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.35rem; }
-    #rides .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 1.35rem; }
+    #rides .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .card {
       background-color: var(--bg-surface);
       border: var(--border-main);
@@ -329,6 +329,7 @@
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
     .badge {
       display: inline-block; align-self: flex-start;
@@ -573,17 +574,6 @@
       align-items: center;
       gap: 1.15rem;
     }
-    /* Framed Moonlit Cream patch in Night mode so black + red-rock coyote pops */
-    .signoff-print-patch {
-      background-color: #F4EFE5;
-      border: 2px solid #F6E6B8;
-      outline: 2px solid #8C3A29;
-      outline-offset: 5px;
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      box-shadow: 6px 6px 0px #07090E;
-      max-width: 340px;
-      width: 100%;
     /* Framed Moonlit Cream patch so black + red-rock coyote pops */
     .signoff-print-patch {
       background-color: #F4EFE5;
@@ -651,7 +641,7 @@
       nav a { font-size: 0.74rem; }
       .nav-hide-mobile { display: none; }
       .hero { padding: 2.75rem 1.25rem 3.25rem; }
-      #rides .grid { grid-template-columns: 1fr; }
+      .grid, #rides .grid { grid-template-columns: 1fr; }
       .merch-card-split { grid-template-columns: 1fr; gap: 1rem; }
       .lightbox-prev { left: 8px; }
       .lightbox-next { right: 8px; }

@@ -1034,7 +1034,7 @@
     .flyer-title { font-family: var(--font-display); font-size: 0.88rem; font-weight: 800; text-transform: uppercase; }
     .flyer-zoom-hint { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--red-rock); }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.9rem; }
     .photo-card {
       background-color: var(--white);
       border: var(--border-thick);
@@ -1128,6 +1128,8 @@
       nav a { font-size: 0.76rem; }
       .nav-hide-mobile { display: none; }
       .hero { padding: 2.5rem 1.25rem 3rem; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+      .photo-card { border-radius: 7px; box-shadow: 2px 2px 0px var(--ink-black); }
     }
   </style>
 </head>
@@ -1148,7 +1150,7 @@
       <nav aria-label="Primary Navigation">
         <a href="#rides">Rides<span class="nav-hide-mobile"> &amp; Events</span></a>
         <a href="#extras">Merch &amp; Extras</a>
-        <a href="#community">Community<span class="nav-hide-mobile"> &amp; Local Partners</span></a>
+        <a href="#community">Partners</a>
         <a href="#who-we-are">Who We Are</a>
         <a href="#gallery">Gallery</a>
       </nav>
@@ -1177,7 +1179,8 @@
 
         <div class="cta-row">
           <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
-          <a href="#community" class="btn btn-secondary">Community &amp; Local Partners</a>
+          <a href="#extras" class="btn btn-secondary">Merch &amp; Extras</a>
+          <a href="#community" class="btn btn-secondary">Partners</a>
           <a href="#who-we-are" class="btn btn-secondary">Who We Are</a>
           <a href="#gallery" class="btn btn-secondary">Gallery</a>
         </div>
@@ -1354,7 +1357,7 @@
           <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
           <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg" alt="DBBC Tee 2" loading="lazy" /></div>
         </div>
-        <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club rides and snacks.</p>
+        <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club rides and snacks. Pick one up at the next ride!</p>
         <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed</div>
       </article>
 
@@ -1432,25 +1435,19 @@
     <!-- COMMUNITY & LOCAL PARTNERS -->
     <section id="community">
       <div class="section-header">
-        <span class="section-kicker">Utah County Trail Community</span>
-        <h2>Community &amp; Local Partners</h2>
-        <p class="section-sub">Giving back to the trails and neighbors that make riding here possible.</p>
+        <h2>Club Partners</h2>
       </div>
       <div class="grid">
         <article class="card">
-          <span class="badge">Club Sponsor</span>
-          <h3>Powered by Local Bike Culture</h3>
+          <h3>Utah Mountain Biking</h3>
+          <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="sponsor-logo-link" style="align-self:flex-start; margin:0.25rem 0 0.85rem;">
+            <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png" alt="Utah Mountain Biking" class="sponsor-logo-img" onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';" />
+            <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
+          </a>
           <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
-          <div class="sponsor-callout">
-            <span class="sponsor-kicker">Sponsored By</span>
-            <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="sponsor-logo-link">
-              <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png" alt="Utah Mountain Biking" class="sponsor-logo-img" onerror="this.style.display='none'; document.getElementById('umbFallback').style.display='inline-block';" />
-              <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
-            </a>
-          </div>
-          <p style="margin-top:0.85rem;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
         </article>
       </div>
+      <p style="margin-top:1.1rem; font-weight:500;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
     </section>
 
     <!-- WHO WE ARE -->

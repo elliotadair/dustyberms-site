@@ -1359,8 +1359,8 @@
         <span class="badge">Club Merch &bull; $20</span>
         <h3>DBBC &times; Utah Mountain Biking Tee</h3>
         <div class="merch-photo-grid" id="merchPhotoGrid">
-          <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
-          <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg" alt="DBBC Tee 2" loading="lazy" /></div>
+          <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg" alt="DBBC Tee 1" /></div>
+          <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg" alt="DBBC Tee 2" /></div>
         </div>
         <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club rides and snacks. Pick one up at the next ride!</p>
         <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed</div>
@@ -1383,10 +1383,10 @@
       </div>
 
       <!-- SHMELLIOT'S RECOMMENDED TRAILS BY REGION (COLLAPSIBLE, DEFAULT MINIMIZED) -->
-      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Recommended Trails by Region">
+      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Trails He's Ridden and Recommends">
         <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="false" aria-controls="trailZoneBody">
           <span class="survival-badge">TRAILS</span>
-          <span class="survival-title">Shmelliot&rsquo;s Recommended Trails by Region</span>
+          <span class="survival-title">Shmelliot&rsquo;s Trails He&rsquo;s Ridden and Recommends</span>
           <span class="survival-chevron" aria-hidden="true">+</span>
         </button>
         <div class="survival-body" id="trailZoneBody" hidden>
@@ -1496,39 +1496,48 @@
   <!-- LIGHTBOX -->
   <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" id="lightboxClose">&times;</button>
-      <img src="" alt="Enlarged image" id="lightboxImg" />
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
     </div>
   </div>
 
-  <!-- CLOSING BANNER -->
+  <!-- SIGNOFF BANNER -->
   <div class="signoff-banner">
     <div class="signoff-inner">
-      <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty_berms_script_logo.png" alt="Dusty Berms Bicycle Club" class="signoff-monogram" onerror="this.style.display='none'" />
-      <div class="signoff-motto">No Egos &bull; Everyone&rsquo;s Welcome</div>
+      <img
+        src="images/logo.png"
+        alt="DBBC Monogram"
+        class="signoff-monogram"
+        onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png';}else{this.style.display='none';}"
+      />
+      <div class="signoff-motto">See You Out There</div>
     </div>
   </div>
 
   <!-- FOOTER -->
   <footer>
     <div class="footer-left">
-      <img src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png" alt="DBBC" class="footer-logo" onerror="this.style.display='none'" />
-      <span>&copy; <span id="year"></span> Dusty Berms Bicycle Club &bull; dustyberms.org</span>
+      <img
+        src="images/logo.png"
+        alt="DBBC Logo"
+        class="footer-logo"
+        onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png';}else{this.style.display='none';}"
+      />
+      <span>&copy; 2026 Dusty Berms Bicycle Club</span>
     </div>
+    <span>Free to Join &bull; Not-For-Profit &bull; Utah MTB</span>
   </footer>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Collapsible Card Toggle Helper (Survival Card, Trail Zone Finder, PSI Calculator)
+    // Generic Collapsible Helper
     function initCollapsible(toggleId, bodyId) {
-      const toggle = document.getElementById(toggleId);
+      const btn = document.getElementById(toggleId);
       const body = document.getElementById(bodyId);
-      if (!toggle || !body) return;
-      toggle.addEventListener("click", () => {
-        const isOpen = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!isOpen));
-        body.hidden = isOpen;
+      if (!btn || !body) return;
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        body.hidden = expanded;
       });
     }
     initCollapsible("survivalToggle", "survivalBody");
@@ -1759,38 +1768,45 @@
 
       const trailsByRegion = {
         favorites: [
-          { name: "The Whole Enchilada", desc: "Most Epic — bucket-list backcountry descent from the La Sal Mountains to the Colorado River.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
-          { name: "Spinal Tap", desc: "Most Fun — nonstop flow, rock features, and big-smile descending.", url: "https://www.trailforks.com/trails/spinal-tap/" },
-          { name: "Flintstone", desc: "Best Enduro Tech — rowdy, technical downhill riding that rewards commitment.", url: "https://www.trailforks.com/trails/flintstone/" },
-          { name: "WoW / Wowza", desc: "Shuttle Party — big-lap descending made for a crew day.", url: "https://www.trailforks.com/trails/wow-trail/" },
-          { name: "Levitate", desc: "Advanced Jumpy Flow — big-air lines, berms, and fast speed.", url: "https://www.trailforks.com/trails/levitate/" },
-          { name: "Gooseberry Mesa", desc: "Best Mesa Ride — iconic red-rock slickrock ledges and endless line choices.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
-          { name: "Zen", desc: "Favorite S Utah Tech — chunky, demanding desert trail right above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" }
+          { name: "The Whole Enchilada", desc: "Most Epic. Bucket-list backcountry descent dropping from alpine peaks all the way down to the Colorado River.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
+          { name: "Spinal Tap", desc: "Most Fun. Fast, rowdy, and nonstop flow mixed with playful hits that keep you grinning the whole way down.", url: "https://www.trailforks.com/trails/spinal-tap/" },
+          { name: "Flintstone", desc: "Best Enduro Tech. Chunky, technical Eagle Mountain downhill that rewards commitment and smart line choice.", url: "https://www.trailforks.com/trails/flintstone/" },
+          { name: "WoW / Wowza", desc: "Shuttle Party. High-speed laps stacked with berms, rollers, and good times with the whole crew.", url: "https://www.trailforks.com/trails/wow-trail/" },
+          { name: "Levitate", desc: "Advanced Jumpy Flow. Fast, big-air jump line with sculpted berms and tall senders.", url: "https://www.trailforks.com/trails/levitate/" },
+          { name: "Gooseberry Mesa", desc: "Best Mesa Ride. Iconic red-rock slickrock ledges with endless line choices and massive canyon views.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
+          { name: "Zen", desc: "Favorite Southern Utah Tech. Chunky, demanding desert trail perched high above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" }
         ],
         eamo: [
-          { name: "Cropduster", desc: "Fast, dusty, flowy descent with classic EaMo moondust corners.", url: "https://www.trailforks.com/trails/cropduster/" },
-          { name: "Brass Monkey", desc: "Fun rolling terrain and punchy desert singletrack.", url: "https://www.trailforks.com/trails/brass-monkey-314262/" },
-          { name: "Eagle Mountain Area", desc: "Browse the full Hidden Valley / Eagle Mountain trail network on Trailforks.", url: "https://www.trailforks.com/region/eagle-mountain-15316/" }
+          { name: "Flintstone", desc: "Chunky, technical downhill riding that rewards commitment and line choice.", url: "https://www.trailforks.com/trails/flintstone/" },
+          { name: "Overwatch", desc: "Steep, rowdy enduro track with loose dirt and fast chutes.", url: "https://www.trailforks.com/trails/overwatch/" },
+          { name: "Jakarta", desc: "Long, steep descent tucked away off the beaten path.", url: "https://www.trailforks.com/trails/jakarta/" },
+          { name: "Janky Doodle", desc: "A little bit of everything: tech, flow, and jumps all in one lap.", url: "https://www.trailforks.com/trails/janky-doodle/" },
+          { name: "Mormon Cricket", desc: "Fast, playful flow capped off with a 25 ft step down.", url: "https://www.trailforks.com/trails/mormon-cricket/" },
+          { name: "Big Thunder", desc: "Fun wood features mixed into punchy Eagle Mountain singletrack.", url: "https://www.trailforks.com/trails/big-thunder/" },
+          { name: "Rocky Balboa", desc: "Big rock rolls and steep slab lines that keep you on your toes.", url: "https://www.trailforks.com/trails/rocky-balboa/" }
         ],
         cc: [
-          { name: "Vertigo", desc: "Chunky, steeper enduro-style downhill line in Corner Canyon.", url: "https://www.trailforks.com/trails/vertigo/" },
-          { name: "Rush", desc: "Smooth, machine-built jump line with big berms and optional doubles.", url: "https://www.trailforks.com/trails/rush/" },
-          { name: "Jacob's Ladder", desc: "A steep, technical downhill staple for Utah County & Salt Lake riders.", url: "https://www.trailforks.com/trails/jacob-s-ladder/" }
+          { name: "Levitate", desc: "Fast, big-air jump line with sculpted berms and tall senders.", url: "https://www.trailforks.com/trails/levitate/" },
+          { name: "Zooropa", desc: "Smooth, playful flow that makes a great stepping stone up to Levitate.", url: "https://www.trailforks.com/trails/zooropa/" },
+          { name: "Jacob's Ladder", desc: "Steep, loose, and rowdy downhill with plenty of chunk.", url: "https://www.trailforks.com/trails/jacob-s-ladder/" },
+          { name: "Rush", desc: "Corner Canyon's longest descent, and a blast at night with good lights.", url: "https://www.trailforks.com/trails/rush/" }
         ],
         utbench: [
-          { name: "Lambert Park (Alpine)", desc: "Endless looping options on the bench—great for quick after-work laps.", url: "https://www.trailforks.com/region/lambert-park/" },
-          { name: "Three Falls (Alpine)", desc: "Rowdy rock gardens, technical climbs, and fast descents.", url: "https://www.trailforks.com/trails/three-falls-trail/" },
-          { name: "Dry Creek / Grove Creek", desc: "Steep foothill trails right off the Utah County bench.", url: "https://www.trailforks.com/region/provo-15317/" }
+          { name: "Rodeo", desc: "Classic blue flow with swoopy berms and rolling speed.", url: "https://www.trailforks.com/trails/rodeo/" },
+          { name: "Three Falls", desc: "Long downhill mixed with punchy climbs and killer views in the fall.", url: "https://www.trailforks.com/trails/three-falls-trail/" },
+          { name: "Dry Creek (Provo)", desc: "Steep backcountry adventure that makes you wonder how you even got up there.", url: "https://www.trailforks.com/trails/dry-creek-19618/" }
         ],
         stg: [
-          { name: "Gooseberry Mesa", desc: "Iconic red-rock slickrock ledges and endless line choices.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
-          { name: "Guacamole", desc: "Playful desert mesa tech with insane views of Zion.", url: "https://www.trailforks.com/trails/guacamole/" },
-          { name: "Zen Trail", desc: "Chunky, demanding desert trail right above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" }
+          { name: "Zen", desc: "Chunky, demanding desert trail perched high above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" },
+          { name: "Barrel", desc: "Fast, rocky desert descent loaded with classic Southern Utah tech.", url: "https://www.trailforks.com/trails/barrel-roll/" },
+          { name: "Gooseberry Mesa", desc: "Iconic red-rock slickrock ledges with endless line choices and huge views.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
+          { name: "Wire Mesa", desc: "Playful desert mesa loop packed with slickrock ledges and cliffside scenery.", url: "https://www.trailforks.com/trails/wire-mesa/" },
+          { name: "Bearclaw Poppy", desc: "Fast, flowy desert singletrack with rolling terrain and quick descents.", url: "https://www.trailforks.com/trails/bearclaw-poppy/" },
+          { name: "Dark Hollow", desc: "Not quite in St. George proper, but still a fast, scenic ride worth the drive.", url: "https://www.trailforks.com/trails/dark-hollow/" }
         ],
         moab: [
-          { name: "Captain Ahab", desc: "Non-stop technical slickrock descent overlooking the Colorado River.", url: "https://www.trailforks.com/trails/captain-ahab/" },
-          { name: "The Whole Enchilada", desc: "Bucket-list backcountry epic from the La Sal Mountains to the river.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
-          { name: "Hymasa → Ahab Loop", desc: "Classic Moab enduro-style climb and descent combo.", url: "https://www.trailforks.com/trails/hymasa/" }
+          { name: "The Whole Enchilada", desc: "Bucket-list backcountry descent dropping from alpine peaks to the Colorado River.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
+          { name: "Captain Ahab", desc: "Non-stop technical slickrock descending with jaw-dropping canyon views.", url: "https://www.trailforks.com/trails/captain-ahab/" }
         ]
       };
 

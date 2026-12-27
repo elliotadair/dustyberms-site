@@ -1397,6 +1397,7 @@
             <button type="button" class="season-btn" data-region="utbench">UT County Bench</button>
             <button type="button" class="season-btn" data-region="stg">St. George</button>
             <button type="button" class="season-btn" data-region="moab">Moab</button>
+            <button type="button" class="season-btn" data-region="other">Other Areas</button>
           </div>
           <div class="zone-grid" id="zoneGrid"></div>
         </div>
@@ -1769,12 +1770,12 @@
       const trailsByRegion = {
         favorites: [
           { name: "The Whole Enchilada", desc: "Most Epic. Bucket-list backcountry descent dropping from alpine peaks all the way down to the Colorado River.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
-          { name: "Spinal Tap", desc: "Most Fun. Fast, rowdy, and nonstop flow mixed with playful hits that keep you grinning the whole way down.", url: "https://www.trailforks.com/trails/spinal-tap/" },
+          { name: "Spinal Tap", desc: "Most Fun. Fast, rowdy, and nonstop flow mixed with playful hits that keep you grinning the whole way down.", url: "https://utahmountainbiking.com/trails/spinaltap/" },
           { name: "Flintstone", desc: "Best Enduro Tech. Chunky, technical Eagle Mountain downhill that rewards commitment and smart line choice.", url: "https://www.trailforks.com/trails/flintstone/" },
-          { name: "WoW / Wowza", desc: "Shuttle Party. High-speed laps stacked with berms, rollers, and good times with the whole crew.", url: "https://www.trailforks.com/trails/wow-trail/" },
-          { name: "Levitate", desc: "Advanced Jumpy Flow. Fast, big-air jump line with sculpted berms and tall senders.", url: "https://www.trailforks.com/trails/levitate/" },
-          { name: "Gooseberry Mesa", desc: "Best Mesa Ride. Iconic red-rock slickrock ledges with endless line choices and massive canyon views.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
-          { name: "Zen", desc: "Favorite Southern Utah Tech. Chunky, demanding desert trail perched high above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" }
+          { name: "WoW / Wowza", desc: "Shuttle Party. High-speed laps stacked with berms, rollers, and good times with the whole crew.", url: "https://utahmountainbiking.com/trails/wow/" },
+          { name: "Levitate", desc: "Advanced Jumpy Flow. Fast, big-air jump line with sculpted berms and tall senders.", url: "https://utahmountainbiking.com/trails/levitate/" },
+          { name: "Gooseberry Mesa", desc: "Best Mesa Ride. Iconic red-rock slickrock ledges with endless line choices and massive canyon views.", url: "https://utahmountainbiking.com/trails/goose/" },
+          { name: "Zen", desc: "Favorite Southern Utah Tech. Chunky, demanding desert trail perched high above St. George.", url: "https://utahmountainbiking.com/trails/zen/" }
         ],
         eamo: [
           { name: "Flintstone", desc: "Chunky, technical downhill riding that rewards commitment and line choice.", url: "https://www.trailforks.com/trails/flintstone/" },
@@ -1787,28 +1788,36 @@
           { name: "Superfly / Fireball", desc: "Fast, flowy Eagle Mountain downhill combo with playful hits and great speed.", url: "https://www.trailforks.com/trails/superfly/" }
         ],
         cc: [
-          { name: "Levitate", desc: "Fast, big-air jump line with sculpted berms and tall senders.", url: "https://www.trailforks.com/trails/levitate/" },
-          { name: "Zooropa", desc: "Smooth, playful flow that makes a great stepping stone up to Levitate.", url: "https://www.trailforks.com/trails/zooropa/" },
-          { name: "Jacob's Ladder", desc: "Steep, loose, and rowdy downhill with plenty of chunk.", url: "https://www.trailforks.com/trails/jacob-s-ladder/" },
-          { name: "Rush", desc: "Corner Canyon's longest descent, and a blast at night with good lights.", url: "https://www.trailforks.com/trails/rush/" }
+          { name: "Levitate", desc: "Fast, big-air jump line with sculpted berms and tall senders.", url: "https://utahmountainbiking.com/trails/levitate/" },
+          { name: "Zooropa", desc: "Smooth, playful flow that makes a great stepping stone up to Levitate.", url: "https://utahmountainbiking.com/posts/zooropa-mtb-trail-updates/" },
+          { name: "Jacob's Ladder", desc: "Steep, loose, and rowdy downhill with plenty of chunk.", url: "https://utahmountainbiking.com/trails/jacobsladder/" },
+          { name: "Rush", desc: "Corner Canyon's longest descent, and a blast at night with good lights.", url: "https://utahmountainbiking.com/trails/rush/" }
         ],
         utbench: [
-          { name: "Rodeo", desc: "Classic blue flow with swoopy berms and rolling speed.", url: "https://www.trailforks.com/trails/rodeo/" },
-          { name: "Three Falls", desc: "Long downhill mixed with punchy climbs and killer views in the fall.", url: "https://www.trailforks.com/trails/three-falls-trail/" },
-          { name: "Dry Canyon (Orem)", desc: "From the very top of the Big Baldy Saddle. Steep backcountry adventure that makes you wonder how you even got up there.", url: "https://www.trailforks.com/trails/dry-canyon-19618/" },
+          { name: "Rodeo", desc: "Classic blue flow with swoopy berms and rolling speed.", url: "https://utahmountainbiking.com/trails/lambert/" },
+          { name: "Three Falls", desc: "Long downhill mixed with punchy climbs and killer views in the fall.", url: "https://utahmountainbiking.com/trails/threefalls/" },
+          { name: "Dry Canyon (Orem)", desc: "From the very top of the Big Baldy Saddle. Steep backcountry adventure that makes you wonder how you even got up there.", url: "https://utahmountainbiking.com/trails/BST-Loop51/" },
           { name: "Decrementing", desc: "A real pain to get to, then super fun and steep all the way back down.", url: "https://www.trailforks.com/trails/decrementing/" }
         ],
         stg: [
-          { name: "Zen", desc: "Chunky, demanding desert trail perched high above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" },
-          { name: "Barrel", desc: "Fast, rocky desert descent loaded with classic Southern Utah tech.", url: "https://www.trailforks.com/trails/barrel-roll/" },
-          { name: "Gooseberry Mesa", desc: "Iconic red-rock slickrock ledges with endless line choices and huge views.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
-          { name: "Wire Mesa", desc: "Playful desert mesa loop packed with slickrock ledges and cliffside scenery.", url: "https://www.trailforks.com/trails/wire-mesa/" },
-          { name: "Bearclaw Poppy", desc: "Fast, flowy desert singletrack with rolling terrain and quick descents.", url: "https://www.trailforks.com/trails/bearclaw-poppy/" },
-          { name: "Dark Hollow", desc: "Outside of St. George in Brian Head. A fast, scenic ride worth the drive.", url: "https://www.trailforks.com/trails/dark-hollow/" }
+          { name: "Zen", desc: "Chunky, demanding desert trail perched high above St. George.", url: "https://utahmountainbiking.com/trails/zen/" },
+          { name: "Barrel", desc: "Fast, rocky desert descent loaded with classic Southern Utah tech.", url: "https://utahmountainbiking.com/trails/barrel/" },
+          { name: "Gooseberry Mesa", desc: "Iconic red-rock slickrock ledges with endless line choices and huge views.", url: "https://utahmountainbiking.com/trails/goose/" },
+          { name: "Wire Mesa", desc: "Playful desert mesa loop packed with slickrock ledges and cliffside scenery.", url: "https://utahmountainbiking.com/trails/wiremesa/" },
+          { name: "Bearclaw Poppy", desc: "Fast, flowy desert singletrack with rolling terrain and quick descents.", url: "https://utahmountainbiking.com/trails/bearclaw/" }
         ],
         moab: [
           { name: "The Whole Enchilada", desc: "Bucket-list backcountry descent dropping from alpine peaks to the Colorado River.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
-          { name: "Captain Ahab", desc: "Non-stop technical slickrock descending with jaw-dropping canyon views.", url: "https://www.trailforks.com/trails/captain-ahab/" }
+          { name: "Captain Ahab", desc: "Non-stop technical slickrock descending with jaw-dropping canyon views.", url: "https://utahmountainbiking.com/trails/ahab/" }
+        ],
+        other: [
+          { name: "Dark Hollow", desc: "Brian Head, UT. A fast, scenic ride worth the drive.", url: "https://utahmountainbiking.com/trails/darkholl/" },
+          { name: "Spinal Tap", desc: "Richfield, UT. Fast, rowdy, and nonstop flow mixed with playful hits that keep you grinning the whole way down.", url: "https://utahmountainbiking.com/trails/spinaltap/" },
+          { name: "WoW / Wowza", desc: "Midway / Wasatch Back, UT. High-speed shuttle laps stacked with berms, rollers, and good times with the whole crew.", url: "https://utahmountainbiking.com/trails/wow/" },
+          { name: "Snowslide", desc: "Above Bear Lake, ID. Steep alpine backcountry singletrack with big views across the Idaho side.", url: "https://www.google.com/search?q=Snowslide+trail+Bear+Lake+Idaho+MTB" },
+          { name: "Stump Hollow to Peter Sinks", desc: "Logan Canyon, UT. High-elevation limestone ridgeline riding with big climbs and cooler summer temps.", url: "https://www.trailforks.com/trails/stump-hollow-gwt-10714/" },
+          { name: "Lost Lad", desc: "Above Salt Lake City, UT. Classic Wasatch alpine singletrack with big views and flowy descents.", url: "https://www.trailforks.com/trails/lost-lad/" },
+          { name: "AF Overlook", desc: "American Fork Canyon, UT. Scenic ridge route with rugged Wasatch rock and massive canyon views.", url: "https://utahmountainbiking.com/trails/trailguides/AF-overlook-tg/" }
         ]
       };
 
@@ -1818,7 +1827,7 @@
           <div class="zone-card">
             <strong>${t.name}</strong>
             <p>${t.desc}</p>
-            <a href="${t.url}" target="_blank" rel="noopener" class="zone-pin-link">View on Trailforks &rarr;</a>
+            <a href="${t.url}" target="_blank" rel="noopener" class="zone-pin-link">View Trail Info &rarr;</a>
           </div>
         `).join("");
       }

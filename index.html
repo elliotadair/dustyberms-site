@@ -1382,18 +1382,21 @@
         </div>
       </div>
 
-      <!-- EAMO VS. WASATCH TRAIL ZONE QUICK-FINDER (COLLAPSIBLE, DEFAULT MINIMIZED) -->
-      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="EaMo vs. Wasatch Trail Zone Quick-Finder">
+      <!-- SHMELLIOT'S RECOMMENDED TRAILS BY REGION (COLLAPSIBLE, DEFAULT MINIMIZED) -->
+      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Recommended Trails by Region">
         <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="false" aria-controls="trailZoneBody">
           <span class="survival-badge">TRAILS</span>
-          <span class="survival-title">EaMo vs. Wasatch Trail Zone Quick-Finder</span>
+          <span class="survival-title">Shmelliot&rsquo;s Recommended Trails by Region</span>
           <span class="survival-chevron" aria-hidden="true">+</span>
         </button>
         <div class="survival-body" id="trailZoneBody" hidden>
-          <div class="season-toggle" role="tablist" aria-label="Riding Season">
-            <button type="button" class="season-btn" data-season="spring">Early Spring</button>
-            <button type="button" class="season-btn" data-season="summer">Peak Summer</button>
-            <button type="button" class="season-btn active" data-season="winter">Snow / Shoulder Season</button>
+          <div class="season-toggle" role="tablist" aria-label="Utah Trail Regions">
+            <button type="button" class="season-btn active" data-region="favorites">&#9733; Top Favorites in Utah</button>
+            <button type="button" class="season-btn" data-region="eamo">EaMo</button>
+            <button type="button" class="season-btn" data-region="cc">Corner Canyon</button>
+            <button type="button" class="season-btn" data-region="utbench">UT County Bench</button>
+            <button type="button" class="season-btn" data-region="stg">St. George</button>
+            <button type="button" class="season-btn" data-region="moab">Moab</button>
           </div>
           <div class="zone-grid" id="zoneGrid"></div>
         </div>
@@ -1732,52 +1735,72 @@
         } else if (wind >= 18) {
           badge.textContent = "WIND ADVISORY";
           badge.className = "dirt-status-pill wind";
-          verdict.textContent = "Gusty crosswinds on the ridge.";
-          sub.textContent = "Keep both wheels on the dirt and watch the gusts on exposed jumps.";
+          verdict.textContent = "Hold onto your bars—it's blowing out there.";
+          sub.textContent = "Gusty winds in Eagle Mountain. Bring clear glasses and expect loose dust.";
         } else {
-          badge.textContent = "MOONDUST ALERT";
+          badge.textContent = "MOONDUST";
           badge.className = "dirt-status-pill";
-          verdict.textContent = "Dry & dusty. Bring goggles and extra sealant.";
-          sub.textContent = "Classic loose-over-hard EaMo conditions. Leave a gap behind the wheel in front.";
+          verdict.textContent = "Classic dry EaMo conditions. Go get dusty.";
+          sub.textContent = "Dry and fast out on the ridges. Drop a couple PSI up front for extra bite in the loose stuff.";
         }
-      } catch (e) {
+      } catch (err) {
         badge.textContent = "OFFLINE";
-        verdict.textContent = "Could not reach the EaMo weather satellite.";
-        sub.textContent = "Look out the window or check GroupMe before loading the rack.";
+        badge.className = "dirt-status-pill";
+        verdict.textContent = "Could not reach Open-Meteo right now.";
+        sub.textContent = "Check the radar or ask in GroupMe for a live trailhead report.";
       }
     })();
 
-    // EaMo vs. Wasatch Trail Zone Quick-Finder
+    // Shmelliot's Recommended Trails by Region (Trailforks Links)
     (function initTrailZoneFinder() {
       const grid = document.getElementById("zoneGrid");
       const btns = document.querySelectorAll(".season-btn");
       if (!grid || !btns.length) return;
 
-      const zonesBySeason = {
-        spring: [
-          { name: "Eagle Mountain (Cropduster)", desc: "Thaws first. Fast, dusty, and riding well before the canyons open.", map: "https://maps.google.com/?q=40.3141,-112.0069" },
-          { name: "Corner Canyon (Lower)", desc: "Lower south-facing flow trails dry out fast. Avoid muddy upper shaded turns.", map: "https://maps.google.com/?q=40.5112,-111.8384" },
-          { name: "Lambert Park (Alpine)", desc: "Check trail status after storms; lower loops are prime once the frost clears.", map: "https://maps.google.com/?q=40.4631,-111.7736" }
+      const trailsByRegion = {
+        favorites: [
+          { name: "The Whole Enchilada", desc: "Most Epic — bucket-list backcountry descent from the La Sal Mountains to the Colorado River.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
+          { name: "Spinal Tap", desc: "Most Fun — nonstop flow, rock features, and big-smile descending.", url: "https://www.trailforks.com/trails/spinal-tap/" },
+          { name: "Flintstone", desc: "Best Enduro Tech — rowdy, technical downhill riding that rewards commitment.", url: "https://www.trailforks.com/trails/flintstone/" },
+          { name: "WoW / Wowza", desc: "Shuttle Party — big-lap descending made for a crew day.", url: "https://www.trailforks.com/trails/wow-trail/" },
+          { name: "Levitate", desc: "Advanced Jumpy Flow — big-air lines, berms, and fast speed.", url: "https://www.trailforks.com/trails/levitate/" },
+          { name: "Gooseberry Mesa", desc: "Best Mesa Ride — iconic red-rock slickrock ledges and endless line choices.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
+          { name: "Zen", desc: "Favorite S Utah Tech — chunky, demanding desert trail right above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" }
         ],
-        summer: [
-          { name: "American Fork Canyon", desc: "High-elevation hero dirt and chunky granite. Cool temps when the valley cooks.", map: "https://maps.google.com/?q=40.4439,-111.6376" },
-          { name: "Park City / Wasatch Crest", desc: "Classic alpine enduro laps. Bring extra water and a wind layer for the ridge.", map: "https://maps.google.com/?q=40.6461,-111.4980" },
-          { name: "Corner Canyon (Upper)", desc: "Best early morning or golden hour before it turns into a sauna.", map: "https://maps.google.com/?q=40.4936,-111.8342" }
+        eamo: [
+          { name: "Cropduster", desc: "Fast, dusty, flowy descent with classic EaMo moondust corners.", url: "https://www.trailforks.com/trails/cropduster/" },
+          { name: "Brass Monkey", desc: "Fun rolling terrain and punchy desert singletrack.", url: "https://www.trailforks.com/trails/brass-monkey-314262/" },
+          { name: "Eagle Mountain Area", desc: "Browse the full Hidden Valley / Eagle Mountain trail network on Trailforks.", url: "https://www.trailforks.com/region/eagle-mountain-15316/" }
         ],
-        winter: [
-          { name: "St. George / Hurricane", desc: "When Utah County is buried, red-rock mesa laps down south are prime.", map: "https://maps.google.com/?q=37.1041,-113.5841" },
-          { name: "Eagle Mountain (Morning Freeze)", desc: "Ride early while dirt is frozen solid, or skip if snow/thaw turns it to peanut butter.", map: "https://maps.google.com/?q=40.3141,-112.0069" },
-          { name: "Local Pump Track / Indoor", desc: "Keep your bunny hops sharp while waiting for the Wasatch snowpack to melt.", map: "https://maps.google.com/?q=40.3880,-111.9080" }
+        cc: [
+          { name: "Vertigo", desc: "Chunky, steeper enduro-style downhill line in Corner Canyon.", url: "https://www.trailforks.com/trails/vertigo/" },
+          { name: "Rush", desc: "Smooth, machine-built jump line with big berms and optional doubles.", url: "https://www.trailforks.com/trails/rush/" },
+          { name: "Jacob's Ladder", desc: "A steep, technical downhill staple for Utah County & Salt Lake riders.", url: "https://www.trailforks.com/trails/jacob-s-ladder/" }
+        ],
+        utbench: [
+          { name: "Lambert Park (Alpine)", desc: "Endless looping options on the bench—great for quick after-work laps.", url: "https://www.trailforks.com/region/lambert-park/" },
+          { name: "Three Falls (Alpine)", desc: "Rowdy rock gardens, technical climbs, and fast descents.", url: "https://www.trailforks.com/trails/three-falls-trail/" },
+          { name: "Dry Creek / Grove Creek", desc: "Steep foothill trails right off the Utah County bench.", url: "https://www.trailforks.com/region/provo-15317/" }
+        ],
+        stg: [
+          { name: "Gooseberry Mesa", desc: "Iconic red-rock slickrock ledges and endless line choices.", url: "https://www.trailforks.com/trails/gooseberry-mesa-south-rim/" },
+          { name: "Guacamole", desc: "Playful desert mesa tech with insane views of Zion.", url: "https://www.trailforks.com/trails/guacamole/" },
+          { name: "Zen Trail", desc: "Chunky, demanding desert trail right above St. George.", url: "https://www.trailforks.com/trails/zen-trail/" }
+        ],
+        moab: [
+          { name: "Captain Ahab", desc: "Non-stop technical slickrock descent overlooking the Colorado River.", url: "https://www.trailforks.com/trails/captain-ahab/" },
+          { name: "The Whole Enchilada", desc: "Bucket-list backcountry epic from the La Sal Mountains to the river.", url: "https://www.trailforks.com/route/the-whole-enchilada/" },
+          { name: "Hymasa → Ahab Loop", desc: "Classic Moab enduro-style climb and descent combo.", url: "https://www.trailforks.com/trails/hymasa/" }
         ]
       };
 
-      function renderZones(season) {
-        const list = zonesBySeason[season] || zonesBySeason.winter;
-        grid.innerHTML = list.map(z => `
+      function renderTrails(region) {
+        const list = trailsByRegion[region] || trailsByRegion.favorites;
+        grid.innerHTML = list.map(t => `
           <div class="zone-card">
-            <strong>${z.name}</strong>
-            <p>${z.desc}</p>
-            <a href="${z.map}" target="_blank" rel="noopener" class="zone-pin-link">Open Google Maps Pin &rarr;</a>
+            <strong>${t.name}</strong>
+            <p>${t.desc}</p>
+            <a href="${t.url}" target="_blank" rel="noopener" class="zone-pin-link">View on Trailforks &rarr;</a>
           </div>
         `).join("");
       }
@@ -1786,11 +1809,11 @@
         btn.addEventListener("click", () => {
           btns.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          renderZones(btn.dataset.season);
+          renderTrails(btn.dataset.region);
         });
       });
 
-      renderZones("winter");
+      renderTrails("favorites");
     })();
 
     // Tire Pressure Calculator

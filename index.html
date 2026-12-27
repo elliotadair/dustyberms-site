@@ -1057,6 +1057,7 @@
 
     .flyers-toggle-row { margin-top: 1.25rem; display: flex; }
     .flyers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+    .flyers-grid.single-flyer { grid-template-columns: minmax(0, 340px); }
     .flyer-card {
       background-color: var(--white);
       border: var(--border-thick);
@@ -1918,9 +1919,9 @@
     let allSortedFlyers = [], showingAllFlyers = false;
 
     function drawFlyerGrid() {
-      const items = showingAllFlyers ? allSortedFlyers : allSortedFlyers.slice(0, 3);
+      const items = showingAllFlyers ? allSortedFlyers : allSortedFlyers.slice(0, 1);
       const grid = document.createElement("div");
-      grid.className = "flyers-grid";
+      grid.className = (!showingAllFlyers && items.length === 1) ? "flyers-grid single-flyer" : "flyers-grid";
       items.forEach(item => {
         const num = (item.name.match(/(\d+)/) || [0, ""])[1];
         const label = num ? `Ride ${num.padStart(3, "0")}` : item.name;
@@ -1932,9 +1933,9 @@
       });
       pastRidesContainer.innerHTML = "";
       pastRidesContainer.appendChild(grid);
-      if (allSortedFlyers.length > 3) {
+      if (allSortedFlyers.length > 1) {
         flyersToggleRow.style.display = "flex";
-        toggleAllFlyersBtn.textContent = showingAllFlyers ? "Show Latest 3 Flyers" : `View All Past Flyers (${allSortedFlyers.length})`;
+        toggleAllFlyersBtn.textContent = showingAllFlyers ? "Minimize" : `View All Past Flyers (${allSortedFlyers.length})`;
       }
     }
     toggleAllFlyersBtn.addEventListener("click", () => {

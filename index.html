@@ -1147,6 +1147,7 @@
       </a>
       <nav aria-label="Primary Navigation">
         <a href="#rides">Rides<span class="nav-hide-mobile"> &amp; Events</span></a>
+        <a href="#extras">Merch &amp; Extras</a>
         <a href="#community">Community<span class="nav-hide-mobile"> &amp; Local Partners</span></a>
         <a href="#who-we-are">Who We Are</a>
         <a href="#gallery">Gallery</a>
@@ -1233,8 +1234,7 @@
         <article class="card">
           <span class="badge">Wasatch Singletrack</span>
           <h3>Enduro-Style Group Rides</h3>
-          <p><strong>Where:</strong> Utah, Salt Lake, &amp; Summit Counties</p>
-          <p><strong>When:</strong> 2&ndash;3 rides a month, check Instagram or GroupMe for each ride&rsquo;s flyer &amp; rollout time</p>
+          <p><strong>Where:</strong> Utah, Salt Lake, &amp; Summit Counties<br /><strong>When:</strong> 2&ndash;3 rides a month, check Instagram or GroupMe for each ride&rsquo;s flyer &amp; rollout time</p>
           <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
           <div class="vibe-note">Social Pace on Climbs &bull; Snacks + Drinks After</div>
         </article>
@@ -1242,14 +1242,14 @@
         <article class="card">
           <span class="badge">Monthly Async Race</span>
           <h3>Monthly EaMo Segment Race</h3>
-          <p><strong>Where:</strong> Featured Eagle Mountain Trail Segment</p>
-          <p><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month, plus one monthly group ride will hit that segment together.</p>
-          <p style="margin-top:0.65rem;">
-            To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.
-          </p>
-          <a id="segmentLeaderboardLink" href="https://www.strava.com/segments/38455211?filter=club&club_id=2371793" target="_blank" rel="noopener" class="card-cta-btn">This Month&rsquo;s Segment: Captain AHAB -&gt; Brass Monkey Short &rarr;</a>
-          <details class="podium-drawer" id="pastPodiumsDrawer">
-            <summary>Past Monthly Podiums</summary>
+          <p><strong>Where:</strong> Featured Eagle Mountain Trail Segment<br /><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month, plus one monthly group ride will hit that segment together.</p>
+          <p style="margin-top:0.65rem;">To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.</p>
+          <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="card-cta-btn" id="segmentLeaderboardLink">This Month&rsquo;s Segment: Captain Ahab -&gt; Brass Monkey Short &rarr;</a>
+          <details class="podium-drawer">
+            <summary>
+              <span>Past Monthly Podiums</span>
+              <span>&#9662;</span>
+            </summary>
             <div class="podium-list" id="pastPodiumsList">
               <p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">Loading monthly podiums...</p>
             </div>
@@ -1258,11 +1258,20 @@
         </article>
 
         <article class="card">
-          <span class="badge">Special Events &amp; Road Trips</span>
-          <h3>Charity Enduros &amp; Destination Rides</h3>
-          <p><strong>Charity Enduros:</strong> A couple of self-paced, multi-stage charity enduros each year (including our annual TurkeyDuro) supporting <strong>local charities and food banks</strong>.</p>
-          <p style="margin-top:0.65rem;"><strong>Club Road Trips:</strong> On-location destination rides in spots like <strong>Moab</strong>, <strong>St. George</strong>, and <strong>Richfield</strong>.</p>
-          <div class="vibe-note">Stay tuned for future events</div>
+          <span class="badge">Special Events</span>
+          <h3>Charity Enduros</h3>
+          <p>A couple of self-paced, multi-stage charity enduros each year (including our annual TurkeyDuro) supporting <strong>local charities and food banks</strong>.</p>
+          <p style="margin-top:0.65rem;">Low-pressure racing, trailhead collection drives, and plenty of hangs after the last stage.</p>
+          <p style="margin-top:0.65rem;">To date, we&rsquo;ve raised <strong>hundreds of dollars</strong> and collected <strong>over a hundred pounds of supplies</strong> for Utah families.</p>
+          <div class="vibe-note">Local Charities &amp; Food Banks</div>
+        </article>
+
+        <article class="card">
+          <span class="badge">Road Trips</span>
+          <h3>Destination Rides</h3>
+          <p>On-location club road trips to spots like <strong>Moab</strong>, <strong>St. George</strong>, and <strong>Richfield</strong>.</p>
+          <p style="margin-top:0.65rem;">Pack the cooler, carpool down south, and spend a weekend chasing desert tech and red-rock laps with the crew.</p>
+          <div class="vibe-note">Moab &bull; St. George &bull; Richfield</div>
         </article>
       </div>
 
@@ -1314,6 +1323,40 @@
           </p>
         </div>
       </div>
+
+      <!-- UPCOMING / RECENT RIDES -->
+      <div class="subsection-wrap" id="recent-rides">
+        <div class="subsection-header">
+          <h3>Upcoming / Recent Rides</h3>
+          <p>Latest club ride flyers. Click any flyer to view full size.</p>
+        </div>
+        <div id="pastRidesContainer">
+          <div class="gallery-empty">Loading ride flyers from <code>images/ride-flyers/</code>...</div>
+        </div>
+        <div class="flyers-toggle-row" id="flyersToggleRow" style="display:none;">
+          <button type="button" class="btn btn-secondary" id="toggleAllFlyersBtn">View All Past Flyers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MERCH & EXTRAS -->
+    <section id="extras">
+      <div class="section-header">
+        <span class="section-kicker">Club Gear &amp; Trail Tools</span>
+        <h2>Merch &amp; Extras</h2>
+        <p class="section-sub">Grab a club tee, check the live Eagle Mountain dirt report, find where to ride this season, or dial in your starting tire pressure.</p>
+      </div>
+
+      <article class="card" style="max-width: 560px; margin-bottom: 1.35rem;">
+        <span class="badge">Club Merch &bull; $20</span>
+        <h3>DBBC &times; Utah Mountain Biking Tee</h3>
+        <div class="merch-photo-grid" id="merchPhotoGrid">
+          <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
+          <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg" alt="DBBC Tee 2" loading="lazy" /></div>
+        </div>
+        <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club rides and snacks.</p>
+        <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed</div>
+      </article>
 
       <!-- LIVE EAMO DIRT & HERO DIRT WEATHER WIDGET -->
       <div class="dirt-widget" id="dirtWidget">
@@ -1384,20 +1427,6 @@
           </div>
         </div>
       </div>
-
-      <!-- UPCOMING / RECENT RIDES -->
-      <div class="subsection-wrap" id="recent-rides">
-        <div class="subsection-header">
-          <h3>Upcoming / Recent Rides</h3>
-          <p>Latest club ride flyers. Click any flyer to view full size.</p>
-        </div>
-        <div id="pastRidesContainer">
-          <div class="gallery-empty">Loading ride flyers from <code>images/ride-flyers/</code>...</div>
-        </div>
-        <div class="flyers-toggle-row" id="flyersToggleRow" style="display:none;">
-          <button type="button" class="btn btn-secondary" id="toggleAllFlyersBtn">View All Past Flyers</button>
-        </div>
-      </div>
     </section>
 
     <!-- COMMUNITY & LOCAL PARTNERS -->
@@ -1421,24 +1450,6 @@
           </div>
           <p style="margin-top:0.85rem;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
         </article>
-
-        <article class="card">
-          <span class="badge">Trailhead Drives</span>
-          <h3>Charity Events</h3>
-          <p>Our enduro races double as fundraisers and collection drives for local charities and food banks. To date, we&rsquo;ve raised <strong>hundreds of dollars</strong> and collected <strong>over a hundred pounds of supplies</strong> for Utah families.</p>
-          <div class="vibe-note">Local Charities &amp; Food Banks &bull; Trailhead Giving</div>
-        </article>
-
-        <article class="card">
-          <span class="badge">Club Merch &bull; $20</span>
-          <h3>DBBC &times; Utah Mountain Biking Tee</h3>
-          <div class="merch-photo-grid" id="merchPhotoGrid">
-            <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
-            <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/merch-shirt-2.jpeg" alt="DBBC Tee 2" loading="lazy" /></div>
-          </div>
-          <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club rides and snacks.</p>
-          <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed</div>
-        </article>
       </div>
     </section>
 
@@ -1452,7 +1463,9 @@
         <article class="card">
           <span class="badge">Our Story</span>
           <h3>Community Over Competition</h3>
-          <p>Dusty Berms started with a simple goal: build a welcoming local crew around enduro-style riding without the intimidation or entry fees.</p>
+          <p>Dusty Berms started with a simple goal: build a welcoming local crew around enduro-style riding without the intimidation, egos, or entry fees.</p>
+          <p style="margin-top:0.75rem;">You don&rsquo;t need a race plate, the newest carbon bike, or a huge Strava following to roll with us. Whether you&rsquo;re sessioning your first steep roll or chasing PRs on Eagle Mountain and Wasatch singletrack, we ride together at a no-drop social pace up and keep things fun on the way down.</p>
+          <p style="margin-top:0.75rem;">DBBC is completely <strong>free to join</strong> and <strong>not-for-profit</strong>. Anything we raise through charity enduros and club tees goes right back into local food banks, trailhead snacks, cold drinks after the ride, and keeping the crew rolling.</p>
           <div class="vibe-note">Free to Join &bull; Not-For-Profit &bull; Trail-First</div>
         </article>
         <article class="card">
@@ -1656,7 +1669,7 @@
       const hEl = document.getElementById("dirtHum");
       const pEl = document.getElementById("dirtPrecip");
       try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation,snowfall,snow_depth&daily=temperature_2m_max,snowfall_sum&past_days=5&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation,snowfall,snow_depth&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&past_days=5&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
         const res = await fetch(url);
         if (!res.ok) throw new Error("Weather fetch failed");
         const data = await res.json();
@@ -1678,6 +1691,13 @@
           ? dailyMaxTemps.reduce((a, b) => a + (b || 0), 0) / dailyMaxTemps.length
           : temp;
 
+        const allMaxTemps = (data.daily && data.daily.temperature_2m_max) ? data.daily.temperature_2m_max : [];
+        const allMinTemps = (data.daily && data.daily.temperature_2m_min) ? data.daily.temperature_2m_min : [];
+        const todayHigh = allMaxTemps.length ? allMaxTemps[allMaxTemps.length - 1] : temp;
+        const lastNightLow = allMinTemps.length ? allMinTemps[allMinTemps.length - 1] : temp;
+        const wasHotAndDry = precip48 < 0.02 && avgRecentHigh >= 70;
+        const isFreezeThaw = !wasHotAndDry && lastNightLow <= 32 && todayHigh > 32;
+
         const snowDepthArr = (data.hourly && data.hourly.snow_depth) ? data.hourly.snow_depth.slice(0, 120) : [];
         const maxRecentSnowDepth = snowDepthArr.length ? Math.max(...snowDepthArr.map(v => v || 0)) : 0;
         const isSnowCode = (wCode >= 71 && wCode <= 77) || wCode === 85 || wCode === 86;
@@ -1692,11 +1712,11 @@
           badge.className = "dirt-status-pill snow";
           verdict.textContent = "Snow on the trails. Layer up and watch for ice.";
           sub.textContent = "Good times on a trail or enduro rig when it's firm—drop a couple PSI, dress warm, and bail if it softens into mud.";
-        } else if (temp <= 34) {
+        } else if (isFreezeThaw || temp <= 34) {
           badge.textContent = "FREEZE-THAW";
           badge.className = "dirt-status-pill snow";
-          verdict.textContent = "Frozen stiff. Watch for sneaky ice patches.";
-          sub.textContent = "Sub-freezing temps in EaMo. Morning frost rides can be fun, but stay off if it thaws into peanut butter.";
+          verdict.textContent = "Freeze-thaw cycle in play. Ride early while it's firm.";
+          sub.textContent = "Dropped below freezing overnight and warmed above 32°F today. Morning frost laps are good—stay off if it thaws into peanut butter.";
         } else if (precip48 >= 0.35) {
           badge.textContent = "PEANUT BUTTER";
           badge.className = "dirt-status-pill mud";

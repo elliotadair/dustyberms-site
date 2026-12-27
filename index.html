@@ -37,9 +37,10 @@
     ::-webkit-scrollbar-track { background: var(--sage-tint); border-left: 2px solid var(--ink-black); }
     ::-webkit-scrollbar-thumb {
       background-color: var(--ink-black);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24' viewBox='0 0 14 24'%3E%3Crect x='2' y='2' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='8' y='6' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='2' y='14' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='8' y='18' width='4' height='4' rx='1' fill='%238FA391'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cpath d='M0.5 2 L4 1 L4.5 6 L1 7 Z' fill='%238FA391'/%3E%3Cpath d='M21.5 2 L18 1 L17.5 6 L21 7 Z' fill='%238FA391'/%3E%3Cpath d='M0.5 14 L4 13.5 L4.5 19 L1 19.5 Z' fill='%238FA391'/%3E%3Cpath d='M21.5 14 L18 13.5 L17.5 19 L21 19.5 Z' fill='%238FA391'/%3E%3Crect x='6.5' y='2' width='9' height='3.5' rx='0.6' fill='%238FA391'/%3E%3Crect x='10.5' y='2' width='1' height='3.5' fill='%23111311'/%3E%3Crect x='5.5' y='8.5' width='4' height='3' rx='0.5' fill='%238FA391'/%3E%3Crect x='12.5' y='8.5' width='4' height='3' rx='0.5' fill='%238FA391'/%3E%3Cpath d='M7 15 L15 15 L14.5 18.5 L7.5 18.5 Z' fill='%238FA391'/%3E%3Crect x='10.5' y='15' width='1' height='3.5' fill='%23111311'/%3E%3Crect x='5.5' y='21' width='4' height='3' rx='0.5' fill='%238FA391'/%3E%3Crect x='12.5' y='21' width='4' height='3' rx='0.5' fill='%238FA391'/%3E%3C/svg%3E");
       background-repeat: repeat-y;
-      background-position: center;
+      background-size: 100% auto;
+      background-position: top center;
       border: 2px solid var(--ink-black);
       border-radius: 4px;
     }
@@ -250,6 +251,17 @@
     .sponsor-logo-link { display: inline-flex; background-color: var(--white); border: 1.5px solid var(--ink-black); border-radius: 8px; padding: 0.55rem 0.85rem; text-decoration: none; }
     .sponsor-logo-img { height: 44px; width: auto; max-width: 100%; object-fit: contain; display: block; }
     .sponsor-name-fallback { display: none; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: var(--ink-black); }
+    .partner-contact-box {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      background-color: var(--sage-tint);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
 
     .founder-photo-wrap { width: 100%; max-height: 300px; aspect-ratio: 4 / 3; border: var(--border-thick); border-radius: 8px; overflow: hidden; background-color: var(--sage-tint); margin-bottom: 1rem; }
     .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
@@ -289,7 +301,25 @@
     .footer-left { display: inline-flex; align-items: center; gap: 0.75rem; }
     .footer-logo { height: 64px; width: auto; mix-blend-mode: multiply; }
 
+    /* Tire-Track "Skid Mark" Scroll Trail */
+    .skid-track {
+      position: fixed;
+      top: 0;
+      left: 6px;
+      width: 14px;
+      height: 0%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.36;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3C!-- Aggressive Magic Mary outer shoulder lugs --%3E%3Cpath d='M0.5 2 L4 1 L4.5 6 L1 7 Z' fill='%23111311'/%3E%3Cpath d='M21.5 2 L18 1 L17.5 6 L21 7 Z' fill='%23111311'/%3E%3Cpath d='M0.5 14 L4 13.5 L4.5 19 L1 19.5 Z' fill='%23111311'/%3E%3Cpath d='M21.5 14 L18 13.5 L17.5 19 L21 19.5 Z' fill='%23111311'/%3E%3C!-- Center pair: wide braking paddles --%3E%3Crect x='6.5' y='2' width='9' height='3.5' rx='0.6' fill='%23111311'/%3E%3Crect x='10.5' y='2' width='1' height='3.5' fill='%238FA391'/%3E%3C!-- Transition lugs (staggered) --%3E%3Crect x='5.5' y='8.5' width='4' height='3' rx='0.5' fill='%23111311'/%3E%3Crect x='12.5' y='8.5' width='4' height='3' rx='0.5' fill='%23111311'/%3E%3C!-- Center pair: slightly angled traction knobs --%3E%3Cpath d='M7 15 L15 15 L14.5 18.5 L7.5 18.5 Z' fill='%23111311'/%3E%3Crect x='10.5' y='15' width='1' height='3.5' fill='%238FA391'/%3E%3C!-- Offset intermediate lugs --%3E%3Crect x='5.5' y='21' width='4' height='3' rx='0.5' fill='%23111311'/%3E%3Crect x='12.5' y='21' width='4' height='3' rx='0.5' fill='%23111311'/%3E%3C/svg%3E");
+      background-repeat: repeat-y;
+      background-size: 100% auto;
+      background-position: top center;
+      transition: height 0.06s linear;
+    }
+
     @media (max-width: 640px) {
+      .skid-track { left: 2px; width: 12px; background-size: 100% auto; opacity: 0.22; }
       .nav-wrap { padding: 0.4rem 0.9rem; gap: 0.45rem; }
       .brand-monogram { height: 34px; }
       nav { gap: 0.65rem; }
@@ -303,6 +333,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Tire-Track "Skid Mark" Scroll Trail -->
+  <div class="skid-track" id="skidTrack" aria-hidden="true"></div>
 
   <header>
     <div class="nav-wrap">
@@ -545,6 +578,11 @@
             <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
           </a>
           <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
+          <div class="partner-contact-box">
+            <div><strong>Address:</strong> <a href="https://www.google.com/maps/search/?api=1&query=169+W+Main+St+Lehi+UT+84043" target="_blank" rel="noopener" class="ink-link">169 W Main St, Lehi, UT 84043</a></div>
+            <div><strong>Phone:</strong> <a href="tel:+18016532689" class="ink-link">(801) 653-2689</a></div>
+            <div><strong>Website:</strong> <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="ink-link">utahmountainbiking.com</a></div>
+          </div>
         </article>
       </div>
       <p style="margin-top:1.1rem; font-weight:500;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
@@ -689,7 +727,6 @@
   </footer>
 
   <script>
-    // Apps Script Web App URL (Email Signups + Monthly Segment Podiums JSON)
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
 
     function initCollapsible(toggleId, bodyId) {
@@ -752,7 +789,6 @@
       });
     })();
 
-    // Load Monthly Segment & Past Podiums from Google Sheet via Apps Script
     (async function loadPastPodiums() {
       const listEl = document.getElementById("pastPodiumsList");
       const segLink = document.getElementById("segmentLeaderboardLink");
@@ -800,7 +836,6 @@
       }
     })();
 
-    // Live Eagle Mountain Dirt Report (Open-Meteo, no key)
     (async function loadEaMoDirt() {
       const badge = document.getElementById("dirtBadge");
       const verdict = document.getElementById("dirtVerdict");
@@ -913,7 +948,6 @@
       }
     })();
 
-    // Shmelliot's Recommended Trails by Region
     (function initTrailZoneFinder() {
       const grid = document.getElementById("zoneGrid");
       const btns = document.querySelectorAll(".season-btn");
@@ -994,7 +1028,6 @@
       renderTrails("favorites");
     })();
 
-    // Tire Pressure Calculator
     (function initPsiCalc() {
       const weightEl = document.getElementById("psiWeight");
       const casingEl = document.getElementById("psiCasing");
@@ -1040,7 +1073,6 @@
       updatePsi();
     })();
 
-    // GitHub Assets & Lightbox
     const GITHUB_OWNER = "elliotadair", GITHUB_REPO = "dustyberms-site", GITHUB_BRANCH = "main";
     const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
     const isDeployedDomain = window.location.hostname === "dustyberms.org" || window.location.hostname.endsWith(".dustyberms.org");
@@ -1161,6 +1193,21 @@
           galleryContainer.innerHTML = `<div class="gallery-empty">No photos found yet in <code>images/gallery/</code>.</div>`;
         }
       } catch (e) {}
+    })();
+
+    // Tire-Track "Skid Mark" Trail on Scroll
+    (function initSkidTrack() {
+      const track = document.getElementById("skidTrack");
+      if (!track) return;
+      function updateTrack() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+        track.style.height = `${pct}%`;
+      }
+      window.addEventListener("scroll", updateTrack, { passive: true });
+      window.addEventListener("resize", updateTrack, { passive: true });
+      updateTrack();
     })();
   </script>
 </body>

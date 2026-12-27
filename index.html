@@ -235,36 +235,77 @@
 
     .cta-row {
       display: flex;
+      justify-content: center;
       gap: 0.95rem;
       flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .hero-dirt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 auto 0.95rem;
+      padding: 0.38rem 0.95rem;
+      background-color: var(--white);
+      color: var(--ink-black);
+      border: var(--border-thick);
+      border-radius: 999px;
+      box-shadow: 2px 2px 0px var(--ink-black);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+
+    .hero-dirt-pill:hover {
+      background-color: var(--sage-tint);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink-black);
+    }
+
+    .hero-dirt-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--red-rock);
+      border: 1.5px solid var(--ink-black);
+      flex-shrink: 0;
+    }
+
+    .hero-dirt-dot.hero { background-color: #2e6b3d; }
+    .hero-dirt-dot.mud { background-color: #6b4423; }
+    .hero-dirt-dot.wind { background-color: #3a5a78; }
+    .hero-dirt-dot.snow { background-color: #2f5b7c; }
+
+    .btn-secondary:hover {
+      background-color: var(--sage-tint);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.85rem 1.45rem;
+      padding: 0.78rem 1.45rem;
+      border: var(--border-thick);
       border-radius: 8px;
       font-family: var(--font-display);
-      font-weight: 700;
-      text-decoration: none;
       font-size: 0.94rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      border: var(--border-thick);
-      box-shadow: var(--shadow-hard);
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink-black);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
     }
 
     .btn:hover {
       transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px var(--ink-black);
-    }
-
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ink-black);
+      box-shadow: 4px 4px 0px var(--ink-black);
     }
 
     .btn-primary {
@@ -279,10 +320,6 @@
     .btn-secondary {
       background-color: var(--white);
       color: var(--ink-black);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--sage-tint);
     }
 
     /* Dust Puff Particles */
@@ -1184,13 +1221,13 @@
           Dusty Berms is a free-to-join enduro MTB club built around good rides and good people. Whether you&rsquo;re building your skills or a seasoned enduro racer, DBBC is a place for you to have fun, build community, and be a positive force in the local trail scene.
         </p>
 
+        <a href="#dirtWidget" class="hero-dirt-pill" id="heroDirtPill">
+          <span class="hero-dirt-dot" id="heroDirtDot" aria-hidden="true"></span>
+          <span id="heroDirtText">EaMo Dirt: Checking Sky...</span>
+        </a>
+
         <div class="cta-row">
-          <a href="#rides" class="btn btn-primary">Rides &amp; Events</a>
-          <a href="#trail-recs" class="btn btn-secondary">Trail Recs</a>
-          <a href="#community" class="btn btn-secondary">Partners</a>
-          <a href="#extras" class="btn btn-secondary">Extras</a>
-          <a href="#who-we-are" class="btn btn-secondary">Who We Are</a>
-          <a href="#gallery" class="btn btn-secondary">Gallery</a>
+          <a href="#recent-rides" class="btn btn-primary">Latest Ride Info</a>
         </div>
       </div>
     </div>
@@ -1654,40 +1691,55 @@
         hEl.textContent = `${hum}%`;
         pEl.textContent = `${precip48.toFixed(2)}"`;
 
+        const heroDirtText = document.getElementById("heroDirtText");
+        const heroDirtDot = document.getElementById("heroDirtDot");
+        const setHeroDirt = (label, dotClass) => {
+          if (heroDirtText) heroDirtText.textContent = `EaMo Dirt: ${label} • ${temp}°F`;
+          if (heroDirtDot) heroDirtDot.className = dotClass ? `hero-dirt-dot ${dotClass}` : "hero-dirt-dot";
+        };
+
         if (maxRecentSnowDepth > 0 || snow5d > 0.1 || isSnowCode || (temp <= 42 && avgRecentHigh <= 38)) {
           badge.textContent = "SNOW / ICE";
           badge.className = "dirt-status-pill snow";
+          setHeroDirt("SNOW / ICE", "snow");
           verdict.textContent = "Snow on the trails. Layer up and watch for ice.";
           sub.textContent = "Good times on a trail or enduro rig when it's firm—drop a couple PSI, dress warm, and bail if it softens into mud.";
         } else if (isFreezeThaw || temp <= 34) {
           badge.textContent = "FREEZE-THAW";
           badge.className = "dirt-status-pill snow";
+          setHeroDirt("FREEZE-THAW", "snow");
           verdict.textContent = "Freeze-thaw cycle in play. Ride early while it's firm.";
           sub.textContent = "Dropped below freezing overnight and warmed above 32°F today. Morning frost laps are good—stay off if it thaws into peanut butter.";
         } else if (precip48 >= 0.35) {
           badge.textContent = "PEANUT BUTTER";
           badge.className = "dirt-status-pill mud";
+          setHeroDirt("PEANUT BUTTER", "mud");
           verdict.textContent = "Stay off the clay, don't be that guy.";
           sub.textContent = "Heavy recent precip in Eagle Mountain. Give it time to drain or tinker with CushCore.";
         } else if (precip48 >= 0.05 && temp >= 40 && temp <= 78) {
           badge.textContent = "HERO DIRT";
           badge.className = "dirt-status-pill hero";
+          setHeroDirt("HERO DIRT", "hero");
           verdict.textContent = "Hero dirt probability: High. Call in sick.";
           sub.textContent = "Fresh moisture with prime temps. Cropduster should be running tacky.";
         } else if (wind >= 18) {
           badge.textContent = "WIND ADVISORY";
           badge.className = "dirt-status-pill wind";
+          setHeroDirt("WINDY", "wind");
           verdict.textContent = "Hold onto your bars—it's blowing out there.";
           sub.textContent = "Gusty winds in Eagle Mountain. Bring clear glasses and expect loose dust.";
         } else {
           badge.textContent = "MOONDUST";
           badge.className = "dirt-status-pill";
+          setHeroDirt("MOONDUST", "");
           verdict.textContent = "Classic dry EaMo conditions. Go get dusty.";
           sub.textContent = "Dry and fast out on the ridges. Drop a couple PSI up front for extra bite in the loose stuff.";
         }
       } catch (err) {
         badge.textContent = "OFFLINE";
         badge.className = "dirt-status-pill";
+        const heroDirtText = document.getElementById("heroDirtText");
+        if (heroDirtText) heroDirtText.textContent = "EaMo Dirt: Offline";
         verdict.textContent = "Could not reach Open-Meteo right now.";
         sub.textContent = "Check the radar or ask in GroupMe for a live trailhead report.";
       }

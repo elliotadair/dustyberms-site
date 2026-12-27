@@ -34,7 +34,7 @@
       --bg-inset: #10141E;
       --bg-badge: #29332D;
       --bg-partner-cta: #29332D;
-      --bg-signoff: radial-gradient(circle at 50% 45%, rgba(246, 230, 184, 0.08) 0%, rgba(16, 20, 30, 0) 60%), #0C1018;
+      --bg-signoff: #10141E;
 
       --text-primary: #F4EFE5;
       --text-muted: #C2BCB0;
@@ -574,22 +574,17 @@
       align-items: center;
       gap: 1.15rem;
     }
-    /* Framed Moonlit Cream patch so black + red-rock coyote pops */
+    /* Seamless borderless container so dark-navy artwork blends into the banner */
     .signoff-print-patch {
-      background-color: #F4EFE5;
-      border: 2px solid #F6E6B8;
-      outline: 2px solid #8C3A29;
-      outline-offset: 5px;
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      box-shadow: 6px 6px 0px #07090E;
-      max-width: 340px;
+      max-width: 380px;
       width: 100%;
     }
     .signoff-coyote {
       width: 100%;
       height: auto;
       display: block;
+      -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
     }
     .signoff-caption {
       font-family: var(--font-display);
@@ -647,7 +642,7 @@
       .lightbox-next { right: 8px; }
       .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
       .photo-card { border-radius: 7px; box-shadow: 2px 2px 0px var(--void-ink); }
-      .signoff-print-patch { max-width: 250px; padding: 1rem; }
+      .signoff-print-patch { max-width: 290px; }
       footer { justify-content: center; text-align: center; }
     }
   </style>

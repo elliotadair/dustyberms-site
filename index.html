@@ -11,9 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       COLOR PRIORITY SYSTEM (SAGE PRIMARY + BLACK INK + WHITE CARDS + RED ROCK)
-       ========================================================================== */
     :root {
       --bg-sage: #8FA391;
       --sage-soft: #9DB09F;
@@ -33,26 +30,11 @@
       --shadow-hard: 4px 4px 0px var(--ink-black);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    /* ==========================================================================
-       KNOBBIE TIRE-TRACK SCROLLBAR
-       ========================================================================== */
-    ::-webkit-scrollbar {
-      width: 14px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--sage-tint);
-      border-left: 2px solid var(--ink-black);
-    }
+    ::-webkit-scrollbar { width: 14px; }
+    ::-webkit-scrollbar-track { background: var(--sage-tint); border-left: 2px solid var(--ink-black); }
     ::-webkit-scrollbar-thumb {
       background-color: var(--ink-black);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24' viewBox='0 0 14 24'%3E%3Crect x='2' y='2' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='8' y='6' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='2' y='14' width='4' height='4' rx='1' fill='%238FA391'/%3E%3Crect x='8' y='18' width='4' height='4' rx='1' fill='%238FA391'/%3E%3C/svg%3E");
@@ -61,9 +43,7 @@
       border: 2px solid var(--ink-black);
       border-radius: 4px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: var(--red-rock);
-    }
+    ::-webkit-scrollbar-thumb:hover { background-color: var(--red-rock); }
 
     body {
       font-family: var(--font-body);
@@ -73,9 +53,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ==========================================================================
-       STICKY NAVIGATION (DBBC STACKED MONOGRAM MARK)
-       ========================================================================== */
     header {
       position: sticky;
       top: 0;
@@ -96,1071 +73,219 @@
       gap: 0.75rem;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      overflow: visible;
-      text-decoration: none;
-      transition: transform 0.15s ease;
-    }
-
-    .brand:hover {
-      transform: scale(1.04);
-    }
-
-    .brand-monogram {
-      height: 48px;
-      width: auto;
-      max-width: none;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: multiply;
-    }
-
+    .brand { display: inline-flex; align-items: center; text-decoration: none; transition: transform 0.15s ease; }
+    .brand:hover { transform: scale(1.04); }
+    .brand-monogram { height: 48px; width: auto; object-fit: contain; display: block; mix-blend-mode: multiply; }
     .brand-fallback {
-      display: none;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      color: var(--ink-black);
-      border: var(--border-thick);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background-color: var(--white);
-      box-shadow: 2px 2px 0px var(--ink-black);
+      display: none; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
+      letter-spacing: 0.04em; color: var(--ink-black); border: var(--border-thick);
+      padding: 0.25rem 0.65rem; border-radius: 6px; background-color: var(--white); box-shadow: 2px 2px 0px var(--ink-black);
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
     nav a {
-      color: var(--ink-black);
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.2rem;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      color: var(--ink-black); text-decoration: none; font-family: var(--font-display);
+      font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.35rem 0.2rem; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease;
     }
+    nav a:hover { color: var(--red-rock); border-bottom-color: var(--ink-black); }
 
-    nav a:hover {
-      color: var(--red-rock);
-      border-bottom-color: var(--ink-black);
-    }
-
-    /* ==========================================================================
-       HERO SECTION WITH DUSTY BERMS SCRIPT LOGO GRAPHIC + HOVER-TO-ROOST
-       ========================================================================== */
-    .hero-banner {
-      background-color: var(--sage-soft);
-      border-bottom: var(--border-thick);
-    }
-
-    .hero {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 3.75rem 1.25rem 4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
+    .hero-banner { background-color: var(--sage-soft); border-bottom: var(--border-thick); }
+    .hero { max-width: var(--max-w); margin: 0 auto; padding: 3.75rem 1.25rem 4rem; display: flex; flex-direction: column; align-items: flex-start; }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background-color: var(--white);
-      color: var(--ink-black);
-      border: var(--border-thick);
-      box-shadow: 2px 2px 0px var(--ink-black);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
+      display: inline-flex; align-items: center; gap: 0.45rem; background-color: var(--white); color: var(--ink-black);
+      border: var(--border-thick); box-shadow: 2px 2px 0px var(--ink-black); padding: 0.35rem 0.9rem;
+      border-radius: 999px; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem;
     }
 
     .hero-logo-wrap {
-      width: 100%;
-      max-width: 680px;
-      overflow: visible;
-      margin: 0 auto 1.35rem;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: center center;
-      cursor: pointer;
+      width: 100%; max-width: 680px; margin: 0 auto 1.35rem;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: center center; cursor: pointer;
     }
+    .hero-logo-wrap:hover { transform: rotate(-2deg) scale(1.03) translateX(4px); }
+    .hero-script-logo { width: 100%; height: auto; object-fit: contain; display: block; mix-blend-mode: multiply; }
+    .hero-title-fallback { display: none; font-family: var(--font-display); font-size: clamp(2.3rem, 5.5vw, 3.6rem); font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--ink-black); }
 
-    .hero-logo-wrap:hover {
-      transform: rotate(-2deg) scale(1.03) translateX(4px);
-    }
-
-    .hero-script-logo {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: multiply;
-    }
-
-    .hero-title-fallback {
-      display: none;
-      font-family: var(--font-display);
-      font-size: clamp(2.3rem, 5.5vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.05;
-      text-transform: uppercase;
-      color: var(--ink-black);
-    }
-
-    .hero p {
-      color: var(--ink-black);
-      font-size: 1.1rem;
-      font-weight: 500;
-      max-width: 62ch;
-      margin: 0 auto 2rem;
-      text-align: left;
-    }
-
-    .cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 0.95rem;
-      flex-wrap: wrap;
-      width: 100%;
-    }
+    .hero p { color: var(--ink-black); font-size: 1.1rem; font-weight: 500; max-width: 62ch; margin: 0 auto 2rem; text-align: left; }
+    .cta-row { display: flex; justify-content: center; gap: 0.95rem; flex-wrap: wrap; width: 100%; }
 
     .hero-dirt-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 0 auto 0.95rem;
-      padding: 0.38rem 0.95rem;
-      background-color: var(--white);
-      color: var(--ink-black);
-      border: var(--border-thick);
-      border-radius: 999px;
-      box-shadow: 2px 2px 0px var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 auto 0.95rem; padding: 0.38rem 0.95rem;
+      background-color: var(--white); color: var(--ink-black); border: var(--border-thick); border-radius: 999px;
+      box-shadow: 2px 2px 0px var(--ink-black); font-family: var(--font-display); font-size: 0.8rem; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
       transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
     }
-
-    .hero-dirt-pill:hover {
-      background-color: var(--sage-tint);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--ink-black);
-    }
-
-    .hero-dirt-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background-color: var(--red-rock);
-      border: 1.5px solid var(--ink-black);
-      flex-shrink: 0;
-    }
-
+    .hero-dirt-pill:hover { background-color: var(--sage-tint); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px var(--ink-black); }
+    .hero-dirt-dot { width: 10px; height: 10px; border-radius: 999px; background-color: var(--red-rock); border: 1.5px solid var(--ink-black); flex-shrink: 0; }
     .hero-dirt-dot.hero { background-color: #2e6b3d; }
     .hero-dirt-dot.mud { background-color: #6b4423; }
     .hero-dirt-dot.wind { background-color: #3a5a78; }
     .hero-dirt-dot.snow { background-color: #2f5b7c; }
 
-    .btn-secondary:hover {
-      background-color: var(--sage-tint);
-    }
-
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.78rem 1.45rem;
-      border: var(--border-thick);
-      border-radius: 8px;
-      font-family: var(--font-display);
-      font-size: 0.94rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 3px 3px 0px var(--ink-black);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.78rem 1.45rem;
+      border: var(--border-thick); border-radius: 8px; font-family: var(--font-display); font-size: 0.94rem;
+      font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
+      cursor: pointer; box-shadow: 3px 3px 0px var(--ink-black); transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
     }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--ink-black); }
+    .btn-primary { background-color: var(--red-rock); color: var(--white); }
+    .btn-primary:hover { background-color: var(--red-rock-hover); }
+    .btn-secondary { background-color: var(--white); color: var(--ink-black); }
+    .btn-secondary:hover { background-color: var(--sage-tint); }
 
-    .btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--ink-black);
-    }
-
-    .btn-primary {
-      background-color: var(--red-rock);
-      color: var(--white);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--red-rock-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--white);
-      color: var(--ink-black);
-    }
-
-    /* Dust Puff Particles */
-    .dust-particle {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ink-black);
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
-    }
-
-    /* ==========================================================================
-       TOP CHANNELS & RIDE DROPS BAND
-       ========================================================================== */
-    .channels-band {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 2.25rem 1.25rem;
-      border-bottom: var(--border-thick);
-    }
-
-    .channels-card {
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      padding: 1.4rem 1.5rem;
-      box-shadow: var(--shadow-hard);
-    }
-
-    .channels-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .channels-card-top h2 {
-      font-size: 1.45rem;
-      margin-bottom: 0.15rem;
-    }
-
-    .channels-card-top p {
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-
-    .channels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.85rem;
-    }
-
+    .channels-band { max-width: var(--max-w); margin: 0 auto; padding: 2.25rem 1.25rem; border-bottom: var(--border-thick); }
+    .channels-card { background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); padding: 1.4rem 1.5rem; box-shadow: var(--shadow-hard); }
+    .channels-card-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    .channels-card-top h2 { font-size: 1.45rem; margin-bottom: 0.15rem; }
+    .channels-card-top p { color: var(--ink-muted); font-size: 0.95rem; }
+    .channels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; }
     .channel-pill-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.75rem 0.95rem;
-      background-color: var(--sage-tint);
-      border: var(--border-thick);
-      border-radius: 8px;
-      box-shadow: 2px 2px 0px var(--ink-black);
-      text-decoration: none;
-      color: var(--ink-black);
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 0.75rem 0.95rem;
+      background-color: var(--sage-tint); border: var(--border-thick); border-radius: 8px; box-shadow: 2px 2px 0px var(--ink-black);
+      text-decoration: none; color: var(--ink-black); transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
     }
+    .channel-pill-link:hover { background-color: var(--white); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px var(--ink-black); }
+    .channel-pill-link .channel-value { font-weight: 700; font-size: 0.92rem; color: var(--red-rock); }
 
-    .channel-pill-link:hover {
-      background-color: var(--white);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--ink-black);
-    }
-
-    .channel-pill-link .channel-value {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--red-rock);
-    }
-
-    .email-signup-box {
-      margin-top: 1.15rem;
-      padding-top: 1.1rem;
-      border-top: 2px dashed rgba(17, 19, 17, 0.28);
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .email-signup-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .email-signup-title {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-black);
-    }
-
-    .email-signup-note {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-    }
-
-    .email-signup-form {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .email-signup-input {
-      flex: 1 1 240px;
-      padding: 0.72rem 0.95rem;
-      border: var(--border-thick);
-      border-radius: 8px;
-      background-color: var(--sage-tint);
-      color: var(--ink-black);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 500;
-      outline: none;
-    }
-
-    .email-signup-input:focus {
-      background-color: var(--white);
-      box-shadow: 3px 3px 0px var(--ink-black);
-    }
-
-    .email-signup-btn {
-      padding: 0.72rem 1.25rem;
-      border: var(--border-thick);
-      border-radius: 8px;
-      background-color: var(--red-rock);
-      color: var(--white);
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      box-shadow: 3px 3px 0px var(--ink-black);
-      cursor: pointer;
-    }
-
-    .email-signup-btn:hover {
-      background-color: var(--red-rock-hover);
-    }
-
-    .email-signup-status {
-      font-size: 0.86rem;
-      font-weight: 600;
-      min-height: 1.2em;
-    }
-
+    .email-signup-box { margin-top: 1.15rem; padding-top: 1.1rem; border-top: 2px dashed rgba(17, 19, 17, 0.28); display: flex; flex-direction: column; gap: 0.5rem; }
+    .email-signup-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem; }
+    .email-signup-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-black); }
+    .email-signup-note { font-size: 0.82rem; color: var(--ink-muted); }
+    .email-signup-form { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .email-signup-input { flex: 1 1 240px; padding: 0.72rem 0.95rem; border: var(--border-thick); border-radius: 8px; background-color: var(--sage-tint); color: var(--ink-black); font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; outline: none; }
+    .email-signup-input:focus { background-color: var(--white); box-shadow: 3px 3px 0px var(--ink-black); }
+    .email-signup-btn { padding: 0.72rem 1.25rem; border: var(--border-thick); border-radius: 8px; background-color: var(--red-rock); color: var(--white); font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 3px 3px 0px var(--ink-black); cursor: pointer; }
+    .email-signup-btn:hover { background-color: var(--red-rock-hover); }
+    .email-signup-status { font-size: 0.86rem; font-weight: 600; min-height: 1.2em; }
     .email-signup-status.success { color: #1f5c2e; }
     .email-signup-status.error { color: var(--red-rock); }
 
-    /* ==========================================================================
-       SECTIONS & TYPOGRAPHY
-       ========================================================================== */
-    section {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 3.75rem 1.25rem;
-      border-bottom: var(--border-thick);
-    }
-
+    section { max-width: var(--max-w); margin: 0 auto; padding: 3.75rem 1.25rem; border-bottom: var(--border-thick); }
     .section-header { margin-bottom: 2rem; }
-    .section-kicker {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
-      opacity: 0.85;
-    }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-sub {
-      font-size: 1.02rem;
-      font-weight: 500;
-      max-width: 66ch;
-    }
-
-    .subsection-wrap {
-      margin-top: 3rem;
-      padding-top: 2.25rem;
-      border-top: 2px dashed rgba(17, 19, 17, 0.35);
-    }
-
+    .section-kicker { display: inline-block; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; opacity: 0.85; }
+    h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .section-sub { font-size: 1.02rem; font-weight: 500; max-width: 66ch; }
+    .subsection-wrap { margin-top: 3rem; padding-top: 2.25rem; border-top: 2px dashed rgba(17, 19, 17, 0.35); }
     .subsection-header { margin-bottom: 1.35rem; }
-    .subsection-header h3 {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 0.25rem;
-    }
+    .subsection-header h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.25rem; }
 
-    /* ==========================================================================
-       COLLAPSIBLE CARDS (SURVIVAL CARD, TRAIL ZONE FINDER, PSI CALCULATOR)
-       ========================================================================== */
-    .survival-card-wrap {
-      margin-top: 1.35rem;
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-hard);
-      overflow: hidden;
-    }
-
-    .survival-toggle {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.9rem 1.15rem;
-      background-color: var(--sage-tint);
-      color: var(--ink-black);
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
+    .survival-card-wrap { margin-top: 1.35rem; background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); box-shadow: var(--shadow-hard); overflow: hidden; }
+    .survival-toggle { width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.15rem; background-color: var(--sage-tint); color: var(--ink-black); border: none; cursor: pointer; text-align: left; font-family: var(--font-display); font-size: 0.98rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
     .survival-toggle:hover { background-color: var(--white); }
-
-    .survival-badge {
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: 1.5px solid var(--ink-black);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      flex-shrink: 0;
-    }
-
+    .survival-badge { background-color: var(--red-rock); color: var(--white); border: 1.5px solid var(--ink-black); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; padding: 0.2rem 0.55rem; border-radius: 5px; flex-shrink: 0; }
     .survival-title { flex: 1; }
-    .survival-chevron {
-      font-size: 1.35rem;
-      line-height: 1;
-      font-weight: 800;
-      color: var(--red-rock);
-      transition: transform 0.2s ease;
-    }
-    .survival-toggle[aria-expanded="true"] .survival-chevron {
-      transform: rotate(45deg);
-    }
-
-    .survival-body {
-      padding: 1.15rem 1.25rem 1.25rem;
-      background-color: var(--white);
-      border-top: var(--border-thick);
-    }
-
-    .survival-intro {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-      margin-bottom: 0.95rem;
-    }
-
-    .survival-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .survival-item {
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-    }
-
-    .survival-item > strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--red-rock);
-      margin-bottom: 0.25rem;
-    }
-
-    .survival-item p,
-    .survival-item ul {
-      font-size: 0.9rem;
-      color: var(--ink-black);
-      line-height: 1.45;
-      margin: 0;
-    }
-
+    .survival-chevron { font-size: 1.35rem; line-height: 1; font-weight: 800; color: var(--red-rock); transition: transform 0.2s ease; }
+    .survival-toggle[aria-expanded="true"] .survival-chevron { transform: rotate(45deg); }
+    .survival-body { padding: 1.15rem 1.25rem 1.25rem; background-color: var(--white); border-top: var(--border-thick); }
+    .survival-intro { font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 0.95rem; }
+    .survival-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+    .survival-item { background-color: var(--sage-tint); border: 1.5px solid var(--ink-black); border-radius: 8px; padding: 0.85rem 1rem; }
+    .survival-item > strong { display: block; font-family: var(--font-display); font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--red-rock); margin-bottom: 0.25rem; }
+    .survival-item p, .survival-item ul { font-size: 0.9rem; color: var(--ink-black); line-height: 1.45; margin: 0; }
     .survival-item ul { padding-left: 1.15rem; }
     .survival-item li + li { margin-top: 0.2rem; }
     .survival-footer { margin-top: 0.9rem; font-size: 0.86rem; color: var(--ink-muted); }
 
-    /* ==========================================================================
-       LIVE EAMO DIRT & HERO DIRT WEATHER WIDGET
-       ========================================================================== */
-    .dirt-widget {
-      margin-top: 1.35rem;
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-hard);
-      padding: 1.15rem 1.3rem;
-    }
-
-    .dirt-widget-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .dirt-widget-label {
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .dirt-status-pill {
-      display: inline-block;
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 6px;
-      padding: 0.22rem 0.6rem;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
+    .dirt-widget { margin-top: 1.35rem; background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); box-shadow: var(--shadow-hard); padding: 1.15rem 1.3rem; }
+    .dirt-widget-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.7rem; }
+    .dirt-widget-label { font-family: var(--font-display); font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .dirt-status-pill { display: inline-block; background-color: var(--red-rock); color: var(--white); border: 1.5px solid var(--ink-black); border-radius: 6px; padding: 0.22rem 0.6rem; font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
     .dirt-status-pill.hero { background-color: #2e6b3d; }
     .dirt-status-pill.mud { background-color: #6b4423; }
     .dirt-status-pill.wind { background-color: #3a5a78; }
     .dirt-status-pill.snow { background-color: #2f5b7c; }
+    .dirt-verdict { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .dirt-sub { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0.85rem; }
+    .dirt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.6rem; }
+    .dirt-stat-box { background-color: var(--sage-tint); border: 1.5px solid var(--ink-black); border-radius: 7px; padding: 0.5rem 0.7rem; text-align: center; }
+    .dirt-stat-box span { display: block; font-size: 0.72rem; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
+    .dirt-stat-box strong { font-family: var(--font-display); font-size: 1.02rem; color: var(--ink-black); }
 
-    .dirt-verdict {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin-bottom: 0.3rem;
-    }
-
-    .dirt-sub {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .dirt-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 0.6rem;
-    }
-
-    .dirt-stat-box {
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 7px;
-      padding: 0.5rem 0.7rem;
-      text-align: center;
-    }
-
-    .dirt-stat-box span {
-      display: block;
-      font-size: 0.72rem;
-      font-family: var(--font-display);
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .dirt-stat-box strong {
-      font-family: var(--font-display);
-      font-size: 1.02rem;
-      color: var(--ink-black);
-    }
-
-    /* ==========================================================================
-       TRAIL ZONE QUICK-FINDER & TIRE PRESSURE CALCULATOR
-       ========================================================================== */
-    .season-toggle {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .season-btn {
-      padding: 0.42rem 0.8rem;
-      border: var(--border-thick);
-      border-radius: 7px;
-      background-color: var(--sage-tint);
-      color: var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 2px 2px 0px var(--ink-black);
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
+    .season-toggle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+    .season-btn { padding: 0.42rem 0.8rem; border: var(--border-thick); border-radius: 7px; background-color: var(--sage-tint); color: var(--ink-black); font-family: var(--font-display); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; cursor: pointer; box-shadow: 2px 2px 0px var(--ink-black); }
     .season-btn:hover { background-color: var(--white); }
-    .season-btn.active {
-      background-color: var(--red-rock);
-      color: var(--white);
-    }
-
-    .zone-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .zone-card {
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 8px;
-      padding: 0.8rem 0.95rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .zone-card strong {
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      color: var(--ink-black);
-    }
-
-    .zone-card p {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
-      flex: 1;
-    }
-
-    .zone-pin-link {
-      font-family: var(--font-display);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--red-rock);
-      text-decoration: none;
-      margin-top: 0.25rem;
-      display: inline-block;
-    }
-
+    .season-btn.active { background-color: var(--red-rock); color: var(--white); }
+    .zone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+    .zone-card { background-color: var(--sage-tint); border: 1.5px solid var(--ink-black); border-radius: 8px; padding: 0.8rem 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .zone-card strong { font-family: var(--font-display); font-size: 0.9rem; text-transform: uppercase; color: var(--ink-black); }
+    .zone-card p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.4; flex: 1; }
+    .zone-pin-link { font-family: var(--font-display); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--red-rock); text-decoration: none; margin-top: 0.25rem; display: inline-block; }
     .zone-pin-link:hover { text-decoration: underline; }
 
-    .psi-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 0.95rem;
-    }
-
-    .psi-field label {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 0.3rem;
-    }
-
-    .psi-field input,
-    .psi-field select {
-      width: 100%;
-      padding: 0.52rem 0.7rem;
-      border: var(--border-thick);
-      border-radius: 7px;
-      background-color: var(--sage-tint);
-      color: var(--ink-black);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .psi-output {
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-left: 5px solid var(--red-rock);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .psi-numbers {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--ink-black);
-    }
-
+    .psi-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-bottom: 0.95rem; }
+    .psi-field label { display: block; font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.3rem; }
+    .psi-field input, .psi-field select { width: 100%; padding: 0.52rem 0.7rem; border: var(--border-thick); border-radius: 7px; background-color: var(--sage-tint); color: var(--ink-black); font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; }
+    .psi-output { background-color: var(--sage-tint); border: 1.5px solid var(--ink-black); border-left: 5px solid var(--red-rock); border-radius: 8px; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .psi-numbers { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--ink-black); }
     .psi-numbers span { color: var(--red-rock); }
+    .psi-roast { font-size: 0.88rem; color: var(--ink-muted); font-style: italic; flex: 1 1 240px; }
 
-    .psi-roast {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      font-style: italic;
-      flex: 1 1 240px;
-    }
-
-    /* ==========================================================================
-       CARDS & GRIDS
-       ========================================================================== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.35rem;
-    }
-
-    #rides .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .card {
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-hard);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .badge {
-      display: inline-block;
-      align-self: flex-start;
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.85rem;
-    }
-
-    .card h3 {
-      font-family: var(--font-display);
-      font-size: 1.28rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 0.65rem;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.35rem; }
+    #rides .grid { grid-template-columns: repeat(2, 1fr); }
+    .card { background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-hard); display: flex; flex-direction: column; }
+    .badge { display: inline-block; align-self: flex-start; background-color: var(--sage-tint); border: 1.5px solid var(--ink-black); font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.85rem; }
+    .card h3 { font-family: var(--font-display); font-size: 1.28rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.65rem; }
     .card p, .card li { color: var(--ink-muted); font-size: 0.95rem; }
     .card strong { color: var(--ink-black); }
-
-    .vibe-note {
-      margin-top: auto;
-      padding-top: 0.95rem;
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--red-rock);
-    }
-
-    .ink-link {
-      color: var(--ink-black);
-      text-decoration: none;
-      font-weight: 700;
-      border-bottom: 2px solid var(--red-rock);
-    }
+    .vibe-note { margin-top: auto; padding-top: 0.95rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red-rock); }
+    .ink-link { color: var(--ink-black); text-decoration: none; font-weight: 700; border-bottom: 2px solid var(--red-rock); }
     .ink-link:hover { color: var(--red-rock); }
+    .card-cta-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 0.95rem; padding: 0.65rem 1rem; background-color: var(--red-rock); color: var(--white); border: var(--border-thick); border-radius: 7px; box-shadow: 3px 3px 0px var(--ink-black); font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; text-transform: uppercase; text-decoration: none; }
 
-    .card-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.95rem;
-      padding: 0.65rem 1rem;
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: var(--border-thick);
-      border-radius: 7px;
-      box-shadow: 3px 3px 0px var(--ink-black);
-      font-family: var(--font-display);
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-
-    .podium-drawer {
-      margin-top: 0.9rem;
-      border-top: 1.5px dashed rgba(17, 19, 17, 0.3);
-      padding-top: 0.75rem;
-    }
-    .podium-drawer summary {
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.45rem 0.65rem;
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 7px;
-    }
+    .podium-drawer { margin-top: 0.9rem; border-top: 1.5px dashed rgba(17, 19, 17, 0.3); padding-top: 0.75rem; }
+    .podium-drawer summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; padding: 0.45rem 0.65rem; background-color: var(--sage-tint); border: 1.5px solid var(--ink-black); border-radius: 7px; }
     .podium-list { margin-top: 0.65rem; display: flex; flex-direction: column; gap: 0.6rem; }
-    .podium-month-box {
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 7px;
-      padding: 0.6rem 0.75rem;
-    }
-    .podium-month-head {
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
+    .podium-month-box { background-color: var(--sage-tint); border: 1.5px solid var(--ink-black); border-radius: 7px; padding: 0.6rem 0.75rem; }
+    .podium-month-head { font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.35rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem; }
     .podium-month-seg { color: var(--red-rock); text-decoration: none; }
     .podium-rows { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
-    .podium-rows li {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      padding: 0.2rem 0.45rem;
-      background-color: var(--white);
-      border-radius: 5px;
-      border: 1px solid rgba(17, 19, 17, 0.2);
-    }
+    .podium-rows li { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 0.2rem 0.45rem; background-color: var(--white); border-radius: 5px; border: 1px solid rgba(17, 19, 17, 0.2); }
     .podium-rank { font-family: var(--font-display); font-weight: 800; font-size: 0.76rem; color: var(--red-rock); margin-right: 0.4rem; }
     .podium-time { font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; color: var(--ink-muted); }
 
-    .sponsor-callout {
-      margin-top: 0.85rem;
-      padding: 0.9rem 1rem;
-      background-color: var(--sage-tint);
-      border: 1.5px solid var(--ink-black);
-      border-left: 5px solid var(--red-rock);
-      border-radius: 8px;
-    }
-    .sponsor-kicker {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 0.45rem;
-    }
-    .sponsor-logo-link {
-      display: inline-flex;
-      background-color: var(--white);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 8px;
-      padding: 0.55rem 0.85rem;
-      text-decoration: none;
-    }
+    .sponsor-logo-link { display: inline-flex; background-color: var(--white); border: 1.5px solid var(--ink-black); border-radius: 8px; padding: 0.55rem 0.85rem; text-decoration: none; }
     .sponsor-logo-img { height: 44px; width: auto; max-width: 100%; object-fit: contain; display: block; }
     .sponsor-name-fallback { display: none; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: var(--ink-black); }
 
-    .founder-photo-wrap {
-      width: 100%;
-      max-height: 300px;
-      aspect-ratio: 4 / 3;
-      border: var(--border-thick);
-      border-radius: 8px;
-      overflow: hidden;
-      background-color: var(--sage-tint);
-      margin-bottom: 1rem;
-    }
+    .founder-photo-wrap { width: 100%; max-height: 300px; aspect-ratio: 4 / 3; border: var(--border-thick); border-radius: 8px; overflow: hidden; background-color: var(--sage-tint); margin-bottom: 1rem; }
     .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 
     .merch-photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
-    .merch-photo-grid.single-photo { grid-template-columns: 1fr; }
-    .merch-photo-wrap {
-      display: block;
-      aspect-ratio: 4 / 5;
-      border: var(--border-thick);
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-    }
+    .merch-photo-wrap { display: block; aspect-ratio: 4 / 5; border: var(--border-thick); border-radius: 8px; overflow: hidden; cursor: pointer; }
     .merch-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .flyers-toggle-row { margin-top: 1.25rem; display: flex; }
     .flyers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
     .flyers-grid.single-flyer { grid-template-columns: minmax(0, 340px); }
-    .flyer-card {
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-hard);
-      overflow: hidden;
-      cursor: pointer;
-    }
+    .flyer-card { background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); box-shadow: var(--shadow-hard); overflow: hidden; cursor: pointer; }
     .flyer-frame { aspect-ratio: 3 / 4; background-color: var(--sage-tint); overflow: hidden; }
     .flyer-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .flyer-meta {
-      padding: 0.65rem 0.85rem;
-      border-top: var(--border-thick);
-      display: flex;
-      justify-content: space-between;
-    }
+    .flyer-meta { padding: 0.65rem 0.85rem; border-top: var(--border-thick); display: flex; justify-content: space-between; }
     .flyer-title { font-family: var(--font-display); font-size: 0.88rem; font-weight: 800; text-transform: uppercase; }
     .flyer-zoom-hint { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--red-rock); }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.9rem; }
-    .photo-card {
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-hard);
-      overflow: hidden;
-      cursor: pointer;
-    }
+    .photo-card { background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); box-shadow: var(--shadow-hard); overflow: hidden; cursor: pointer; }
     .photo-frame { aspect-ratio: 4 / 3; background-color: var(--sage-tint); overflow: hidden; }
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-empty { background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); box-shadow: var(--shadow-hard); padding: 2rem 1.5rem; text-align: center; color: var(--ink-muted); }
 
-    .gallery-empty {
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-hard);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--ink-muted);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background-color: rgba(17, 19, 17, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-    }
+    .lightbox { position: fixed; inset: 0; z-index: 100; background-color: rgba(17, 19, 17, 0.88); display: none; align-items: center; justify-content: center; padding: 1.25rem; }
     .lightbox.open { display: flex; }
-    .lightbox-inner {
-      position: relative;
-      max-width: 92vw;
-      max-height: 88vh;
-      background-color: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius);
-      padding: 0.5rem;
-      box-shadow: 6px 6px 0px var(--ink-black);
-    }
+    .lightbox-inner { position: relative; max-width: 92vw; max-height: 88vh; background-color: var(--white); border: var(--border-thick); border-radius: var(--radius); padding: 0.5rem; box-shadow: 6px 6px 0px var(--ink-black); }
     .lightbox-inner img { max-width: 88vw; max-height: 80vh; display: block; border-radius: 6px; }
-    .lightbox-close {
-      position: absolute;
-      top: -14px;
-      right: -14px;
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background-color: var(--red-rock);
-      color: var(--white);
-      border: var(--border-thick);
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .lightbox-close { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 999px; background-color: var(--red-rock); color: var(--white); border: var(--border-thick); font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; cursor: pointer; }
 
-    /* Banner & Footer */
-    .signoff-banner {
-      background-color: var(--sage-soft);
-      border-bottom: var(--border-thick);
-      padding: 2.5rem 1.25rem;
-      text-align: center;
-    }
+    .signoff-banner { background-color: var(--sage-soft); border-bottom: var(--border-thick); padding: 2.5rem 1.25rem; text-align: center; }
     .signoff-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
     .signoff-monogram { width: 100%; max-width: 320px; height: auto; mix-blend-mode: multiply; }
     .signoff-motto { font-family: var(--font-display); font-size: clamp(1.55rem, 4vw, 2.4rem); font-weight: 800; text-transform: uppercase; }
 
-    footer {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+    footer { max-width: var(--max-w); margin: 0 auto; padding: 2rem 1.25rem 3rem; font-size: 0.92rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .footer-left { display: inline-flex; align-items: center; gap: 0.75rem; }
     .footer-logo { height: 64px; width: auto; mix-blend-mode: multiply; }
 
@@ -1179,7 +304,6 @@
 </head>
 <body>
 
-  <!-- STICKY NAVIGATION -->
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
@@ -1203,7 +327,6 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
     <div class="hero-banner">
       <div class="hero">
         <div class="eyebrow">Utah-Based Social Enduro MTB Club</div>
@@ -1233,7 +356,6 @@
       </div>
     </div>
 
-    <!-- RIDE DROPS & CHANNELS -->
     <div class="channels-band" id="channels">
       <article class="channels-card">
         <div class="channels-card-top">
@@ -1272,7 +394,6 @@
       </article>
     </div>
 
-    <!-- RIDES & EVENTS -->
     <section id="rides">
       <div class="section-header">
         <h2>Rides &amp; Events</h2>
@@ -1324,7 +445,6 @@
         </article>
       </div>
 
-      <!-- FIRST-TIME RIDER SURVIVAL CARD (COLLAPSIBLE, DEFAULT MINIMIZED) -->
       <div class="survival-card-wrap" aria-label="First-Time Rider Survival Card">
         <button type="button" class="survival-toggle" id="survivalToggle" aria-expanded="false" aria-controls="survivalBody">
           <span class="survival-badge">NEW HERE?</span>
@@ -1373,7 +493,6 @@
         </div>
       </div>
 
-      <!-- UPCOMING / RECENT RIDES -->
       <div class="subsection-wrap" id="recent-rides">
         <div class="subsection-header">
           <h3>Upcoming / Recent Rides</h3>
@@ -1388,13 +507,11 @@
       </div>
     </section>
 
-    <!-- TRAIL RECS -->
     <section id="trail-recs">
       <div class="section-header">
         <h2>Trail Recs</h2>
       </div>
 
-      <!-- SHMELLIOT'S RECOMMENDED TRAILS BY REGION (OPEN ON DESKTOP, COLLAPSED ON MOBILE) -->
       <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Trails He's Ridden and Recommends">
         <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="true" aria-controls="trailZoneBody">
           <span class="survival-badge">TRAILS</span>
@@ -1416,7 +533,6 @@
       </div>
     </section>
 
-    <!-- COMMUNITY & LOCAL PARTNERS -->
     <section id="community">
       <div class="section-header">
         <h2>Club Partners</h2>
@@ -1434,7 +550,6 @@
       <p style="margin-top:1.1rem; font-weight:500;">Email <a href="mailto:elliot@dustyberms.org" class="ink-link">elliot@dustyberms.org</a> to partner.</p>
     </section>
 
-    <!-- EXTRAS -->
     <section id="extras">
       <div class="section-header">
         <span class="section-kicker">Club Gear &amp; Trail Tools</span>
@@ -1453,7 +568,6 @@
         <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed</div>
       </article>
 
-      <!-- LIVE EAMO DIRT & HERO DIRT WEATHER WIDGET -->
       <div class="dirt-widget" id="dirtWidget">
         <div class="dirt-widget-top">
           <span class="dirt-widget-label">Live Eagle Mountain Dirt Report</span>
@@ -1469,7 +583,6 @@
         </div>
       </div>
 
-      <!-- TIRE PRESSURE CALCULATOR (COLLAPSIBLE, DEFAULT MINIMIZED) -->
       <div class="survival-card-wrap" id="psiWidget" aria-label="Tire Pressure Calculator">
         <button type="button" class="survival-toggle" id="psiToggle" aria-expanded="false" aria-controls="psiBody">
           <span class="survival-badge">PSI</span>
@@ -1507,7 +620,6 @@
       </div>
     </section>
 
-    <!-- WHO WE ARE -->
     <section id="who-we-are">
       <div class="section-header">
         <h2>Who We Are</h2>
@@ -1533,7 +645,6 @@
       </div>
     </section>
 
-    <!-- GALLERY -->
     <section id="gallery" style="border-bottom:none;">
       <div class="section-header"><h2>Gallery</h2></div>
       <div id="galleryContainer">
@@ -1545,7 +656,6 @@
     </section>
   </main>
 
-  <!-- LIGHTBOX -->
   <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
@@ -1553,7 +663,6 @@
     </div>
   </div>
 
-  <!-- SIGNOFF BANNER -->
   <div class="signoff-banner">
     <div class="signoff-inner">
       <img
@@ -1566,7 +675,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-left">
       <img
@@ -1581,7 +689,9 @@
   </footer>
 
   <script>
-    // Generic Collapsible Helper
+    // Apps Script Web App URL (Email Signups + Monthly Segment Podiums JSON)
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
+
     function initCollapsible(toggleId, bodyId) {
       const btn = document.getElementById(toggleId);
       const body = document.getElementById(bodyId);
@@ -1596,7 +706,6 @@
     initCollapsible("trailZoneToggle", "trailZoneBody");
     initCollapsible("psiToggle", "psiBody");
 
-    // Keep Trail Recs open on desktop (>640px) and collapsed on mobile (<=640px)
     (function setInitialTrailRecsState() {
       const btn = document.getElementById("trailZoneToggle");
       const body = document.getElementById("trailZoneBody");
@@ -1606,7 +715,6 @@
       body.hidden = isMobile;
     })();
 
-    // Email Flyer Signup
     (function initFlyerEmailSignup() {
       const form = document.getElementById("flyerEmailForm");
       const input = document.getElementById("flyerEmailInput");
@@ -1644,6 +752,54 @@
       });
     })();
 
+    // Load Monthly Segment & Past Podiums from Google Sheet via Apps Script
+    (async function loadPastPodiums() {
+      const listEl = document.getElementById("pastPodiumsList");
+      const segLink = document.getElementById("segmentLeaderboardLink");
+      if (!listEl) return;
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=podiums`);
+        if (!res.ok) throw new Error("Failed to fetch podiums");
+        const data = await res.json();
+
+        if (data.currentSegment && data.currentSegment.name && segLink) {
+          segLink.textContent = `This Month\u2019s Segment: ${data.currentSegment.name} \u2192`;
+          if (data.currentSegment.url) segLink.href = data.currentSegment.url;
+        }
+
+        const podiums = Array.isArray(data.podiums) ? data.podiums : [];
+        if (!podiums.length) {
+          listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">No past podiums posted yet.</p>`;
+          return;
+        }
+
+        const rankLabel = r => (r === 1 ? "1st" : r === 2 ? "2nd" : r === 3 ? "3rd" : `${r}th`);
+        listEl.innerHTML = podiums.map(p => {
+          const segHtml = p.segmentUrl
+            ? `<a href="${p.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${p.segmentName || ""}</a>`
+            : `<span class="podium-month-seg">${p.segmentName || ""}</span>`;
+          const rowsHtml = (p.results || []).map(row => `
+            <li>
+              <span><span class="podium-rank">${rankLabel(row.rank)}</span>${row.name}</span>
+              <span class="podium-time">${row.time || ""}</span>
+            </li>
+          `).join("");
+          return `
+            <div class="podium-month-box">
+              <div class="podium-month-head">
+                <span>${p.month || ""}</span>
+                ${segHtml}
+              </div>
+              <ul class="podium-rows">${rowsHtml}</ul>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">Could not load podiums right now.</p>`;
+      }
+    })();
+
     // Live Eagle Mountain Dirt Report (Open-Meteo, no key)
     (async function loadEaMoDirt() {
       const badge = document.getElementById("dirtBadge");
@@ -1654,7 +810,7 @@
       const hEl = document.getElementById("dirtHum");
       const pEl = document.getElementById("dirtPrecip");
       try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation,snowfall,snow_depth&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&past_days=5&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3141&longitude=-112.0069&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation,snowfall,snow_depth&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,sunset&timezone=America%2FDenver&past_days=5&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch";
         const res = await fetch(url);
         if (!res.ok) throw new Error("Weather fetch failed");
         const data = await res.json();
@@ -1663,7 +819,19 @@
         const wind = Math.round(data.current.wind_speed_10m);
         const wCode = data.current.weather_code || 0;
 
-        // Past 5 days = 120 hourly steps (indices 0..119); last 48h = indices 72..119
+        let sunsetLabel = "";
+        const sunsetArr = (data.daily && data.daily.sunset) ? data.daily.sunset : [];
+        if (sunsetArr.length) {
+          const rawSunset = sunsetArr[sunsetArr.length - 1];
+          const timePart = (rawSunset.split("T")[1] || "").slice(0, 5);
+          if (timePart) {
+            let [hh, mm] = timePart.split(":").map(Number);
+            const ampm = hh >= 12 ? "PM" : "AM";
+            hh = hh % 12 || 12;
+            sunsetLabel = `${hh}:${String(mm).padStart(2, "0")} ${ampm}`;
+          }
+        }
+
         const hourlyPrecip = (data.hourly && data.hourly.precipitation) ? data.hourly.precipitation : [];
         const past48Precip = hourlyPrecip.slice(72, 120);
         const precip48 = past48Precip.reduce((a, b) => a + (b || 0), 0);
@@ -1672,9 +840,7 @@
         const snow5d = dailySnow.reduce((a, b) => a + (b || 0), 0);
 
         const dailyMaxTemps = (data.daily && data.daily.temperature_2m_max) ? data.daily.temperature_2m_max.slice(0, 5) : [];
-        const avgRecentHigh = dailyMaxTemps.length
-          ? dailyMaxTemps.reduce((a, b) => a + (b || 0), 0) / dailyMaxTemps.length
-          : temp;
+        const avgRecentHigh = dailyMaxTemps.length ? dailyMaxTemps.reduce((a, b) => a + (b || 0), 0) / dailyMaxTemps.length : temp;
 
         const allMaxTemps = (data.daily && data.daily.temperature_2m_max) ? data.daily.temperature_2m_max : [];
         const allMinTemps = (data.daily && data.daily.temperature_2m_min) ? data.daily.temperature_2m_min : [];
@@ -1695,7 +861,8 @@
         const heroDirtText = document.getElementById("heroDirtText");
         const heroDirtDot = document.getElementById("heroDirtDot");
         const setHeroDirt = (label, dotClass) => {
-          if (heroDirtText) heroDirtText.textContent = `EaMo Dirt: ${label} • ${temp}°F`;
+          const sunsetSuffix = sunsetLabel ? ` • Sunset ${sunsetLabel}` : "";
+          if (heroDirtText) heroDirtText.textContent = `EaMo Dirt: ${label} • ${temp}°F${sunsetSuffix}`;
           if (heroDirtDot) heroDirtDot.className = dotClass ? `hero-dirt-dot ${dotClass}` : "hero-dirt-dot";
         };
 
@@ -1746,7 +913,7 @@
       }
     })();
 
-    // Shmelliot's Recommended Trails by Region (Trailforks Links)
+    // Shmelliot's Recommended Trails by Region
     (function initTrailZoneFinder() {
       const grid = document.getElementById("zoneGrid");
       const btns = document.querySelectorAll(".season-btn");
@@ -1851,13 +1018,8 @@
         const rearMid = Math.round(Math.max(20, Math.min(35, baseRear)));
         const frontMid = Math.round(Math.max(18, rearMid - 2.5));
 
-        const rLow = rearMid - 1;
-        const rHigh = rearMid + 1;
-        const fLow = frontMid - 1;
-        const fHigh = frontMid + 1;
-
-        fEl.textContent = `${fLow}-${fHigh}`;
-        rEl.textContent = `${rLow}-${rHigh}`;
+        fEl.textContent = `${frontMid - 1}-${frontMid + 1}`;
+        rEl.textContent = `${rearMid - 1}-${rearMid + 1}`;
 
         let note = "Good starting range. Adjust up if you hear rim hits, down a touch for extra grip.";
         if (trail === "af" && casing === "exo") {
@@ -1896,7 +1058,6 @@
       if (e.target === photoLightbox) photoLightbox.classList.remove("open");
     });
 
-    // Merch Photos Click & Fallback
     ["merchPhotoWrap1", "merchPhotoWrap2"].forEach(id => {
       const wrap = document.getElementById(id);
       const img = wrap ? wrap.querySelector("img") : null;
@@ -1912,7 +1073,6 @@
       }
     });
 
-    // Flyers & Gallery loaders
     const pastRidesContainer = document.getElementById("pastRidesContainer");
     const flyersToggleRow = document.getElementById("flyersToggleRow");
     const toggleAllFlyersBtn = document.getElementById("toggleAllFlyersBtn");
@@ -1958,7 +1118,6 @@
         const r = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/images/gallery`);
         const files = await r.json();
         const photos = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name));
-        // Shuffle photos randomly (Fisher-Yates)
         for (let i = photos.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [photos[i], photos[j]] = [photos[j], photos[i]];
@@ -1985,9 +1144,7 @@
           galleryContainer.appendChild(grid);
           if (photos.length > 4) {
             galleryToggleRow.style.display = "flex";
-            toggleAllGalleryBtn.textContent = showingAllGallery
-              ? "Minimize"
-              : `View All Photos (${photos.length})`;
+            toggleAllGalleryBtn.textContent = showingAllGallery ? "Minimize" : `View All Photos (${photos.length})`;
           }
         }
 

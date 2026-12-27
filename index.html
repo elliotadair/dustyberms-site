@@ -1138,10 +1138,10 @@
     <div class="nav-wrap">
       <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
         <img
-          src="https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png"
+          src="images/logo.png"
           alt="DBBC Monogram Logo"
           class="brand-monogram"
-          onerror="this.style.display='none'; document.getElementById('navFallback').style.display='inline-block';"
+          onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/logo.png';}else{this.style.display='none';document.getElementById('navFallback').style.display='inline-block';}"
         />
         <span id="navFallback" class="brand-fallback">DBBC</span>
       </a>
@@ -1557,6 +1557,56 @@
 
     // Shared Google Apps Script Web App URL
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
+
+    // Past Monthly Podiums & Current Segment Loader
+    (async function loadPastPodiums() {
+      const listEl = document.getElementById("pastPodiumsList");
+      const segLinkEl = document.getElementById("segmentLeaderboardLink");
+      if (!listEl) return;
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=podiums`);
+        if (!res.ok) throw new Error("Failed to fetch podiums");
+        const data = await res.json();
+
+        // Optionally update the current segment button if provided by the Sheet
+        if (data && data.currentSegment && segLinkEl) {
+          if (data.currentSegment.url) segLinkEl.href = data.currentSegment.url;
+          if (data.currentSegment.name) {
+            segLinkEl.textContent = `This Month's Segment: ${data.currentSegment.name} →`;
+          }
+        }
+
+        const podiums = Array.isArray(data) ? data : (data.podiums || []);
+        if (!podiums.length) {
+          listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">No past podiums posted yet — check back after this month&rsquo;s segment wraps up!</p>`;
+          return;
+        }
+
+        listEl.innerHTML = podiums.map(month => {
+          const rows = (month.results || []).map((r, idx) => `
+            <li>
+              <span><span class="podium-rank">#${r.rank || idx + 1}</span>${r.name || "Rider"}</span>
+              <span class="podium-time">${r.time || ""}</span>
+            </li>
+          `).join("");
+          const segHtml = month.segmentUrl
+            ? `<a href="${month.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${month.segmentName || "Segment"}</a>`
+            : `<span class="podium-month-seg">${month.segmentName || ""}</span>`;
+          return `
+            <div class="podium-month-box">
+              <div class="podium-month-head">
+                <span>${month.month || "Month"}</span>
+                ${segHtml}
+              </div>
+              <ul class="podium-rows">${rows}</ul>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--ink-muted); padding:0.25rem;">Could not load past podiums right now. Check the <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Strava club</a> for full leaderboards.</p>`;
+      }
+    })();
 
     // Email Flyer Signup
     (function initFlyerEmailSignup() {

@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10141E" id="metaThemeColor" />
   <title>Dusty Berms Bicycle Club</title>
   <meta name="description" content="Dusty Berms Bicycle Club is a free, Utah-based social enduro MTB club built around good rides and good people." />
   <meta property="og:type" content="website" />
@@ -22,16 +23,18 @@
   <script>
     // Set initial theme before first paint (6 AM–7 PM = Day/Sage, 7 PM–6 AM = Night/Midnight)
     (function () {
+      var theme = null;
       try {
         var saved = sessionStorage.getItem("dbbc_theme_override");
-        if (saved === "day" || saved === "night") {
-          document.documentElement.setAttribute("data-theme", saved);
-          return;
-        }
+        if (saved === "day" || saved === "night") theme = saved;
       } catch (e) {}
-      var hr = new Date().getHours();
-      var autoTheme = (hr >= 6 && hr < 19) ? "day" : "night";
-      document.documentElement.setAttribute("data-theme", autoTheme);
+      if (!theme) {
+        var hr = new Date().getHours();
+        theme = (hr >= 6 && hr < 19) ? "day" : "night";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", theme === "day" ? "#FFFFFF" : "#10141E");
     })();
   </script>
   <style>
@@ -40,7 +43,8 @@
        ========================================================================= */
     :root {
       --bg-page: #10141E;
-      --bg-header: rgba(16, 20, 30, 0.92);
+      --bg-header: rgba(16, 20, 30, 0.96);
+      --bg-header-solid: #10141E;
       --bg-hero: linear-gradient(180deg, #131926 0%, #10141E 100%);
       --bg-surface: #1A1E26;
       --bg-surface-elevated: #212733;
@@ -85,7 +89,8 @@
        ========================================================================= */
     html[data-theme="day"] {
       --bg-page: #8FA391;
-      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-header: rgba(255, 255, 255, 0.97);
+      --bg-header-solid: #FFFFFF;
       --bg-hero: linear-gradient(180deg, #97AB99 0%, #8FA391 100%);
       --bg-surface: #FFFFFF;
       --bg-surface-elevated: #E6ECE6;
@@ -185,9 +190,23 @@
       position: sticky;
       top: 0;
       z-index: 50;
+      padding-top: env(safe-area-inset-top, 0px);
       background-color: var(--bg-header);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border-bottom: var(--border-main);
+    }
+
+    /* Solid shield above sticky header so scrolled content never peeks around iOS notch / Dynamic Island */
+    header::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background-color: var(--bg-header-solid);
+      pointer-events: none;
     }
 
     .nav-wrap {
@@ -1737,6 +1756,7 @@
     // Auto Day/Night Theme + Optional Small Top Switch
     (function initThemeSwitch() {
       const btn = document.getElementById("themeToggleBtn");
+      const metaTheme = document.getElementById("metaThemeColor");
       if (!btn) return;
 
       function syncSwitchState() {
@@ -1744,6 +1764,7 @@
         const isNight = current === "night";
         btn.setAttribute("aria-checked", String(isNight));
         btn.title = isNight ? "Switch to Daytime Sage theme" : "Switch to Midnight Desert theme";
+        if (metaTheme) metaTheme.setAttribute("content", isNight ? "#10141E" : "#FFFFFF");
       }
 
       btn.addEventListener("click", () => {

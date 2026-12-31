@@ -127,14 +127,6 @@
     html[data-theme="day"] .night-ornament { display: none; }
     html[data-theme="day"] .sponsor-logo-link { background-color: #FFFFFF; border: 2px solid #111311; }
     html[data-theme="day"] .podium-rows li { border-color: rgba(17, 19, 17, 0.2); }
-    html[data-theme="day"] .signoff-coyote {
-      border-radius: 10px;
-      border: 2px solid #111311;
-      box-shadow: 4px 4px 0px #111311;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    html[data-theme="day"] .signoff-caption { color: #111311; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
@@ -664,52 +656,13 @@
     .lightbox-next { right: -18px; }
 
     /* =========================================================================
-       SIGNOFF BANNER & FOOTER
+       FOOTER
        ========================================================================= */
-    .signoff-banner {
-      position: relative;
-      background: var(--bg-signoff);
-      border-top: var(--border-main);
-      border-bottom: var(--border-main);
-      padding: 3rem 1.25rem;
-      overflow: hidden;
-    }
-    .signoff-inner {
-      position: relative;
-      z-index: 2;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 1.15rem;
-    }
-    /* Seamless borderless container so dark-navy artwork blends into the banner */
-    .signoff-print-patch {
-      max-width: 380px;
-      width: 100%;
-    }
-    .signoff-coyote {
-      width: 100%;
-      height: auto;
-      display: block;
-      -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
-      mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
-    }
-    .signoff-caption {
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--highlight);
-    }
-
     footer {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 1.5rem 1.25rem;
+      border-top: var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -739,7 +692,6 @@
       .lightbox-next { right: 8px; }
       .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
       .photo-card { border-radius: 7px; box-shadow: 2px 2px 0px var(--void-ink); }
-      .signoff-print-patch { max-width: 290px; }
       footer { justify-content: center; text-align: center; }
     }
   </style>
@@ -1182,21 +1134,6 @@
     </div>
   </div>
 
-  <div class="signoff-banner">
-    <div class="signoff-inner">
-      <div class="signoff-print-patch">
-        <img
-          src="images/dusty-berms-coyote-print-ready.png"
-          alt="Dusty Berms Bicycle Club — Utah Est. 2026"
-          class="signoff-coyote"
-          loading="lazy"
-          onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/dusty-berms-coyote-print-ready.png';}else{this.parentElement.style.display='none';}"
-        />
-      </div>
-      <div class="signoff-caption">&#10022; Utah &bull; Est. 2026 &bull; See You On The Trail &#10022;</div>
-    </div>
-  </div>
-
   <footer>
     <div class="footer-left">
       <img
@@ -1207,7 +1144,6 @@
       />
       <span>&copy; 2026 Dusty Berms Bicycle Club</span>
     </div>
-    <span>Free to Join &bull; Not-For-Profit &bull; Utah MTB</span>
   </footer>
 
   <script>

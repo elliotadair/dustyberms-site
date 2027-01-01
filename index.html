@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10141E" id="metaThemeColor" />
   <title>Dusty Berms Bicycle Club</title>
   <meta name="description" content="Dusty Berms Bicycle Club is a free, Utah-based social enduro MTB club built around good rides and good people." />
@@ -140,7 +140,7 @@
     html[data-theme="day"] .podium-rows li { border-color: rgba(17, 19, 17, 0.2); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html { scroll-behavior: smooth; overflow-x: clip; background-color: var(--bg-header-solid); }
 
     /* Custom Knobby Tire Scrollbar */
     ::-webkit-scrollbar { width: 14px; }
@@ -187,26 +187,29 @@
        HEADER & NAVIGATION
        ========================================================================= */
     header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 50;
-      padding-top: env(safe-area-inset-top, 0px);
-      background-color: var(--bg-header);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background-color: var(--bg-header-solid);
       border-bottom: var(--border-main);
     }
 
-    /* Solid shield above sticky header so scrolled content never peeks around iOS notch / Dynamic Island */
+    /* Solid shield above fixed header so scrolled content never peeks during iOS overscroll */
     header::before {
       content: "";
       position: absolute;
       bottom: 100%;
       left: 0;
       right: 0;
-      height: 160px;
+      height: 200px;
       background-color: var(--bg-header-solid);
       pointer-events: none;
+    }
+
+    main {
+      padding-top: var(--header-h, 72px);
     }
 
     .nav-wrap {
@@ -444,7 +447,7 @@
     section {
       max-width: var(--max-w); margin: 0 auto; padding: 3.75rem 1.25rem;
       border-bottom: var(--border-subtle);
-      scroll-margin-top: 84px;
+      scroll-margin-top: calc(var(--header-h, 72px) + 12px);
     }
     .section-header { margin-bottom: 2rem; }
     .section-kicker {
@@ -2183,6 +2186,20 @@
       });
 
       syncSwitchState();
+    })();
+
+    // Keep main content offset locked to the exact fixed header height (handles mobile nav wrapping)
+    (function initFixedHeaderOffset() {
+      const headerEl = document.querySelector("header");
+      if (!headerEl) return;
+      const syncHeaderHeight = () => {
+        document.documentElement.style.setProperty("--header-h", `${headerEl.offsetHeight}px`);
+      };
+      syncHeaderHeight();
+      window.addEventListener("resize", syncHeaderHeight, { passive: true });
+      if (typeof ResizeObserver === "function") {
+        new ResizeObserver(syncHeaderHeight).observe(headerEl);
+      }
     })();
   </script>
 </body>

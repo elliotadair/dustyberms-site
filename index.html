@@ -615,9 +615,10 @@
     .psi-roast { font-size: 0.88rem; color: var(--text-muted); font-style: italic; flex: 1 1 240px; }
 
     /* =========================================================================
-       PODIUMS, PARTNERS, FOUNDER, MERCH, FLYERS, GALLERY
+       PODIUMS, SERIES STANDINGS, PARTNERS, FOUNDER, MERCH, FLYERS, GALLERY
        ========================================================================= */
     .podium-drawer { margin-top: 0.92rem; border-top: var(--border-dashed); padding-top: 0.78rem; }
+    .podium-drawer + .podium-drawer { margin-top: 0.55rem; border-top: none; padding-top: 0; }
     .podium-drawer summary {
       cursor: pointer; list-style: none; display: flex; justify-content: space-between;
       font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
@@ -629,9 +630,12 @@
     .podium-month-head { font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.35rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem; color: var(--text-primary); }
     .podium-month-seg { color: var(--highlight); text-decoration: none; }
     .podium-rows { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
-    .podium-rows li { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 0.24rem 0.48rem; background-color: var(--bg-surface); border-radius: 5px; border: 1px solid rgba(244, 239, 229, 0.14); color: var(--text-primary); }
+    .podium-rows li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.84rem; padding: 0.24rem 0.48rem; background-color: var(--bg-surface); border-radius: 5px; border: 1px solid rgba(244, 239, 229, 0.14); color: var(--text-primary); }
     .podium-rank { font-family: var(--font-display); font-weight: 800; font-size: 0.76rem; color: var(--highlight); margin-right: 0.4rem; }
-    .podium-time { font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; color: var(--text-muted); }
+    .podium-time { font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+    .series-meta-note { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.45rem; line-height: 1.4; }
+    .series-pts-badge { font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; color: var(--highlight); white-space: nowrap; }
+    .series-rounds-sub { font-size: 0.74rem; color: var(--text-muted); margin-left: 0.35rem; font-weight: 500; }
 
     .sponsor-logo-link { display: inline-flex; background-color: #F4EFE5; border: var(--border-accent-btn); border-radius: 8px; padding: 0.55rem 0.85rem; text-decoration: none; }
     .sponsor-logo-img { height: 44px; width: auto; max-width: 100%; object-fit: contain; display: block; }
@@ -901,6 +905,15 @@
           <p><strong>Where:</strong> Featured Eagle Mountain Trail Segment<br /><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month, plus one monthly group ride will hit that segment together.</p>
           <p style="margin-top:0.65rem;">To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.</p>
           <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="card-cta-btn" id="segmentLeaderboardLink">This Month&rsquo;s Segment: Captain Ahab -&gt; Brass Monkey Short &rarr;</a>
+          <details class="podium-drawer" id="seriesStandingsDrawer">
+            <summary>
+              <span id="seriesStandingsTitle">Season Standings</span>
+              <span>&#9662;</span>
+            </summary>
+            <div class="podium-list" id="seriesStandingsList">
+              <p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Loading season standings...</p>
+            </div>
+          </details>
           <details class="podium-drawer">
             <summary>
               <span>Past Monthly Podiums</span>
@@ -1260,6 +1273,8 @@
     (async function loadPastPodiums() {
       const listEl = document.getElementById("pastPodiumsList");
       const segLink = document.getElementById("segmentLeaderboardLink");
+      const seriesListEl = document.getElementById("seriesStandingsList");
+      const seriesTitleEl = document.getElementById("seriesStandingsTitle");
       if (!listEl) return;
 
       try {
@@ -1272,13 +1287,40 @@
           if (data.currentSegment.url) segLink.href = data.currentSegment.url;
         }
 
+        const rankLabel = r => (r === 1 ? "1st" : r === 2 ? "2nd" : r === 3 ? "3rd" : `${r}th`);
+
+        // Render Yearly Series Standings
+        if (seriesListEl) {
+          const standings = Array.isArray(data.seriesStandings) ? data.seriesStandings : [];
+          if (data.seriesYear && seriesTitleEl) {
+            seriesTitleEl.textContent = `${data.seriesYear} Season Standings`;
+          }
+          if (!standings.length) {
+            seriesListEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Season standings will appear once results are posted.</p>`;
+          } else {
+            const roundsText = data.seriesRounds ? `${data.seriesRounds} round${data.seriesRounds === 1 ? "" : "s"} scored &bull; ` : "";
+            const rowsHtml = standings.map(s => `
+              <li>
+                <span><span class="podium-rank">${rankLabel(s.rank)}</span>${s.name}<span class="series-rounds-sub">(${s.rounds} mo)</span></span>
+                <span class="series-pts-badge">${s.points} pts</span>
+              </li>
+            `).join("");
+            seriesListEl.innerHTML = `
+              <div class="podium-month-box">
+                <div class="series-meta-note">${roundsText}1st: 15 &bull; 2nd: 12 &bull; 3rd: 10 &bull; 4th: 8 &bull; 5th: 7 &bull; Finish: 5 (Best 9 count)</div>
+                <ul class="podium-rows">${rowsHtml}</ul>
+              </div>
+            `;
+          }
+        }
+
+        // Render Past Monthly Podiums
         const podiums = Array.isArray(data.podiums) ? data.podiums : [];
         if (!podiums.length) {
           listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">No past podiums posted yet.</p>`;
           return;
         }
 
-        const rankLabel = r => (r === 1 ? "1st" : r === 2 ? "2nd" : r === 3 ? "3rd" : `${r}th`);
         listEl.innerHTML = podiums.map(p => {
           const segHtml = p.segmentUrl
             ? `<a href="${p.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${p.segmentName || ""}</a>`
@@ -1301,6 +1343,9 @@
         }).join("");
       } catch (err) {
         listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Could not load podiums right now.</p>`;
+        if (seriesListEl) {
+          seriesListEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Could not load standings right now.</p>`;
+        }
       }
     })();
 

@@ -920,9 +920,9 @@
       </a>
       <nav aria-label="Primary Navigation">
         <a href="#rides">Rides<span class="nav-hide-mobile"> &amp; Events</span></a>
-        <a href="#trail-recs">Trail Recs</a>
-        <a href="#community">Partners</a>
+        <a href="#segment-series">Segment Series</a>
         <a href="#extras">Extras</a>
+        <a href="#community">Partners</a>
         <a href="#who-we-are">Who We Are</a>
         <a href="#gallery">Trail Pics</a>
         <button
@@ -1263,10 +1263,24 @@
       </div>
     </section>
 
-    <section id="trail-recs">
+    <section id="extras">
       <div class="section-header">
-        <h2>Trail Recs</h2>
+        <h2>Extras</h2>
+        <p class="section-sub">Grab a club tee, browse local trail recs, check the live Eagle Mountain dirt report, or dial in your starting tire pressure.</p>
       </div>
+
+      <article class="card merch-card-split">
+        <div class="merch-photo-grid" id="merchPhotoGrid">
+          <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="images/merch-shirt-1.jpeg" data-raw-path="images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
+          <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="images/merch-shirt-2.jpeg" data-raw-path="images/merch-shirt-2.jpeg" alt="DBBC Tee 2" loading="lazy" /></div>
+        </div>
+        <div class="merch-details">
+          <span class="badge">Club Merch &bull; $20</span>
+          <h3>DBBC &times; Utah Mountain Biking Tee</h3>
+          <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club activities, trailhead snacks, and charity enduros. Pick one up at the next ride!</p>
+          <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed &bull; Tap Photos to Zoom</div>
+        </div>
+      </article>
 
       <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Trails He's Ridden and Recommends">
         <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="true" aria-controls="trailZoneBody">
@@ -1285,6 +1299,57 @@
             <button type="button" class="season-btn" data-region="other">Other Areas</button>
           </div>
           <div class="zone-grid" id="zoneGrid"></div>
+        </div>
+      </div>
+
+      <div class="dirt-widget" id="dirtWidget">
+        <div class="dirt-widget-top">
+          <span class="dirt-widget-label"><span class="night-ornament">&#10022; </span>Live Eagle Mountain Dirt Report</span>
+          <span class="dirt-status-pill" id="dirtBadge">Checking Sky...</span>
+        </div>
+        <div class="dirt-verdict" id="dirtVerdict">Sniffing the dirt out at Eagle Mountain...</div>
+        <div class="dirt-sub" id="dirtSub">Pulling live weather, snow depth, and 48-hour precip from Open-Meteo.</div>
+        <div class="dirt-stats">
+          <div class="dirt-stat-box"><span>Temp</span><strong id="dirtTemp">--</strong></div>
+          <div class="dirt-stat-box"><span>Wind</span><strong id="dirtWind">--</strong></div>
+          <div class="dirt-stat-box"><span>Humidity</span><strong id="dirtHum">--</strong></div>
+          <div class="dirt-stat-box"><span>48h Precip</span><strong id="dirtPrecip">--</strong></div>
+        </div>
+      </div>
+
+      <div class="survival-card-wrap" id="psiWidget" aria-label="Tire Pressure Calculator">
+        <button type="button" class="survival-toggle" id="psiToggle" aria-expanded="false" aria-controls="psiBody">
+          <span class="survival-badge">PSI</span>
+          <span class="survival-title">Tire Pressure Calculator</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="psiBody" hidden>
+          <div class="psi-controls">
+            <div class="psi-field">
+              <label for="psiWeight">Rider Weight (lbs)</label>
+              <input type="number" id="psiWeight" min="90" max="320" value="185" />
+            </div>
+            <div class="psi-field">
+              <label for="psiCasing">Tire Casing</label>
+              <select id="psiCasing">
+                <option value="exo">EXO / Trail</option>
+                <option value="dd" selected>DoubleDown / Enduro</option>
+                <option value="dh">DH / Heavy</option>
+              </select>
+            </div>
+            <div class="psi-field">
+              <label for="psiTrail">Trail Zone</label>
+              <select id="psiTrail">
+                <option value="eamo">EaMo Moondust</option>
+                <option value="af">AF Canyon Rock</option>
+                <option value="cc">Corner Canyon Flow</option>
+              </select>
+            </div>
+          </div>
+          <div class="psi-output">
+            <div class="psi-numbers">F: <span id="psiFront">24-26</span> PSI &middot; R: <span id="psiRear">27-29</span> PSI</div>
+            <div class="psi-roast" id="psiRoast">Good starting range. Adjust up for heavy rocks or rim hits, down for extra grip.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1343,77 +1408,6 @@
           <p>Run a Utah outdoor brand, local business, or community org? We&rsquo;d love to team up on group rides, charity enduros, or trailhead hangs.</p>
           <a href="mailto:elliot@dustyberms.org?subject=Dusty%20Berms%20Club%20Partnership" class="card-cta-btn">Email elliot@dustyberms.org &rarr;</a>
           <div class="vibe-note" style="padding-top:0.85rem;">100% Grassroots &bull; Utah Trail Community</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="extras">
-      <div class="section-header">
-        <h2>Extras</h2>
-        <p class="section-sub">Grab a club tee, check the live Eagle Mountain dirt report, or dial in your starting tire pressure.</p>
-      </div>
-
-      <article class="card merch-card-split">
-        <div class="merch-photo-grid" id="merchPhotoGrid">
-          <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="images/merch-shirt-1.jpeg" data-raw-path="images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
-          <div class="merch-photo-wrap" id="merchPhotoWrap2"><img id="merchPhotoImg2" src="images/merch-shirt-2.jpeg" data-raw-path="images/merch-shirt-2.jpeg" alt="DBBC Tee 2" loading="lazy" /></div>
-        </div>
-        <div class="merch-details">
-          <span class="badge">Club Merch &bull; $20</span>
-          <h3>DBBC &times; Utah Mountain Biking Tee</h3>
-          <p><strong>Hand bleach-dyed</strong> cotton tees. <strong>100% of profits</strong> fund club activities, trailhead snacks, and charity enduros. Pick one up at the next ride!</p>
-          <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed &bull; Tap Photos to Zoom</div>
-        </div>
-      </article>
-
-      <div class="dirt-widget" id="dirtWidget">
-        <div class="dirt-widget-top">
-          <span class="dirt-widget-label"><span class="night-ornament">&#10022; </span>Live Eagle Mountain Dirt Report</span>
-          <span class="dirt-status-pill" id="dirtBadge">Checking Sky...</span>
-        </div>
-        <div class="dirt-verdict" id="dirtVerdict">Sniffing the dirt out at Eagle Mountain...</div>
-        <div class="dirt-sub" id="dirtSub">Pulling live weather, snow depth, and 48-hour precip from Open-Meteo.</div>
-        <div class="dirt-stats">
-          <div class="dirt-stat-box"><span>Temp</span><strong id="dirtTemp">--</strong></div>
-          <div class="dirt-stat-box"><span>Wind</span><strong id="dirtWind">--</strong></div>
-          <div class="dirt-stat-box"><span>Humidity</span><strong id="dirtHum">--</strong></div>
-          <div class="dirt-stat-box"><span>48h Precip</span><strong id="dirtPrecip">--</strong></div>
-        </div>
-      </div>
-
-      <div class="survival-card-wrap" id="psiWidget" aria-label="Tire Pressure Calculator">
-        <button type="button" class="survival-toggle" id="psiToggle" aria-expanded="false" aria-controls="psiBody">
-          <span class="survival-badge">PSI</span>
-          <span class="survival-title">Tire Pressure Calculator</span>
-          <span class="survival-chevron" aria-hidden="true">+</span>
-        </button>
-        <div class="survival-body" id="psiBody" hidden>
-          <div class="psi-controls">
-            <div class="psi-field">
-              <label for="psiWeight">Rider Weight (lbs)</label>
-              <input type="number" id="psiWeight" min="90" max="320" value="185" />
-            </div>
-            <div class="psi-field">
-              <label for="psiCasing">Tire Casing</label>
-              <select id="psiCasing">
-                <option value="exo">EXO / Trail</option>
-                <option value="dd" selected>DoubleDown / Enduro</option>
-                <option value="dh">DH / Heavy</option>
-              </select>
-            </div>
-            <div class="psi-field">
-              <label for="psiTrail">Trail Zone</label>
-              <select id="psiTrail">
-                <option value="eamo">EaMo Moondust</option>
-                <option value="af">AF Canyon Rock</option>
-                <option value="cc">Corner Canyon Flow</option>
-              </select>
-            </div>
-          </div>
-          <div class="psi-output">
-            <div class="psi-numbers">F: <span id="psiFront">24-26</span> PSI &middot; R: <span id="psiRear">27-29</span> PSI</div>
-            <div class="psi-roast" id="psiRoast">Good starting range. Adjust up for heavy rocks or rim hits, down for extra grip.</div>
-          </div>
         </div>
       </div>
     </section>

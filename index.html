@@ -618,7 +618,8 @@
        PODIUMS, SERIES STANDINGS, PARTNERS, FOUNDER, MERCH, FLYERS, GALLERY
        ========================================================================= */
     .podium-drawer { margin-top: 0.92rem; border-top: var(--border-dashed); padding-top: 0.78rem; }
-    .podium-drawer + .podium-drawer { margin-top: 0.55rem; border-top: none; padding-top: 0; }
+    .podium-drawer + .podium-drawer,
+    .full-results-jump + .podium-drawer { margin-top: 0.55rem; border-top: none; padding-top: 0; }
     .podium-drawer summary {
       cursor: pointer; list-style: none; display: flex; justify-content: space-between;
       font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
@@ -636,6 +637,53 @@
     .series-meta-note { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.45rem; line-height: 1.4; }
     .series-pts-badge { font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; color: var(--highlight); white-space: nowrap; }
     .series-rounds-sub { font-size: 0.74rem; color: var(--text-muted); margin-left: 0.35rem; font-weight: 500; }
+    .full-results-jump {
+      display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.65rem;
+      font-family: var(--font-display); font-size: 0.76rem; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
+      color: var(--highlight); align-self: flex-start;
+    }
+    .full-results-jump:hover { text-decoration: underline; }
+
+    /* Bottom-of-Page Expandable Full Segment Results Archive */
+    .results-archive-section { max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem 3rem; }
+    .results-archive-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .results-month-card {
+      background-color: var(--bg-inset); border: var(--border-subtle);
+      border-radius: 8px; padding: 0.85rem 1rem;
+    }
+    .results-month-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem;
+      padding-bottom: 0.45rem; border-bottom: var(--border-dashed);
+    }
+    .results-month-title {
+      font-family: var(--font-display); font-size: 0.95rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-primary);
+    }
+    .results-month-meta {
+      display: inline-flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+      font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+    }
+    .results-table-wrap { overflow-x: auto; }
+    .results-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .results-table th {
+      text-align: left; font-family: var(--font-display); font-size: 0.72rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text-muted); padding: 0.35rem 0.5rem;
+      border-bottom: var(--border-subtle);
+    }
+    .results-table td {
+      padding: 0.42rem 0.5rem; color: var(--text-primary);
+      border-bottom: 1px solid rgba(244, 239, 229, 0.1);
+    }
+    html[data-theme="day"] .results-table td { border-bottom-color: rgba(17, 19, 17, 0.14); }
+    .results-table tr:last-child td { border-bottom: none; }
+    .results-table tr.top-five td:first-child { color: var(--highlight); }
+    .results-col-rank { font-family: var(--font-display); font-weight: 800; width: 56px; white-space: nowrap; }
+    .results-col-time { font-family: var(--font-display); font-weight: 700; color: var(--text-muted); text-align: right; white-space: nowrap; }
+    .results-col-pts { font-family: var(--font-display); font-weight: 800; color: var(--highlight); text-align: right; white-space: nowrap; width: 76px; }
+    .results-table th.results-col-time, .results-table th.results-col-pts { text-align: right; }
 
     .sponsor-logo-link { display: inline-flex; background-color: #F4EFE5; border: var(--border-accent-btn); border-radius: 8px; padding: 0.55rem 0.85rem; text-decoration: none; }
     .sponsor-logo-img { height: 44px; width: auto; max-width: 100%; object-fit: contain; display: block; }
@@ -914,6 +962,7 @@
               <p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Loading season standings...</p>
             </div>
           </details>
+          <a href="#segment-results-archive" class="full-results-jump" id="fullResultsJumpLink">Full Monthly Results &amp; Points &darr;</a>
           <details class="podium-drawer">
             <summary>
               <span>Past Monthly Podiums</span>
@@ -1184,6 +1233,25 @@
         <button type="button" class="btn btn-secondary" id="toggleAllGalleryBtn">View All Photos</button>
       </div>
     </section>
+
+    <div class="results-archive-section" id="segment-results-archive">
+      <div class="survival-card-wrap" aria-label="Full Monthly Segment Results and Points">
+        <button type="button" class="survival-toggle" id="fullResultsToggle" aria-expanded="false" aria-controls="fullResultsBody">
+          <span class="survival-badge">RESULTS</span>
+          <span class="survival-title">Full Monthly Segment Results &amp; Points</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="fullResultsBody" hidden>
+          <p class="survival-intro">
+            Every logged EaMo monthly segment effort and points awarded toward the yearly series (1st: 15, 2nd: 12, 3rd: 10, 4th: 8, 5th: 7, Finish: 5 &mdash; Best 9 rounds count).
+          </p>
+          <div class="season-toggle" id="fullResultsMonthTabs" role="tablist" aria-label="Filter Segment Results by Month"></div>
+          <div class="results-archive-grid" id="fullResultsArchiveList">
+            <p style="font-size:0.86rem; color:var(--text-muted);">Loading monthly segment results...</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -1223,50 +1291,17 @@
     initCollapsible("survivalToggle", "survivalBody");
     initCollapsible("trailZoneToggle", "trailZoneBody");
     initCollapsible("psiToggle", "psiBody");
+    initCollapsible("fullResultsToggle", "fullResultsBody");
 
-    (function setInitialTrailRecsState() {
-      const btn = document.getElementById("trailZoneToggle");
-      const body = document.getElementById("trailZoneBody");
-      if (!btn || !body) return;
-      const isMobile = window.innerWidth <= 640;
-      btn.setAttribute("aria-expanded", String(!isMobile));
-      body.hidden = isMobile;
-    })();
-
-    (function initFlyerEmailSignup() {
-      const form = document.getElementById("flyerEmailForm");
-      const input = document.getElementById("flyerEmailInput");
-      const btn = document.getElementById("flyerEmailBtn");
-      const statusEl = document.getElementById("flyerEmailStatus");
-      if (!form || !input || !btn || !statusEl) return;
-
-      form.addEventListener("submit", async e => {
-        e.preventDefault();
-        const email = (input.value || "").trim().toLowerCase();
-        if (!email) return;
-
-        btn.disabled = true;
-        btn.textContent = "Saving...";
-        statusEl.className = "email-signup-status";
-        statusEl.textContent = "";
-
-        try {
-          await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ email })
-          });
-          input.value = "";
-          statusEl.className = "email-signup-status success";
-          statusEl.textContent = "You're on the list! Watch your inbox for the next ride flyer.";
-        } catch (err) {
-          statusEl.className = "email-signup-status error";
-          statusEl.textContent = "Something went wrong — email elliot@dustyberms.org!";
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Get Flyers";
-        }
+    // Auto-expand the bottom Full Results archive when jumped to from the Race card
+    (function initFullResultsJump() {
+      const jumpLink = document.getElementById("fullResultsJumpLink");
+      const toggleBtn = document.getElementById("fullResultsToggle");
+      const bodyEl = document.getElementById("fullResultsBody");
+      if (!jumpLink || !toggleBtn || !bodyEl) return;
+      jumpLink.addEventListener("click", () => {
+        toggleBtn.setAttribute("aria-expanded", "true");
+        bodyEl.hidden = false;
       });
     })();
 
@@ -1275,6 +1310,8 @@
       const segLink = document.getElementById("segmentLeaderboardLink");
       const seriesListEl = document.getElementById("seriesStandingsList");
       const seriesTitleEl = document.getElementById("seriesStandingsTitle");
+      const fullArchiveListEl = document.getElementById("fullResultsArchiveList");
+      const fullArchiveTabsEl = document.getElementById("fullResultsMonthTabs");
       if (!listEl) return;
 
       try {
@@ -1341,10 +1378,98 @@
             </div>
           `;
         }).join("");
+
+        // Render Bottom-of-Page Expandable Full Monthly Segment Results & Points
+        if (fullArchiveListEl && fullArchiveTabsEl) {
+          const monthlyResults = Array.isArray(data.monthlyResults) && data.monthlyResults.length
+            ? data.monthlyResults
+            : podiums.map(p => ({
+                month: p.month,
+                segmentName: p.segmentName,
+                segmentUrl: p.segmentUrl,
+                results: (p.results || []).map(r => ({
+                  rank: r.rank,
+                  name: r.name,
+                  time: r.time,
+                  points: r.points || (r.rank === 1 ? 15 : r.rank === 2 ? 12 : r.rank === 3 ? 10 : r.rank === 4 ? 8 : r.rank === 5 ? 7 : 5)
+                }))
+              }));
+
+          if (!monthlyResults.length) {
+            fullArchiveTabsEl.innerHTML = "";
+            fullArchiveListEl.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted);">No monthly segment results posted yet.</p>`;
+          } else {
+            const renderArchive = selectedMonth => {
+              const filtered = selectedMonth === "ALL"
+                ? monthlyResults
+                : monthlyResults.filter(m => m.month === selectedMonth);
+
+              fullArchiveListEl.innerHTML = filtered.map(m => {
+                const segHtml = m.segmentUrl
+                  ? `<a href="${m.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${m.segmentName || "View Segment"} &rarr;</a>`
+                  : `<span class="podium-month-seg">${m.segmentName || ""}</span>`;
+                const riders = Array.isArray(m.results) ? m.results : [];
+                const rowsHtml = riders.map(row => `
+                  <tr class="${row.rank <= 5 ? "top-five" : ""}">
+                    <td class="results-col-rank">${rankLabel(row.rank)}</td>
+                    <td>${row.name}</td>
+                    <td class="results-col-time">${row.time || "--"}</td>
+                    <td class="results-col-pts">+${row.points} pts</td>
+                  </tr>
+                `).join("");
+                return `
+                  <div class="results-month-card">
+                    <div class="results-month-header">
+                      <span class="results-month-title">${m.month || ""}</span>
+                      <span class="results-month-meta">
+                        <span>${riders.length} rider${riders.length === 1 ? "" : "s"}</span>
+                        ${segHtml}
+                      </span>
+                    </div>
+                    <div class="results-table-wrap">
+                      <table class="results-table">
+                        <thead>
+                          <tr>
+                            <th class="results-col-rank">Rank</th>
+                            <th>Rider</th>
+                            <th class="results-col-time">Time</th>
+                            <th class="results-col-pts">Points</th>
+                          </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                      </table>
+                    </div>
+                  </div>
+                `;
+              }).join("");
+            };
+
+            const tabLabels = ["ALL", ...monthlyResults.map(m => m.month)];
+            fullArchiveTabsEl.innerHTML = tabLabels.map((label, idx) => `
+              <button type="button" class="season-btn${idx === 0 ? " active" : ""}" data-month="${label}">
+                ${label === "ALL" ? "All Months" : label}
+              </button>
+            `).join("");
+
+            const tabBtns = fullArchiveTabsEl.querySelectorAll(".season-btn");
+            tabBtns.forEach(btn => {
+              btn.addEventListener("click", () => {
+                tabBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderArchive(btn.dataset.month);
+              });
+            });
+
+            renderArchive("ALL");
+          }
+        }
       } catch (err) {
         listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Could not load podiums right now.</p>`;
         if (seriesListEl) {
           seriesListEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Could not load standings right now.</p>`;
+        }
+        if (fullArchiveListEl) {
+          fullArchiveListEl.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted);">Could not load full monthly results right now.</p>`;
         }
       }
     })();

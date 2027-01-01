@@ -666,6 +666,71 @@
     .series-rules-list { padding-left: 1.15rem; margin-top: 0.45rem; }
     .series-rules-list li + li { margin-top: 0.35rem; }
 
+    /* Series Sponsor Strip (UMB + Torq MTB) */
+    .series-sponsor-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      margin-top: 0.85rem;
+    }
+    .series-sponsor-label {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--highlight);
+    }
+    .series-sponsor-logos {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .series-sponsor-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.38rem 0.8rem;
+      background-color: #F4EFE5;
+      color: #111311;
+      border: var(--border-accent-btn);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .series-sponsor-chip:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-btn-hover);
+    }
+    .series-sponsor-chip img {
+      height: 28px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+    }
+    .series-sponsor-chip.dark-chip {
+      background-color: #10141E;
+      color: #F4EFE5;
+    }
+    html[data-theme="day"] .series-sponsor-chip {
+      background-color: #FFFFFF;
+      border: 2px solid #111311;
+    }
+    html[data-theme="day"] .series-sponsor-chip.dark-chip {
+      background-color: #111311;
+      color: #FFFFFF;
+    }
+
     /* Expandable Season Standings & Full Segment Results Archive */
     .series-boxes-grid {
       display: grid;
@@ -998,10 +1063,10 @@
           <span class="badge">Year-Long Points Series</span>
           <h3>Monthly EaMo Segment Race</h3>
           <p><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month (plus one group ride together) to earn points toward the year-long <strong>EaMo Segment Series</strong>.</p>
-          <p style="margin-top:0.65rem;">Every finish earns <strong>5 pts</strong>, with Top 5 bonuses up to <strong>15 pts</strong>. Your <strong>Top 9 point months</strong> count toward <strong>Top 3 overall prizes</strong>, plus a separate <strong>Most Results</strong> award. <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Join DBBC on Strava</a> (public rides) to enter.</p>
+          <p style="margin-top:0.65rem;">Every finish earns <strong>5 pts</strong>, with Top 5 bonuses up to <strong>15 pts</strong>. Your <strong>Top 9 point months</strong> count toward <strong>podium &amp; participation prizes</strong> supported by <strong>Utah Mountain Biking</strong> and <strong>Torq MTB</strong>. <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Join DBBC on Strava</a> (public rides) to enter.</p>
           <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="card-cta-btn" id="segmentLeaderboardLink">This Month&rsquo;s Segment: Captain Ahab -&gt; Brass Monkey Short &rarr;</a>
           <a href="#segment-series" class="card-cta-btn" id="fullResultsJumpLink" style="margin-top:0.55rem; background-color:var(--bg-inset); color:var(--text-primary); border:var(--border-main);">Standings, Results &amp; Rules &darr;</a>
-          <div class="vibe-note">Top 9 Point Months &bull; Top 3 Prizes &bull; Most Results Award</div>
+          <div class="vibe-note">Top 9 Point Months &bull; Podium &amp; Participation Prizes</div>
         </article>
       </div>
 
@@ -1099,6 +1164,27 @@
     <section id="segment-series">
       <div class="section-header">
         <h2>EaMo Segment Series</h2>
+        <div class="series-sponsor-bar" aria-label="Series Prize Supporters">
+          <span class="series-sponsor-label">Prizes Supported By</span>
+          <div class="series-sponsor-logos">
+            <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="series-sponsor-chip" aria-label="Utah Mountain Biking">
+              <img
+                src="images/utah_mountain_biking.png"
+                alt="Utah Mountain Biking"
+                onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline';}"
+              />
+              <span style="display:none;">Utah Mountain Biking &rarr;</span>
+            </a>
+            <a href="https://torqmtb.com/" target="_blank" rel="noopener" class="series-sponsor-chip dark-chip" aria-label="Torq MTB">
+              <img
+                src="images/torq_mtb.png"
+                alt="Torq MTB"
+                onerror="const fb=['https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/torq_mtb.png','images/torq-mtb.png','https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/torq-mtb.png','images/torq.png','https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/torq.png'];const i=parseInt(this.dataset.fb||'0',10);if(i<fb.length){this.dataset.fb=String(i+1);this.src=fb[i];}else{this.style.display='none';this.nextElementSibling.style.display='inline';}"
+              />
+              <span style="display:none;">Torq MTB &rarr;</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <div class="series-boxes-grid">
@@ -1161,9 +1247,10 @@
           </button>
           <div class="survival-body collapsible-card-body" id="awardsRulesBody" hidden>
             <p><strong>End-of-Year Prizes &amp; Awards:</strong></p>
+            <p style="margin-top:0.35rem;">Podium and participation prizes are supported by <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="ink-link">Utah Mountain Biking</a> and <a href="https://torqmtb.com/" target="_blank" rel="noopener" class="ink-link">Torq MTB</a>.</p>
             <ul class="series-rules-list">
-              <li><strong>Top 3 Overall Finishers:</strong> Prizes awarded at the end of the year based on your Top 9 point months.</li>
-              <li><strong>Most Results Award:</strong> A separate award goes to the rider with the most total monthly segment completions across the full year.</li>
+              <li><strong>Top 3 Overall Finishers:</strong> Podium prizes awarded at the end of the year based on your Top 9 point months.</li>
+              <li><strong>Most Results Award &amp; Participation Prizes:</strong> A separate award goes to the rider with the most total monthly segment completions across the full year, plus participation prizes for riders logging laps.</li>
             </ul>
             <p style="margin-top:0.8rem;"><strong>How to Enter:</strong></p>
             <ul class="series-rules-list">
@@ -1218,11 +1305,30 @@
             />
             <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
           </a>
-          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
+          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info, an awesome local bike shop in Lehi, UT, and a prize supporter for the <strong>EaMo Segment Series</strong>.</p>
           <div class="partner-contact-box">
             <div><strong>Address:</strong> <a href="https://www.google.com/maps/search/?api=1&query=169+W+Main+St+Lehi+UT+84043" target="_blank" rel="noopener" class="ink-link">169 W Main St, Lehi, UT 84043</a></div>
             <div><strong>Phone:</strong> <a href="tel:+18016532689" class="ink-link">(801) 653-2689</a></div>
             <div><strong>Website:</strong> <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="ink-link">utahmountainbiking.com</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Torq MTB</h3>
+          <a href="https://torqmtb.com/" target="_blank" rel="noopener" class="sponsor-logo-link" style="align-self:flex-start; margin:0.25rem 0 0.85rem; background-color:#10141E;">
+            <img
+              src="images/torq_mtb.png"
+              alt="Torq MTB"
+              class="sponsor-logo-img"
+              onerror="const fb=['https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/torq_mtb.png','images/torq-mtb.png','https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/torq-mtb.png','images/torq.png','https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/torq.png'];const i=parseInt(this.dataset.fb||'0',10);if(i<fb.length){this.dataset.fb=String(i+1);this.src=fb[i];}else{this.style.display='none';document.getElementById('torqFallback').style.display='inline-block';}"
+            />
+            <span id="torqFallback" class="sponsor-name-fallback" style="color:#F4EFE5;">Torq MTB &rarr;</span>
+          </a>
+          <p>Rider-owned, veteran-owned Utah mountain bike apparel brand based in Bountiful, UT—supporting the <strong>EaMo Segment Series</strong> with podium and participation prizes.</p>
+          <div class="partner-contact-box">
+            <div><strong>Based In:</strong> Bountiful, Utah</div>
+            <div><strong>Instagram:</strong> <a href="https://www.instagram.com/torqmtb/" target="_blank" rel="noopener" class="ink-link">@torqmtb</a></div>
+            <div><strong>Website:</strong> <a href="https://torqmtb.com/" target="_blank" rel="noopener" class="ink-link">torqmtb.com</a></div>
           </div>
         </article>
       </div>

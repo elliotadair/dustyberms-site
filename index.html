@@ -671,6 +671,18 @@
       align-items: start;
       margin-bottom: 1.35rem;
     }
+    .rides-collapsible-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+      margin-top: 1.35rem;
+    }
+    .rides-collapsible-grid .survival-card-wrap { margin-top: 0; }
+    .rides-collapsible-grid .survival-body p { color: var(--text-muted); font-size: 0.95rem; }
+    .rides-collapsible-grid .survival-body strong { color: var(--text-primary); }
+    .collapsible-card-body p, .collapsible-card-body li { color: var(--text-muted); font-size: 0.95rem; }
+    .collapsible-card-body strong { color: var(--text-primary); }
     #series-standings-box, #segment-results-archive {
       scroll-margin-top: 84px;
       margin: 0;
@@ -800,7 +812,7 @@
     .footer-logo { height: 30px; width: auto; object-fit: contain; display: block; }
 
     @media (max-width: 820px) {
-      .series-boxes-grid { grid-template-columns: 1fr; }
+      .series-boxes-grid, .rides-collapsible-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -981,49 +993,43 @@
         </article>
 
         <article class="card">
-          <span class="badge">Monthly Async Race</span>
+          <span class="badge">Year-Long Points Series</span>
           <h3>Monthly EaMo Segment Race</h3>
-          <p><strong>Where:</strong> Featured Eagle Mountain Trail Segment<br /><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month, plus one monthly group ride will hit that segment together.</p>
-          <p style="margin-top:0.65rem;">To enter and show up on the leaderboard, <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">join Dusty Berms Bicycle Club on Strava</a> and keep your ride activity public.</p>
+          <p><strong>How It Works:</strong> Ride the featured Eagle Mountain segment anytime during the month (plus one group ride together) to earn points toward the year-long <strong>EaMo Segment Series</strong>.</p>
+          <p style="margin-top:0.65rem;">Every finish earns <strong>5 pts</strong>, with Top 5 bonuses up to <strong>15 pts</strong>. Your <strong>Top 9 point months</strong> count toward <strong>Top 3 overall prizes</strong>, plus a separate <strong>Most Results</strong> award. <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Join DBBC on Strava</a> (public rides) to enter.</p>
           <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="card-cta-btn" id="segmentLeaderboardLink">This Month&rsquo;s Segment: Captain Ahab -&gt; Brass Monkey Short &rarr;</a>
-          <details class="podium-drawer" id="seriesStandingsDrawer">
-            <summary>
-              <span id="seriesStandingsTitle">Season Standings</span>
-              <span>&#9662;</span>
-            </summary>
-            <div class="podium-list" id="seriesStandingsList">
-              <p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Loading season standings...</p>
-            </div>
-          </details>
-          <a href="#segment-series" class="full-results-jump" id="fullResultsJumpLink">Results &amp; Rules &darr;</a>
-          <details class="podium-drawer">
-            <summary>
-              <span>Past Monthly Podiums</span>
-              <span>&#9662;</span>
-            </summary>
-            <div class="podium-list" id="pastPodiumsList">
-              <p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Loading monthly podiums...</p>
-            </div>
-          </details>
-          <div class="vibe-note">Strava Club Members Only &bull; Eagle Mountain</div>
+          <a href="#segment-series" class="card-cta-btn" id="fullResultsJumpLink" style="margin-top:0.55rem; background-color:var(--bg-inset); color:var(--text-primary); border:var(--border-main);">Standings, Results &amp; Rules &darr;</a>
+          <div class="vibe-note">Top 9 Point Months &bull; Top 3 Prizes &bull; Most Results Award</div>
         </article>
+      </div>
 
-        <article class="card">
-          <span class="badge">Special Events</span>
-          <h3>Charity Enduros</h3>
-          <p>A couple of self-paced, multi-stage charity enduros each year (including our annual TurkeyDuro) supporting <strong>local charities and food banks</strong>.</p>
-          <p style="margin-top:0.65rem;">Low-pressure racing, trailhead collection drives, and plenty of hangs after the last stage.</p>
-          <p style="margin-top:0.65rem;">To date, we&rsquo;ve raised <strong>hundreds of dollars</strong> and collected <strong>over a hundred pounds of supplies</strong> for Utah families.</p>
-          <div class="vibe-note">Local Charities &amp; Food Banks</div>
-        </article>
+      <div class="rides-collapsible-grid">
+        <div class="survival-card-wrap" aria-label="Charity Enduros">
+          <button type="button" class="survival-toggle" id="charityEndurosToggle" aria-expanded="false" aria-controls="charityEndurosBody">
+            <span class="survival-badge">SPECIAL EVENTS</span>
+            <span class="survival-title">Charity Enduros</span>
+            <span class="survival-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="survival-body" id="charityEndurosBody" hidden>
+            <p>A couple of self-paced, multi-stage charity enduros each year (including our annual TurkeyDuro) supporting <strong>local charities and food banks</strong>.</p>
+            <p style="margin-top:0.65rem;">Low-pressure racing, trailhead collection drives, and plenty of hangs after the last stage.</p>
+            <p style="margin-top:0.65rem;">To date, we&rsquo;ve raised <strong>hundreds of dollars</strong> and collected <strong>over a hundred pounds of supplies</strong> for Utah families.</p>
+            <div class="vibe-note" style="padding-top:0.85rem;">Local Charities &amp; Food Banks</div>
+          </div>
+        </div>
 
-        <article class="card">
-          <span class="badge">Road Trips</span>
-          <h3>Destination Rides</h3>
-          <p>On-location club road trips to spots like <strong>Moab</strong>, <strong>St. George</strong>, and <strong>Richfield</strong>.</p>
-          <p style="margin-top:0.65rem;">Pack the cooler, carpool down south, and spend a weekend chasing desert tech and red-rock laps with the crew.</p>
-          <div class="vibe-note">Moab &bull; St. George &bull; Richfield</div>
-        </article>
+        <div class="survival-card-wrap" aria-label="Destination Rides">
+          <button type="button" class="survival-toggle" id="destinationRidesToggle" aria-expanded="false" aria-controls="destinationRidesBody">
+            <span class="survival-badge">ROAD TRIPS</span>
+            <span class="survival-title">Destination Rides</span>
+            <span class="survival-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="survival-body" id="destinationRidesBody" hidden>
+            <p>On-location club road trips to spots like <strong>Moab</strong>, <strong>St. George</strong>, and <strong>Richfield</strong>.</p>
+            <p style="margin-top:0.65rem;">Pack the cooler, carpool down south, and spend a weekend chasing desert tech and red-rock laps with the crew.</p>
+            <div class="vibe-note" style="padding-top:0.85rem;">Moab &bull; St. George &bull; Richfield</div>
+          </div>
+        </div>
       </div>
 
       <div class="survival-card-wrap" aria-label="First-Time Rider Survival Card">
@@ -1094,15 +1100,15 @@
       </div>
 
       <div class="series-boxes-grid">
-        <div class="survival-card-wrap" id="series-standings-box" aria-label="Total Year Season Standings">
+        <div class="survival-card-wrap" id="series-standings-box" aria-label="Season Standings">
           <button type="button" class="survival-toggle" id="seriesBoxToggle" aria-expanded="true" aria-controls="seriesBoxBody">
             <span class="survival-badge">STANDINGS</span>
             <span class="survival-title" id="seriesBoxTitle">Season Standings</span>
             <span class="survival-chevron" aria-hidden="true">+</span>
           </button>
           <div class="survival-body" id="seriesBoxBody">
-            <div class="season-toggle" id="seriesYearTabs" role="tablist" aria-label="Filter Season Standings by Year"></div>
-            <div id="seriesBoxList">
+            <div class="season-toggle" id="seriesYearTabs" role="tablist" aria-label="Filter standings by year"></div>
+            <div class="results-archive-grid" id="seriesBoxList">
               <p style="font-size:0.86rem; color:var(--text-muted);">Loading season standings...</p>
             </div>
           </div>
@@ -1115,7 +1121,7 @@
             <span class="survival-chevron" aria-hidden="true">+</span>
           </button>
           <div class="survival-body" id="fullResultsBody">
-            <div class="season-toggle" id="fullResultsMonthTabs" role="tablist" aria-label="Filter Segment Results by Month"></div>
+            <div class="season-toggle" id="fullResultsMonthTabs" role="tablist" aria-label="Filter results by month"></div>
             <div class="results-archive-grid" id="fullResultsArchiveList">
               <p style="font-size:0.86rem; color:var(--text-muted);">Loading monthly segment results...</p>
             </div>
@@ -1123,38 +1129,115 @@
         </div>
       </div>
 
+      <div class="rides-collapsible-grid">
+        <div class="survival-card-wrap" aria-label="How Points Work">
+          <button type="button" class="survival-toggle" id="howPointsToggle" aria-expanded="false" aria-controls="howPointsBody">
+            <span class="survival-badge">SCORING</span>
+            <span class="survival-title">How Points Work</span>
+            <span class="survival-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="survival-body collapsible-card-body" id="howPointsBody" hidden>
+            <p>Log the featured Eagle Mountain segment anytime during the calendar month to earn points toward the overall standings:</p>
+            <div class="points-pill-grid" aria-label="Monthly Points Breakdown">
+              <div class="points-pill"><span>1st Place</span><strong>15 pts</strong></div>
+              <div class="points-pill"><span>2nd Place</span><strong>12 pts</strong></div>
+              <div class="points-pill"><span>3rd Place</span><strong>10 pts</strong></div>
+              <div class="points-pill"><span>4th Place</span><strong>8 pts</strong></div>
+              <div class="points-pill"><span>5th Place</span><strong>7 pts</strong></div>
+              <div class="points-pill"><span>6th+ Finish</span><strong>5 pts</strong></div>
+            </div>
+            <p><strong>Top 9 Point Months Count:</strong> Only your 9 highest-scoring months count toward the overall championship, giving everyone 3 drop months for Utah snow, travel, or life.</p>
+            <div class="vibe-note" style="padding-top:0.85rem;">Fast Laps + Consistency &bull; Top 9 Point Months</div>
+          </div>
+        </div>
+
+        <div class="survival-card-wrap" aria-label="Awards and How to Enter">
+          <button type="button" class="survival-toggle" id="awardsRulesToggle" aria-expanded="false" aria-controls="awardsRulesBody">
+            <span class="survival-badge">PRIZES &amp; RULES</span>
+            <span class="survival-title">Awards &amp; How to Enter</span>
+            <span class="survival-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="survival-body collapsible-card-body" id="awardsRulesBody" hidden>
+            <p><strong>End-of-Year Prizes &amp; Awards:</strong></p>
+            <ul class="series-rules-list">
+              <li><strong>Top 3 Overall Finishers:</strong> Prizes awarded at the end of the year based on your Top 9 point months.</li>
+              <li><strong>Most Results Award:</strong> A separate award goes to the rider with the most total monthly segment completions across the full year.</li>
+            </ul>
+            <p style="margin-top:0.8rem;"><strong>How to Enter:</strong></p>
+            <ul class="series-rules-list">
+              <li>Join the <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Strava Club</a> and keep your ride activity set to <strong>Public</strong>.</li>
+              <li><strong>Unlimited attempts</strong> each month, your fastest clean run counts.</li>
+            </ul>
+            <div class="vibe-note" style="padding-top:0.85rem;">Free to Enter &bull; Standard Bikes Only</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trail-recs">
+      <div class="section-header">
+        <span class="section-kicker"><span class="night-ornament">&#10022; </span>Local Dirt Index</span>
+        <h2>Trail Recs</h2>
+      </div>
+
+      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Trails He's Ridden and Recommends">
+        <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="true" aria-controls="trailZoneBody">
+          <span class="survival-badge">TRAILS</span>
+          <span class="survival-title">Shmelliot&rsquo;s Trails He&rsquo;s Ridden and Recommends</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body" id="trailZoneBody">
+          <div class="season-toggle" role="tablist" aria-label="Utah Trail Regions">
+            <button type="button" class="season-btn active" data-region="favorites">&#9733; Top Favorites in Utah</button>
+            <button type="button" class="season-btn" data-region="eamo">EaMo</button>
+            <button type="button" class="season-btn" data-region="cc">Corner Canyon</button>
+            <button type="button" class="season-btn" data-region="utbench">UT County Bench</button>
+            <button type="button" class="season-btn" data-region="stg">St. George</button>
+            <button type="button" class="season-btn" data-region="moab">Moab</button>
+            <button type="button" class="season-btn" data-region="other">Other Areas</button>
+          </div>
+          <div class="zone-grid" id="zoneGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="section-header">
+        <span class="section-kicker"><span class="night-ornament">&#10022; </span>Trail Community</span>
+        <h2>Club Partners</h2>
+      </div>
       <div class="grid">
         <article class="card">
-          <span class="badge">Points &amp; Scoring</span>
-          <h3>How Points Work</h3>
-          <p>Log the featured Eagle Mountain segment anytime during the calendar month to earn points toward the overall standings:</p>
-          <div class="points-pill-grid" aria-label="Monthly Points Breakdown">
-            <div class="points-pill"><span>1st Place</span><strong>15 pts</strong></div>
-            <div class="points-pill"><span>2nd Place</span><strong>12 pts</strong></div>
-            <div class="points-pill"><span>3rd Place</span><strong>10 pts</strong></div>
-            <div class="points-pill"><span>4th Place</span><strong>8 pts</strong></div>
-            <div class="points-pill"><span>5th Place</span><strong>7 pts</strong></div>
-            <div class="points-pill"><span>6th+ Finish</span><strong>5 pts</strong></div>
+          <h3>Utah Mountain Biking</h3>
+          <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="sponsor-logo-link" style="align-self:flex-start; margin:0.25rem 0 0.85rem;">
+            <img
+              src="images/utah_mountain_biking.png"
+              alt="Utah Mountain Biking"
+              class="sponsor-logo-img"
+              onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png';}else{this.style.display='none';document.getElementById('umbFallback').style.display='inline-block';}"
+            />
+            <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
+          </a>
+          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
+          <div class="partner-contact-box">
+            <div><strong>Address:</strong> <a href="https://www.google.com/maps/search/?api=1&query=169+W+Main+St+Lehi+UT+84043" target="_blank" rel="noopener" class="ink-link">169 W Main St, Lehi, UT 84043</a></div>
+            <div><strong>Phone:</strong> <a href="tel:+18016532689" class="ink-link">(801) 653-2689</a></div>
+            <div><strong>Website:</strong> <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="ink-link">utahmountainbiking.com</a></div>
           </div>
-          <p><strong>Top 9 Point Months Count:</strong> Only your 9 highest-scoring months count toward the overall championship, giving everyone 3 drop months for Utah snow, travel, or life.</p>
-          <div class="vibe-note">Fast Laps + Consistency &bull; Top 9 Point Months</div>
         </article>
+      </div>
 
-        <article class="card">
-          <span class="badge">Prizes &amp; Rules</span>
-          <h3>Awards &amp; How to Enter</h3>
-          <p><strong>End-of-Year Prizes &amp; Awards:</strong></p>
-          <ul class="series-rules-list">
-            <li><strong>Top 3 Overall Finishers:</strong> Prizes awarded at the end of the year based on your Top 9 point months.</li>
-            <li><strong>Most Results Award:</strong> A separate award goes to the rider with the most total monthly segment completions across the full year.</li>
-          </ul>
-          <p style="margin-top:0.8rem;"><strong>How to Enter:</strong></p>
-          <ul class="series-rules-list">
-            <li>Join the <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Strava Club</a> and keep your ride activity set to <strong>Public</strong>.</li>
-            <li><strong>Unlimited attempts</strong> each month, your fastest clean run counts.</li>
-          </ul>
-          <div class="vibe-note">Free to Enter &bull; Standard Bikes Only</div>
-        </article>
+      <div class="survival-card-wrap" aria-label="Partner With DBBC">
+        <button type="button" class="survival-toggle" id="partnerWithDbbcToggle" aria-expanded="false" aria-controls="partnerWithDbbcBody">
+          <span class="survival-badge">PARTNER</span>
+          <span class="survival-title">Partner With DBBC</span>
+          <span class="survival-chevron" aria-hidden="true">+</span>
+        </button>
+        <div class="survival-body collapsible-card-body" id="partnerWithDbbcBody" hidden>
+          <p>Run a Utah outdoor brand, local business, or community org? We&rsquo;d love to team up on group rides, charity enduros, or trailhead hangs.</p>
+          <a href="mailto:elliot@dustyberms.org?subject=Dusty%20Berms%20Club%20Partnership" class="card-cta-btn">Email elliot@dustyberms.org &rarr;</a>
+          <div class="vibe-note" style="padding-top:0.85rem;">100% Grassroots &bull; Utah Trail Community</div>
+        </div>
       </div>
     </section>
 
@@ -1311,10 +1394,61 @@
       });
     }
     initCollapsible("survivalToggle", "survivalBody");
+    initCollapsible("charityEndurosToggle", "charityEndurosBody");
+    initCollapsible("destinationRidesToggle", "destinationRidesBody");
+    initCollapsible("howPointsToggle", "howPointsBody");
+    initCollapsible("awardsRulesToggle", "awardsRulesBody");
+    initCollapsible("partnerWithDbbcToggle", "partnerWithDbbcBody");
     initCollapsible("trailZoneToggle", "trailZoneBody");
     initCollapsible("psiToggle", "psiBody");
     initCollapsible("seriesBoxToggle", "seriesBoxBody");
     initCollapsible("fullResultsToggle", "fullResultsBody");
+
+    (function setInitialTrailRecsState() {
+      const btn = document.getElementById("trailZoneToggle");
+      const body = document.getElementById("trailZoneBody");
+      if (!btn || !body) return;
+      const isMobile = window.innerWidth <= 640;
+      btn.setAttribute("aria-expanded", String(!isMobile));
+      body.hidden = isMobile;
+    })();
+
+    (function initFlyerEmailSignup() {
+      const form = document.getElementById("flyerEmailForm");
+      const input = document.getElementById("flyerEmailInput");
+      const btn = document.getElementById("flyerEmailBtn");
+      const statusEl = document.getElementById("flyerEmailStatus");
+      if (!form || !input || !btn || !statusEl) return;
+
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const email = (input.value || "").trim().toLowerCase();
+        if (!email) return;
+
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        statusEl.className = "email-signup-status";
+        statusEl.textContent = "";
+
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ email })
+          });
+          input.value = "";
+          statusEl.className = "email-signup-status success";
+          statusEl.textContent = "You're on the list! Watch your inbox for the next ride flyer.";
+        } catch (err) {
+          statusEl.className = "email-signup-status error";
+          statusEl.textContent = "Something went wrong \u2014 email elliot@dustyberms.org!";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Get Flyers";
+        }
+      });
+    })();
 
     // Auto-expand the bottom Full Results archive when jumped to from the Race card
     (function initFullResultsJump() {
@@ -1338,7 +1472,7 @@
       const seriesYearTabsEl = document.getElementById("seriesYearTabs");
       const fullArchiveListEl = document.getElementById("fullResultsArchiveList");
       const fullArchiveTabsEl = document.getElementById("fullResultsMonthTabs");
-      if (!listEl) return;
+      if (!listEl && !seriesBoxListEl && !fullArchiveListEl && !segLink) return;
 
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=podiums`);
@@ -1450,34 +1584,34 @@
 
           renderSeasonStandings(seasons[0]);
         }
-
-        // Render Past Monthly Podiums
+        // Render Past Monthly Podiums (if drawer is present)
         const podiums = Array.isArray(data.podiums) ? data.podiums : [];
-        if (!podiums.length) {
-          listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">No past podiums posted yet.</p>`;
-          return;
+        if (listEl) {
+          if (!podiums.length) {
+            listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">No past podiums posted yet.</p>`;
+          } else {
+            listEl.innerHTML = podiums.map(p => {
+              const segHtml = p.segmentUrl
+                ? `<a href="${p.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${p.segmentName || ""}</a>`
+                : `<span class="podium-month-seg">${p.segmentName || ""}</span>`;
+              const rowsHtml = (p.results || []).map(row => `
+                <li>
+                  <span><span class="podium-rank">${rankLabel(row.rank)}</span>${row.name}</span>
+                  <span class="podium-time">${row.time || ""}</span>
+                </li>
+              `).join("");
+              return `
+                <div class="podium-month-box">
+                  <div class="podium-month-head">
+                    <span>${p.month || ""}</span>
+                    ${segHtml}
+                  </div>
+                  <ul class="podium-rows">${rowsHtml}</ul>
+                </div>
+              `;
+            }).join("");
+          }
         }
-
-        listEl.innerHTML = podiums.map(p => {
-          const segHtml = p.segmentUrl
-            ? `<a href="${p.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${p.segmentName || ""}</a>`
-            : `<span class="podium-month-seg">${p.segmentName || ""}</span>`;
-          const rowsHtml = (p.results || []).map(row => `
-            <li>
-              <span><span class="podium-rank">${rankLabel(row.rank)}</span>${row.name}</span>
-              <span class="podium-time">${row.time || ""}</span>
-            </li>
-          `).join("");
-          return `
-            <div class="podium-month-box">
-              <div class="podium-month-head">
-                <span>${p.month || ""}</span>
-                ${segHtml}
-              </div>
-              <ul class="podium-rows">${rowsHtml}</ul>
-            </div>
-          `;
-        }).join("");
 
         // Render Bottom-of-Page Expandable Full Monthly Segment Results & Points
         if (fullArchiveListEl && fullArchiveTabsEl) {
@@ -1564,7 +1698,9 @@
           }
         }
       } catch (err) {
-        listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Could not load podiums right now.</p>`;
+        if (listEl) {
+          listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Could not load podiums right now.</p>`;
+        }
         if (seriesListEl) {
           seriesListEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Could not load standings right now.</p>`;
         }
@@ -1951,10 +2087,12 @@
         toggleAllFlyersBtn.textContent = showingAllFlyers ? "Minimize" : `View All Past Flyers (${allSortedFlyers.length})`;
       }
     }
-    toggleAllFlyersBtn.addEventListener("click", () => {
-      showingAllFlyers = !showingAllFlyers;
-      drawFlyerGrid();
-    });
+    if (toggleAllFlyersBtn) {
+      toggleAllFlyersBtn.addEventListener("click", () => {
+        showingAllFlyers = !showingAllFlyers;
+        drawFlyerGrid();
+      });
+    }
 
     (async () => {
       try {

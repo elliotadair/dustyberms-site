@@ -1,20 +1,3 @@
-
-
-
-Elliot Adair
-Pro
-
-Dusty Berms Bicycle Club
-
-
-
-Code
-
-Preview
-
-Export
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,37 +53,37 @@ Export
       --bg-badge: #29332D;
       --bg-partner-cta: #29332D;
       --bg-signoff: #10141E;
-​
+
       --text-primary: #F4EFE5;
       --text-muted: #C2BCB0;
       --text-on-accent: #F4EFE5;
       --highlight: #F6E6B8;
-​
+
       --accent: #8C3A29;
       --accent-hover: #A84632;
       --desert-sage: #4B5950;
       --void-ink: #07090E;
-​
+
       --border-main: 1.5px solid rgba(244, 239, 229, 0.28);
       --border-subtle: 1.5px solid rgba(244, 239, 229, 0.18);
       --border-dashed: 1.5px dashed rgba(244, 239, 229, 0.22);
       --border-accent-btn: 1.5px solid #F6E6B8;
       --border-badge: 1.5px solid #4B5950;
       --border-partner-cta: 1.5px dashed rgba(246, 230, 184, 0.55);
-​
+
       --shadow-card: 0 0 0 1px rgba(244, 239, 229, 0.08), 5px 5px 0px #07090E;
       --shadow-sm: 3px 3px 0px #07090E;
       --shadow-btn-hover: 4px 4px 0px #07090E;
-​
+
       --status-success: #7ed194;
       --status-error: #e87a64;
-​
+
       --font-display: "Rubik", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --max-w: 1040px;
       --radius: 10px;
     }
-​
+
     /* =========================================================================
        CLASSIC UTAH SAGE THEME (DAYTIME HOURS)
        ========================================================================= */
@@ -116,32 +99,32 @@ Export
       --bg-badge: #E6ECE6;
       --bg-partner-cta: #E6ECE6;
       --bg-signoff: #8FA391;
-​
+
       --text-primary: #111311;
       --text-muted: #2F3830;
       --text-on-accent: #FFFFFF;
       --highlight: #B84A32;
-​
+
       --accent: #B84A32;
       --accent-hover: #9E3C26;
       --desert-sage: #4B5950;
       --void-ink: #111311;
-​
+
       --border-main: 2px solid #111311;
       --border-subtle: 1.5px solid rgba(17, 19, 17, 0.28);
       --border-dashed: 1.5px dashed rgba(17, 19, 17, 0.3);
       --border-accent-btn: 2px solid #111311;
       --border-badge: 1.5px solid #111311;
       --border-partner-cta: 2px dashed #111311;
-​
+
       --shadow-card: 4px 4px 0px #111311;
       --shadow-sm: 2px 2px 0px #111311;
       --shadow-btn-hover: 3px 3px 0px #111311;
-​
+
       --status-success: #1f6b35;
       --status-error: #b83227;
     }
-​
+
     html[data-theme="day"] body::before { opacity: 0.018; }
     html[data-theme="day"] .logo-theme-adapt { filter: none; mix-blend-mode: multiply; }
     html[data-theme="day"] .hero-celestial-bg { display: none; }
@@ -155,10 +138,10 @@ Export
     html[data-theme="day"] .night-ornament { display: none; }
     html[data-theme="day"] .sponsor-logo-link { background-color: #FFFFFF; border: 2px solid #111311; }
     html[data-theme="day"] .podium-rows li { border-color: rgba(17, 19, 17, 0.2); }
-​
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
-​
+
     /* Custom Knobby Tire Scrollbar */
     ::-webkit-scrollbar { width: 14px; }
     ::-webkit-scrollbar-track { background: var(--bg-page); border-left: var(--border-subtle); }
@@ -172,7 +155,7 @@ Export
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
-​
+
     body {
       font-family: var(--font-body);
       background-color: var(--bg-page);
@@ -182,7 +165,7 @@ Export
       position: relative;
       overflow-x: clip;
     }
-​
+
     /* Fine Screenprint Stipple & Paper Grain Overlay */
     body::before {
       content: "";
@@ -193,13 +176,13 @@ Export
       opacity: 0.045;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-​
+
     /* Invert black-on-white logos into crisp Moonlit Cream on Midnight Navy */
     .logo-theme-adapt {
       filter: invert(1) sepia(0.18) saturate(0.75) brightness(0.96);
       mix-blend-mode: screen;
     }
-​
+
     /* =========================================================================
        HEADER & NAVIGATION
        ========================================================================= */
@@ -213,7 +196,7 @@ Export
       backdrop-filter: blur(10px);
       border-bottom: var(--border-main);
     }
-​
+
     /* Solid shield above sticky header so scrolled content never peeks around iOS notch / Dynamic Island */
     header::before {
       content: "";
@@ -225,7 +208,7 @@ Export
       background-color: var(--bg-header-solid);
       pointer-events: none;
     }
-​
+
     .nav-wrap {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -236,7 +219,7 @@ Export
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-​
+
     .brand { display: inline-flex; align-items: center; text-decoration: none; transition: transform 0.15s ease; }
     .brand:hover { transform: scale(1.04); }
     .brand-monogram { height: 48px; width: auto; object-fit: contain; display: block; }
@@ -245,7 +228,7 @@ Export
       letter-spacing: 0.06em; color: var(--text-primary); border: var(--border-main);
       padding: 0.25rem 0.65rem; border-radius: 6px; background-color: var(--bg-surface); box-shadow: var(--shadow-sm);
     }
-​
+
     nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
     nav a {
       color: var(--text-primary); text-decoration: none; font-family: var(--font-display);
@@ -253,7 +236,7 @@ Export
       padding: 0.35rem 0.2rem; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease;
     }
     nav a:hover { color: var(--highlight); border-bottom-color: var(--accent); }
-​
+
     /* Compact Day / Night Pill Switch */
     .theme-switch {
       position: relative;
@@ -294,7 +277,7 @@ Export
       pointer-events: none;
     }
     html[data-theme="night"] .theme-switch-thumb { transform: translateX(22px); }
-​
+
     /* =========================================================================
        HERO BANNER
        ========================================================================= */
@@ -304,7 +287,7 @@ Export
       border-bottom: var(--border-main);
       overflow: hidden;
     }
-​
+
     .hero-celestial-bg {
       position: absolute;
       inset: 0;
@@ -314,7 +297,7 @@ Export
       opacity: 0.85;
       z-index: 1;
     }
-​
+
     /* Hero Background Photo — Cropped to Wasatch Peaks + Handlebars (Moonlit in Night Mode, Sage-Tinted in Day Mode) */
     .hero-day-bg {
       display: block;
@@ -331,7 +314,7 @@ Export
       -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.88) 44%, rgba(0, 0, 0, 0.92) 100%);
       mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.88) 44%, rgba(0, 0, 0, 0.92) 100%);
     }
-​
+
     .hero {
       position: relative;
       z-index: 2;
@@ -343,7 +326,7 @@ Export
       align-items: center;
       text-align: center;
     }
-​
+
     .eyebrow {
       display: inline-flex; align-items: center; gap: 0.5rem;
       background-color: var(--bg-surface); color: var(--highlight);
@@ -353,7 +336,7 @@ Export
       font-family: var(--font-display); font-weight: 700; font-size: 0.78rem;
       letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.55rem;
     }
-​
+
     .hero-logo-wrap {
       width: 100%; max-width: 680px; margin: 0 auto 1.4rem;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: center center; cursor: pointer;
@@ -364,13 +347,13 @@ Export
       display: none; font-family: var(--font-display); font-size: clamp(2.3rem, 5.5vw, 3.6rem);
       font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--text-primary);
     }
-​
+
     .hero p {
       color: var(--text-muted); font-size: 1.08rem; font-weight: 500;
       max-width: 62ch; margin: 0 auto 2rem; text-align: center;
     }
     .cta-row { display: flex; justify-content: center; gap: 0.95rem; flex-wrap: wrap; width: 100%; }
-​
+
     .hero-dirt-pill {
       display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 auto 1rem; padding: 0.4rem 0.95rem;
       background-color: var(--bg-surface); color: var(--text-primary);
@@ -386,7 +369,7 @@ Export
     .hero-dirt-dot.mud { background-color: #8c5a32; }
     .hero-dirt-dot.wind { background-color: #4b79a1; }
     .hero-dirt-dot.snow { background-color: #6ea3cc; }
-​
+
     /* =========================================================================
        BUTTONS
        ========================================================================= */
@@ -403,7 +386,7 @@ Export
     .btn-primary:hover { background-color: var(--accent-hover); }
     .btn-secondary { background-color: var(--bg-surface); color: var(--text-primary); }
     .btn-secondary:hover { background-color: var(--bg-surface-elevated); }
-​
+
     /* =========================================================================
        CHANNELS & EMAIL BAND
        ========================================================================= */
@@ -430,7 +413,7 @@ Export
     }
     .channel-pill-link:hover { background-color: var(--bg-surface-hover); border-color: var(--highlight); transform: translate(-1px, -1px); }
     .channel-pill-link .channel-value { font-weight: 700; font-size: 0.92rem; color: var(--highlight); }
-​
+
     .email-signup-box { margin-top: 1.2rem; padding-top: 1.15rem; border-top: var(--border-dashed); display: flex; flex-direction: column; gap: 0.5rem; }
     .email-signup-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem; }
     .email-signup-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-primary); }
@@ -454,7 +437,7 @@ Export
     .email-signup-status { font-size: 0.86rem; font-weight: 600; min-height: 1.2em; }
     .email-signup-status.success { color: var(--status-success); }
     .email-signup-status.error { color: var(--status-error); }
-​
+
     /* =========================================================================
        SECTIONS & HEADINGS
        ========================================================================= */
@@ -479,7 +462,7 @@ Export
     .subsection-header { margin-bottom: 1.35rem; }
     .subsection-header h3 { font-family: var(--font-display); font-size: 1.42rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem; color: var(--text-primary); }
     .subsection-header p { color: var(--text-muted); font-size: 0.94rem; }
-​
+
     /* =========================================================================
        CARDS & GRIDS
        ========================================================================= */
@@ -522,7 +505,7 @@ Export
       transition: background-color 0.15s ease, transform 0.12s ease;
     }
     .card-cta-btn:hover { background-color: var(--accent-hover); transform: translate(-1px, -1px); }
-​
+
     /* =========================================================================
        COLLAPSIBLE WIDGETS (SURVIVAL CARD, TRAIL RECS, PSI)
        ========================================================================= */
@@ -564,7 +547,7 @@ Export
     .survival-item ul { padding-left: 1.15rem; }
     .survival-item li + li { margin-top: 0.2rem; }
     .survival-footer { margin-top: 0.92rem; font-size: 0.86rem; color: var(--text-muted); }
-​
+
     /* =========================================================================
        DIRT REPORT WIDGET
        ========================================================================= */
@@ -593,7 +576,7 @@ Export
     }
     .dirt-stat-box span { display: block; font-size: 0.72rem; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .dirt-stat-box strong { font-family: var(--font-display); font-size: 1.04rem; color: var(--highlight); }
-​
+
     /* =========================================================================
        TRAIL RECS & PSI
        ========================================================================= */
@@ -615,7 +598,7 @@ Export
     .zone-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.44; flex: 1; }
     .zone-pin-link { font-family: var(--font-display); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--highlight); text-decoration: none; margin-top: 0.25rem; display: inline-block; }
     .zone-pin-link:hover { text-decoration: underline; }
-​
+
     .psi-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-bottom: 0.95rem; }
     .psi-field label { display: block; font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 0.3rem; }
     .psi-field input, .psi-field select {
@@ -631,7 +614,7 @@ Export
     .psi-numbers { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--text-primary); }
     .psi-numbers span { color: var(--highlight); }
     .psi-roast { font-size: 0.88rem; color: var(--text-muted); font-style: italic; flex: 1 1 240px; }
-​
+
     /* =========================================================================
        PODIUMS, SERIES STANDINGS, PARTNERS, FOUNDER, MERCH, FLYERS, GALLERY
        ========================================================================= */
@@ -679,7 +662,7 @@ Export
     }
     .series-rules-list { padding-left: 1.15rem; margin-top: 0.45rem; }
     .series-rules-list li + li { margin-top: 0.35rem; }
-​
+
     /* Expandable Full Segment Results Archive */
     #segment-results-archive { scroll-margin-top: 84px; margin-top: 0; margin-bottom: 1.35rem; }
     .results-archive-grid { display: flex; flex-direction: column; gap: 1rem; }
@@ -719,7 +702,7 @@ Export
     .results-col-time { font-family: var(--font-display); font-weight: 700; color: var(--text-muted); text-align: right; white-space: nowrap; }
     .results-col-pts { font-family: var(--font-display); font-weight: 800; color: var(--highlight); text-align: right; white-space: nowrap; width: 76px; }
     .results-table th.results-col-time, .results-table th.results-col-pts { text-align: right; }
-​
+
     .sponsor-logo-link { display: inline-flex; background-color: #F4EFE5; border: var(--border-accent-btn); border-radius: 8px; padding: 0.55rem 0.85rem; text-decoration: none; }
     .sponsor-logo-img { height: 44px; width: auto; max-width: 100%; object-fit: contain; display: block; }
     .sponsor-name-fallback { display: none; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: #111311; }
@@ -735,16 +718,16 @@ Export
       border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-card);
       display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
     }
-​
+
     .founder-photo-wrap { width: 100%; max-height: 300px; aspect-ratio: 4 / 3; border: var(--border-main); border-radius: 8px; overflow: hidden; background-color: var(--bg-inset); margin-bottom: 1rem; }
     .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-​
+
     .merch-card-split { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 1.5rem; align-items: center; margin-bottom: 1.35rem; }
     .merch-details { display: flex; flex-direction: column; height: 100%; justify-content: center; }
     .merch-photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
     .merch-photo-wrap { display: block; aspect-ratio: 4 / 5; border: var(--border-main); border-radius: 8px; overflow: hidden; cursor: pointer; }
     .merch-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-​
+
     .flyers-toggle-row { margin-top: 1.25rem; display: flex; }
     .flyers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
     .flyers-grid.single-flyer { grid-template-columns: minmax(0, 340px); }
@@ -755,14 +738,14 @@ Export
     .flyer-meta { padding: 0.66rem 0.88rem; border-top: var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
     .flyer-title { font-family: var(--font-display); font-size: 0.88rem; font-weight: 800; text-transform: uppercase; color: var(--text-primary); }
     .flyer-zoom-hint { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--highlight); }
-​
+
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.9rem; }
     .photo-card { background-color: var(--bg-surface); border: var(--border-main); border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; cursor: pointer; transition: border-color 0.15s ease; }
     .photo-card:hover { border-color: var(--highlight); }
     .photo-frame { aspect-ratio: 4 / 3; background-color: var(--bg-inset); overflow: hidden; }
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .gallery-empty { background-color: var(--bg-surface); border: var(--border-main); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 2rem 1.5rem; text-align: center; color: var(--text-muted); }
-​
+
     /* =========================================================================
        LIGHTBOX
        ========================================================================= */
@@ -784,7 +767,7 @@ Export
     .lightbox-nav.visible { display: inline-flex; }
     .lightbox-prev { left: -18px; }
     .lightbox-next { right: -18px; }
-​
+
     /* =========================================================================
        FOOTER
        ========================================================================= */
@@ -804,7 +787,7 @@ Export
     }
     .footer-left { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--text-primary); }
     .footer-logo { height: 30px; width: auto; object-fit: contain; display: block; }
-​
+
     @media (max-width: 640px) {
       .nav-wrap { padding: 0.45rem 0.9rem; gap: 0.45rem; }
       .brand-monogram { height: 34px; }
@@ -828,7 +811,7 @@ Export
   </style>
 </head>
 <body>
-​
+
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand" aria-label="Dusty Berms Bicycle Club Home">
@@ -863,7 +846,7 @@ Export
       </nav>
     </div>
   </header>
-​
+
   <main>
     <div class="hero-banner">
       <!-- Subtle Starfield & Constellations SVG (Night Mode) -->
@@ -890,7 +873,7 @@ Export
           <circle cx="1120" cy="390" r="1.2" />
         </g>
       </svg>
-​
+
       <!-- Hero Background Photo (Checks images/header_bg.png & root header_bg.png) -->
       <img
         src="images/header_bg.png"
@@ -899,10 +882,10 @@ Export
         class="hero-day-bg"
         onerror="const fallbacks=['https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/header_bg.png','header_bg.png','https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/header_bg.png'];const i=parseInt(this.dataset.fb||'0',10);if(i<fallbacks.length){this.dataset.fb=String(i+1);this.src=fallbacks[i];}else{this.style.display='none';}"
       />
-​
+
       <div class="hero">
         <div class="eyebrow"><span class="night-ornament">&#10022;</span> Utah-Based Social Enduro MTB Club <span class="night-ornament">&#10022;</span></div>
-​
+
         <div class="hero-logo-wrap" id="heroLogoWrap">
           <img
             src="images/dusty_berms_script_logo.png"
@@ -912,22 +895,22 @@ Export
           />
           <h1 id="heroTitleFallback" class="hero-title-fallback">Dusty Berms Bicycle Club</h1>
         </div>
-​
+
         <p>
           Dusty Berms is a free-to-join enduro MTB club built around good rides and good people. Whether you&rsquo;re building your skills or a seasoned enduro racer, DBBC is a place for you to have fun, build community, and be a positive force in the local trail scene.
         </p>
-​
+
         <a href="#dirtWidget" class="hero-dirt-pill" id="heroDirtPill">
           <span class="hero-dirt-dot" id="heroDirtDot" aria-hidden="true"></span>
           <span id="heroDirtText">EaMo Dirt: Checking Sky...</span>
         </a>
-​
+
         <div class="cta-row">
           <a href="#recent-rides" class="btn btn-primary">Latest Ride Info</a>
         </div>
       </div>
     </div>
-​
+
     <div class="channels-band" id="channels">
       <article class="channels-card">
         <div class="channels-card-top">
@@ -951,7 +934,7 @@ Export
             <span class="channel-value">Join Club Chat &rarr;</span>
           </a>
         </div>
-​
+
         <div class="email-signup-box">
           <div class="email-signup-header">
             <span class="email-signup-title">Get Ride Flyers by Email</span>
@@ -965,14 +948,14 @@ Export
         </div>
       </article>
     </div>
-​
+
     <section id="rides">
       <div class="section-header">
         <span class="section-kicker"><span class="night-ornament">&#10022; </span>Trail Schedule &amp; Races</span>
         <h2>Rides &amp; Events</h2>
         <p class="section-sub">Come ride with us! Check out our upcoming sessions, monthly segment challenge, and how to plug into the crew.</p>
       </div>
-​
+
       <div class="grid">
         <article class="card">
           <span class="badge">Wasatch Singletrack</span>
@@ -981,7 +964,7 @@ Export
           <p style="margin-top:0.65rem;">No-drop social pace to the top, party pace on the descents, and cold drinks plus snacks back at the cars.</p>
           <div class="vibe-note">Social Pace on Climbs &bull; Snacks + Drinks After</div>
         </article>
-​
+
         <article class="card">
           <span class="badge">Monthly Async Race</span>
           <h3>Monthly EaMo Segment Race</h3>
@@ -1009,7 +992,7 @@ Export
           </details>
           <div class="vibe-note">Strava Club Members Only &bull; Eagle Mountain</div>
         </article>
-​
+
         <article class="card">
           <span class="badge">Special Events</span>
           <h3>Charity Enduros</h3>
@@ -1018,7 +1001,7 @@ Export
           <p style="margin-top:0.65rem;">To date, we&rsquo;ve raised <strong>hundreds of dollars</strong> and collected <strong>over a hundred pounds of supplies</strong> for Utah families.</p>
           <div class="vibe-note">Local Charities &amp; Food Banks</div>
         </article>
-​
+
         <article class="card">
           <span class="badge">Road Trips</span>
           <h3>Destination Rides</h3>
@@ -1027,14 +1010,14 @@ Export
           <div class="vibe-note">Moab &bull; St. George &bull; Richfield</div>
         </article>
       </div>
-​
+
       <div class="survival-card-wrap" aria-label="First-Time Rider Survival Card">
         <button type="button" class="survival-toggle" id="survivalToggle" aria-expanded="false" aria-controls="survivalBody">
           <span class="survival-badge">NEW HERE?</span>
           <span class="survival-title">First-Time Rider Survival Card</span>
           <span class="survival-chevron" aria-hidden="true">+</span>
         </button>
-​
+
         <div class="survival-body" id="survivalBody" hidden>
           <p class="survival-intro">
             Showing up to a new group ride can feel weird. Here is what to expect so you can roll up relaxed and ready to ride.
@@ -1075,7 +1058,7 @@ Export
           </p>
         </div>
       </div>
-​
+
       <div class="subsection-wrap" id="recent-rides">
         <div class="subsection-header">
           <h3>Upcoming / Recent Rides</h3>
@@ -1089,12 +1072,12 @@ Export
         </div>
       </div>
     </section>
-​
+
     <section id="segment-series">
       <div class="section-header">
         <h2>EaMo Segment Series</h2>
       </div>
-​
+
       <div class="survival-card-wrap" id="segment-results-archive" aria-label="Full Monthly Segment Results and Points">
         <button type="button" class="survival-toggle" id="fullResultsToggle" aria-expanded="true" aria-controls="fullResultsBody">
           <span class="survival-badge">RESULTS</span>
@@ -1108,7 +1091,7 @@ Export
           </div>
         </div>
       </div>
-​
+
       <div class="grid">
         <article class="card">
           <span class="badge">Points &amp; Scoring</span>
@@ -1125,7 +1108,7 @@ Export
           <p><strong>Top 9 Point Months Count:</strong> Only your 9 highest-scoring months count toward the overall championship, giving everyone 3 drop months for Utah snow, travel, or life.</p>
           <div class="vibe-note">Fast Laps + Consistency &bull; Top 9 Point Months</div>
         </article>
-​
+
         <article class="card">
           <span class="badge">Prizes &amp; Rules</span>
           <h3>Awards &amp; How to Enter</h3>
@@ -1143,14 +1126,14 @@ Export
         </article>
       </div>
     </section>
-​
+
     <section id="extras">
       <div class="section-header">
         <span class="section-kicker"><span class="night-ornament">&#10022; </span>Club Gear &amp; Trail Tools</span>
         <h2>Extras</h2>
         <p class="section-sub">Grab a club tee, check the live Eagle Mountain dirt report, or dial in your starting tire pressure.</p>
       </div>
-​
+
       <article class="card merch-card-split">
         <div class="merch-photo-grid" id="merchPhotoGrid">
           <div class="merch-photo-wrap" id="merchPhotoWrap1"><img id="merchPhotoImg1" src="images/merch-shirt-1.jpeg" data-raw-path="images/merch-shirt-1.jpeg" alt="DBBC Tee 1" loading="lazy" /></div>
@@ -1163,7 +1146,7 @@ Export
           <div class="vibe-note">100% Cotton &bull; Hand Bleach-Dyed &bull; Tap Photos to Zoom</div>
         </div>
       </article>
-​
+
       <div class="dirt-widget" id="dirtWidget">
         <div class="dirt-widget-top">
           <span class="dirt-widget-label"><span class="night-ornament">&#10022; </span>Live Eagle Mountain Dirt Report</span>
@@ -1178,7 +1161,7 @@ Export
           <div class="dirt-stat-box"><span>48h Precip</span><strong id="dirtPrecip">--</strong></div>
         </div>
       </div>
-​
+
       <div class="survival-card-wrap" id="psiWidget" aria-label="Tire Pressure Calculator">
         <button type="button" class="survival-toggle" id="psiToggle" aria-expanded="false" aria-controls="psiBody">
           <span class="survival-badge">PSI</span>
@@ -1215,7 +1198,7 @@ Export
         </div>
       </div>
     </section>
-​
+
     <section id="who-we-are">
       <div class="section-header">
         <span class="section-kicker"><span class="night-ornament">&#10022; </span>Grassroots Roots</span>
@@ -1247,7 +1230,7 @@ Export
         </article>
       </div>
     </section>
-​
+
     <section id="gallery" style="border-bottom:none;">
       <div class="section-header">
         <span class="section-kicker"><span class="night-ornament">&#10022; </span>Trail Shots</span>
@@ -1261,7 +1244,7 @@ Export
       </div>
     </section>
   </main>
-​
+
   <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
     <div class="lightbox-inner">
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
@@ -1270,7 +1253,7 @@ Export
       <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&rsaquo;</button>
     </div>
   </div>
-​
+
   <footer>
     <div class="footer-left">
       <img
@@ -1282,10 +1265,10 @@ Export
       <span>&copy; 2026 Dusty Berms Bicycle Club</span>
     </div>
   </footer>
-​
+
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2aO5aLOBSupHkDhYr6NI8T-wILrSrisctCDGjiCaZozyq9s6ie0Vfb80fFwA32Mll/exec";
-​
+
     function initCollapsible(toggleId, bodyId) {
       const btn = document.getElementById(toggleId);
       const body = document.getElementById(bodyId);
@@ -1300,7 +1283,7 @@ Export
     initCollapsible("trailZoneToggle", "trailZoneBody");
     initCollapsible("psiToggle", "psiBody");
     initCollapsible("fullResultsToggle", "fullResultsBody");
-​
+
     // Auto-expand the bottom Full Results archive when jumped to from the Race card
     (function initFullResultsJump() {
       const jumpLink = document.getElementById("fullResultsJumpLink");
@@ -1312,7 +1295,7 @@ Export
         bodyEl.hidden = false;
       });
     })();
-​
+
     (async function loadPastPodiums() {
       const listEl = document.getElementById("pastPodiumsList");
       const segLink = document.getElementById("segmentLeaderboardLink");
@@ -1321,19 +1304,19 @@ Export
       const fullArchiveListEl = document.getElementById("fullResultsArchiveList");
       const fullArchiveTabsEl = document.getElementById("fullResultsMonthTabs");
       if (!listEl) return;
-​
+
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=podiums`);
         if (!res.ok) throw new Error("Failed to fetch podiums");
         const data = await res.json();
-​
+
         if (data.currentSegment && data.currentSegment.name && segLink) {
           segLink.textContent = `This Month\u2019s Segment: ${data.currentSegment.name} \u2192`;
           if (data.currentSegment.url) segLink.href = data.currentSegment.url;
         }
-​
+
         const rankLabel = r => (r === 1 ? "1st" : r === 2 ? "2nd" : r === 3 ? "3rd" : `${r}th`);
-​
+
         // Render Yearly Series Standings
         if (seriesListEl) {
           const standings = Array.isArray(data.seriesStandings) ? data.seriesStandings : [];
@@ -1358,14 +1341,14 @@ Export
             `;
           }
         }
-​
+
         // Render Past Monthly Podiums
         const podiums = Array.isArray(data.podiums) ? data.podiums : [];
         if (!podiums.length) {
           listEl.innerHTML = `<p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">No past podiums posted yet.</p>`;
           return;
         }
-​
+
         listEl.innerHTML = podiums.map(p => {
           const segHtml = p.segmentUrl
             ? `<a href="${p.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${p.segmentName || ""}</a>`
@@ -1386,7 +1369,7 @@ Export
             </div>
           `;
         }).join("");
-​
+
         // Render Bottom-of-Page Expandable Full Monthly Segment Results & Points
         if (fullArchiveListEl && fullArchiveTabsEl) {
           const monthlyResults = Array.isArray(data.monthlyResults) && data.monthlyResults.length
@@ -1402,7 +1385,7 @@ Export
                   points: r.points || (r.rank === 1 ? 15 : r.rank === 2 ? 12 : r.rank === 3 ? 10 : r.rank === 4 ? 8 : r.rank === 5 ? 7 : 5)
                 }))
               }));
-​
+
           if (!monthlyResults.length) {
             fullArchiveTabsEl.innerHTML = "";
             fullArchiveListEl.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted);">No monthly segment results posted yet.</p>`;
@@ -1411,7 +1394,7 @@ Export
               const filtered = selectedMonth === "ALL"
                 ? monthlyResults
                 : monthlyResults.filter(m => m.month === selectedMonth);
-​
+
               fullArchiveListEl.innerHTML = filtered.map(m => {
                 const segHtml = m.segmentUrl
                   ? `<a href="${m.segmentUrl}" target="_blank" rel="noopener" class="podium-month-seg">${m.segmentName || "View Segment"} &rarr;</a>`
@@ -1451,14 +1434,14 @@ Export
                 `;
               }).join("");
             };
-​
+
             const tabLabels = ["ALL", ...monthlyResults.map(m => m.month)];
             fullArchiveTabsEl.innerHTML = tabLabels.map((label, idx) => `
               <button type="button" class="season-btn${idx === 0 ? " active" : ""}" data-month="${label}">
                 ${label === "ALL" ? "All Months" : label}
               </button>
             `).join("");
-​
+
             const tabBtns = fullArchiveTabsEl.querySelectorAll(".season-btn");
             tabBtns.forEach(btn => {
               btn.addEventListener("click", () => {
@@ -1467,7 +1450,7 @@ Export
                 renderArchive(btn.dataset.month);
               });
             });
-​
+
             renderArchive("ALL");
           }
         }
@@ -1481,7 +1464,7 @@ Export
         }
       }
     })();
-​
+
     (async function loadEaMoDirt() {
       const badge = document.getElementById("dirtBadge");
       const verdict = document.getElementById("dirtVerdict");
@@ -1499,7 +1482,7 @@ Export
         const hum = Math.round(data.current.relative_humidity_2m);
         const wind = Math.round(data.current.wind_speed_10m);
         const wCode = data.current.weather_code || 0;
-​
+
         let sunsetLabel = "";
         const sunsetArr = (data.daily && data.daily.sunset) ? data.daily.sunset : [];
         if (sunsetArr.length) {
@@ -1512,33 +1495,33 @@ Export
             sunsetLabel = `${hh}:${String(mm).padStart(2, "0")} ${ampm}`;
           }
         }
-​
+
         const hourlyPrecip = (data.hourly && data.hourly.precipitation) ? data.hourly.precipitation : [];
         const past48Precip = hourlyPrecip.slice(72, 120);
         const precip48 = past48Precip.reduce((a, b) => a + (b || 0), 0);
-​
+
         const dailySnow = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum.slice(0, 5) : [];
         const snow5d = dailySnow.reduce((a, b) => a + (b || 0), 0);
-​
+
         const dailyMaxTemps = (data.daily && data.daily.temperature_2m_max) ? data.daily.temperature_2m_max.slice(0, 5) : [];
         const avgRecentHigh = dailyMaxTemps.length ? dailyMaxTemps.reduce((a, b) => a + (b || 0), 0) / dailyMaxTemps.length : temp;
-​
+
         const allMaxTemps = (data.daily && data.daily.temperature_2m_max) ? data.daily.temperature_2m_max : [];
         const allMinTemps = (data.daily && data.daily.temperature_2m_min) ? data.daily.temperature_2m_min : [];
         const todayHigh = allMaxTemps.length ? allMaxTemps[allMaxTemps.length - 1] : temp;
         const lastNightLow = allMinTemps.length ? allMinTemps[allMinTemps.length - 1] : temp;
         const wasHotAndDry = precip48 < 0.02 && avgRecentHigh >= 70;
         const isFreezeThaw = !wasHotAndDry && lastNightLow <= 32 && todayHigh > 32;
-​
+
         const snowDepthArr = (data.hourly && data.hourly.snow_depth) ? data.hourly.snow_depth.slice(0, 120) : [];
         const maxRecentSnowDepth = snowDepthArr.length ? Math.max(...snowDepthArr.map(v => v || 0)) : 0;
         const isSnowCode = (wCode >= 71 && wCode <= 77) || wCode === 85 || wCode === 86;
-​
+
         tEl.textContent = `${temp}°F`;
         wEl.textContent = `${wind} mph`;
         hEl.textContent = `${hum}%`;
         pEl.textContent = `${precip48.toFixed(2)}"`;
-​
+
         const heroDirtText = document.getElementById("heroDirtText");
         const heroDirtDot = document.getElementById("heroDirtDot");
         const setHeroDirt = (label, dotClass) => {
@@ -1546,7 +1529,7 @@ Export
           if (heroDirtText) heroDirtText.textContent = `EaMo Dirt: ${label} • ${temp}°F${sunsetSuffix}`;
           if (heroDirtDot) heroDirtDot.className = dotClass ? `hero-dirt-dot ${dotClass}` : "hero-dirt-dot";
         };
-​
+
         if (maxRecentSnowDepth > 0 || snow5d > 0.1 || isSnowCode || (temp <= 42 && avgRecentHigh <= 38)) {
           badge.textContent = "SNOW / ICE";
           badge.className = "dirt-status-pill snow";
@@ -1593,12 +1576,12 @@ Export
         sub.textContent = "Check the radar or ask in GroupMe for a live trailhead report.";
       }
     })();
-​
+
     (function initTrailZoneFinder() {
       const grid = document.getElementById("zoneGrid");
       const btns = document.querySelectorAll(".season-btn");
       if (!grid || !btns.length) return;
-​
+
       const trailsByRegion = {
         favorites: [
           { name: "The Whole Enchilada", desc: "Most Epic. Bucket-list backcountry descent dropping from alpine peaks all the way down to the Colorado River.", url: "https://utahmountainbiking.com/trails/enchilada/" },
@@ -1651,7 +1634,7 @@ Export
           { name: "AF Overlook", desc: "American Fork Canyon, UT. Scenic ridge route with rugged Wasatch rock and massive canyon views.", url: "https://utahmountainbiking.com/trails/trailguides/AF-overlook-tg/" }
         ]
       };
-​
+
       function renderTrails(region) {
         const list = trailsByRegion[region] || trailsByRegion.favorites;
         grid.innerHTML = list.map(t => `
@@ -1662,7 +1645,7 @@ Export
           </div>
         `).join("");
       }
-​
+
       btns.forEach(btn => {
         btn.addEventListener("click", () => {
           btns.forEach(b => b.classList.remove("active"));
@@ -1670,10 +1653,10 @@ Export
           renderTrails(btn.dataset.region);
         });
       });
-​
+
       renderTrails("favorites");
     })();
-​
+
     (function initPsiCalc() {
       const weightEl = document.getElementById("psiWeight");
       const casingEl = document.getElementById("psiCasing");
@@ -1682,24 +1665,24 @@ Export
       const rEl = document.getElementById("psiRear");
       const roastEl = document.getElementById("psiRoast");
       if (!weightEl || !casingEl || !trailEl) return;
-​
+
       function updatePsi() {
         const w = Math.max(90, Math.min(320, parseFloat(weightEl.value) || 185));
         const casing = casingEl.value;
         const trail = trailEl.value;
-​
+
         let baseRear = 15.5 + (w * 0.068);
         if (casing === "exo") baseRear += 1.5;
         if (casing === "dh") baseRear -= 1.5;
         if (trail === "af") baseRear += 1.5;
         if (trail === "eamo") baseRear -= 0.5;
-​
+
         const rearMid = Math.round(Math.max(20, Math.min(35, baseRear)));
         const frontMid = Math.round(Math.max(18, rearMid - 2.5));
-​
+
         fEl.textContent = `${frontMid - 1}-${frontMid + 1}`;
         rEl.textContent = `${rearMid - 1}-${rearMid + 1}`;
-​
+
         let note = "Good starting range. Adjust up if you hear rim hits, down a touch for extra grip.";
         if (trail === "af" && casing === "exo") {
           note = "Lighter casing on rocky AF Canyon trails: lean toward the top of this range to avoid pinch flats.";
@@ -1714,23 +1697,23 @@ Export
         }
         roastEl.textContent = note;
       }
-​
+
       [weightEl, casingEl, trailEl].forEach(el => el.addEventListener("input", updatePsi));
       updatePsi();
     })();
-​
+
     const GITHUB_OWNER = "elliotadair", GITHUB_REPO = "dustyberms-site", GITHUB_BRANCH = "main";
     const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}`;
     const isDeployedDomain = window.location.hostname === "dustyberms.org" || window.location.hostname.endsWith(".dustyberms.org");
     const resolveAssetUrl = p => isDeployedDomain ? p : `${RAW_BASE}/${p}`;
-​
+
     const photoLightbox = document.getElementById("photoLightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxPrev = document.getElementById("lightboxPrev");
     const lightboxNext = document.getElementById("lightboxNext");
     let lightboxItems = [];
     let lightboxIndex = 0;
-​
+
     function updateLightboxView() {
       const current = lightboxItems[lightboxIndex];
       if (!current) return;
@@ -1740,7 +1723,7 @@ Export
       lightboxPrev.classList.toggle("visible", hasMultiple);
       lightboxNext.classList.toggle("visible", hasMultiple);
     }
-​
+
     const openLightbox = (src, alt, items, index) => {
       if (Array.isArray(items) && items.length) {
         lightboxItems = items;
@@ -1752,14 +1735,14 @@ Export
       updateLightboxView();
       photoLightbox.classList.add("open");
     };
-​
+
     const closeLightbox = () => photoLightbox.classList.remove("open");
     const stepLightbox = delta => {
       if (lightboxItems.length <= 1) return;
       lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
       updateLightboxView();
     };
-​
+
     document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
     lightboxPrev.addEventListener("click", e => { e.stopPropagation(); stepLightbox(-1); });
     lightboxNext.addEventListener("click", e => { e.stopPropagation(); stepLightbox(1); });
@@ -1772,7 +1755,7 @@ Export
       else if (e.key === "ArrowLeft") stepLightbox(-1);
       else if (e.key === "ArrowRight") stepLightbox(1);
     });
-​
+
     const merchWraps = ["merchPhotoWrap1", "merchPhotoWrap2"]
       .map(id => document.getElementById(id))
       .filter(Boolean);
@@ -1802,7 +1785,7 @@ Export
         openLightbox(img.src, img.alt, visibleMerch, currentIdx >= 0 ? currentIdx : idx);
       });
     });
-​
+
     // Cached GitHub folder fetcher (10-min sessionStorage TTL to protect against 60 req/hr API rate limits)
     async function fetchGithubFolder(folderPath, cacheKey) {
       const TTL_MS = 10 * 60 * 1000;
@@ -1815,23 +1798,23 @@ Export
           }
         }
       } catch (e) {}
-​
+
       const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${folderPath}`);
       if (!res.ok) throw new Error(`GitHub API ${res.status}`);
       const files = await res.json();
       if (!Array.isArray(files)) throw new Error("Unexpected GitHub API response");
-​
+
       try {
         sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), files }));
       } catch (e) {}
       return files;
     }
-​
+
     const pastRidesContainer = document.getElementById("pastRidesContainer");
     const flyersToggleRow = document.getElementById("flyersToggleRow");
     const toggleAllFlyersBtn = document.getElementById("toggleAllFlyersBtn");
     let allSortedFlyers = [], showingAllFlyers = false;
-​
+
     function drawFlyerGrid() {
       const items = showingAllFlyers ? allSortedFlyers : allSortedFlyers.slice(0, 1);
       const grid = document.createElement("div");
@@ -1860,7 +1843,7 @@ Export
       showingAllFlyers = !showingAllFlyers;
       drawFlyerGrid();
     });
-​
+
     (async () => {
       try {
         const files = await fetchGithubFolder("images/ride-flyers", "dbbc_flyers_cache_v1");
@@ -1876,7 +1859,7 @@ Export
       } catch (e) {
         pastRidesContainer.innerHTML = `<div class="gallery-empty">Could not load ride flyers right now. Check <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms on Instagram</a> or our <a href="https://groupme.com/join_group/118223591/OW63mwVD" target="_blank" rel="noopener" class="ink-link">GroupMe chat</a> for the latest ride info!</div>`;
       }
-​
+
       const galleryContainer = document.getElementById("galleryContainer");
       try {
         const files = await fetchGithubFolder("images/gallery", "dbbc_gallery_cache_v1");
@@ -1885,7 +1868,7 @@ Export
           const j = Math.floor(Math.random() * (i + 1));
           [photos[i], photos[j]] = [photos[j], photos[i]];
         }
-​
+
         const galleryToggleRow = document.getElementById("galleryToggleRow");
         const toggleAllGalleryBtn = document.getElementById("toggleAllGalleryBtn");
         let showingAllGallery = false;
@@ -1893,7 +1876,7 @@ Export
           src: resolveAssetUrl(`images/gallery/${encodeURIComponent(p.name)}`),
           alt: p.name
         }));
-​
+
         function drawGalleryGrid() {
           const items = showingAllGallery ? photos : photos.slice(0, 4);
           const grid = document.createElement("div");
@@ -1913,14 +1896,14 @@ Export
             toggleAllGalleryBtn.textContent = showingAllGallery ? "Minimize" : `View All Photos (${photos.length})`;
           }
         }
-​
+
         if (toggleAllGalleryBtn) {
           toggleAllGalleryBtn.addEventListener("click", () => {
             showingAllGallery = !showingAllGallery;
             drawGalleryGrid();
           });
         }
-​
+
         if (photos.length) {
           drawGalleryGrid();
         } else {
@@ -1930,13 +1913,13 @@ Export
         galleryContainer.innerHTML = `<div class="gallery-empty">Could not load gallery photos right now. Check out recent trail shots on <a href="https://www.instagram.com/dustyberms/" target="_blank" rel="noopener" class="ink-link">@dustyberms</a>!</div>`;
       }
     })();
-​
+
     // Auto Day/Night Theme + Optional Small Top Switch
     (function initThemeSwitch() {
       const btn = document.getElementById("themeToggleBtn");
       const metaTheme = document.getElementById("metaThemeColor");
       if (!btn) return;
-​
+
       function syncSwitchState() {
         const current = document.documentElement.getAttribute("data-theme") || "night";
         const isNight = current === "night";
@@ -1944,7 +1927,7 @@ Export
         btn.title = isNight ? "Switch to Daytime Sage theme" : "Switch to Midnight Desert theme";
         if (metaTheme) metaTheme.setAttribute("content", isNight ? "#10141E" : "#FFFFFF");
       }
-​
+
       btn.addEventListener("click", () => {
         const current = document.documentElement.getAttribute("data-theme") || "night";
         const next = current === "day" ? "night" : "day";
@@ -1954,7 +1937,7 @@ Export
         } catch (e) {}
         syncSwitchState();
       });
-​
+
       syncSwitchState();
     })();
   </script>

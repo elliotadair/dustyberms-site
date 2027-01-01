@@ -444,6 +444,7 @@
     section {
       max-width: var(--max-w); margin: 0 auto; padding: 3.75rem 1.25rem;
       border-bottom: var(--border-subtle);
+      scroll-margin-top: 84px;
     }
     .section-header { margin-bottom: 2rem; }
     .section-kicker {
@@ -644,9 +645,28 @@
       color: var(--highlight); align-self: flex-start;
     }
     .full-results-jump:hover { text-decoration: underline; }
+    .series-quick-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.65rem; }
+    .series-quick-links .full-results-jump { margin-top: 0; }
+    .points-pill-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem; margin: 0.85rem 0 0.95rem;
+    }
+    .points-pill {
+      background-color: var(--bg-inset); border: var(--border-subtle);
+      border-radius: 7px; padding: 0.45rem 0.55rem; text-align: center;
+    }
+    .points-pill span {
+      display: block; font-family: var(--font-display); font-size: 0.7rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
+    }
+    .points-pill strong {
+      font-family: var(--font-display); font-size: 0.96rem; font-weight: 800; color: var(--highlight);
+    }
+    .series-rules-list { padding-left: 1.15rem; margin-top: 0.45rem; }
+    .series-rules-list li + li { margin-top: 0.35rem; }
 
-    /* Bottom-of-Page Expandable Full Segment Results Archive */
-    .results-archive-section { max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem 3rem; }
+    /* Expandable Full Segment Results Archive */
+    #segment-results-archive { scroll-margin-top: 84px; margin-top: 0; margin-bottom: 1.35rem; }
     .results-archive-grid { display: flex; flex-direction: column; gap: 1rem; }
     .results-month-card {
       background-color: var(--bg-inset); border: var(--border-subtle);
@@ -962,7 +982,10 @@
               <p style="font-size:0.83rem; color:var(--text-muted); padding:0.25rem;">Loading season standings...</p>
             </div>
           </details>
-          <a href="#segment-results-archive" class="full-results-jump" id="fullResultsJumpLink">Full Monthly Results &amp; Points &darr;</a>
+          <div class="series-quick-links">
+            <a href="#segment-series" class="full-results-jump">Series Rules &amp; Prizes &darr;</a>
+            <a href="#segment-results-archive" class="full-results-jump" id="fullResultsJumpLink">Full Monthly Results &amp; Points &darr;</a>
+          </div>
           <details class="podium-drawer">
             <summary>
               <span>Past Monthly Podiums</span>
@@ -1055,64 +1078,61 @@
       </div>
     </section>
 
-    <section id="trail-recs">
+    <section id="segment-series">
       <div class="section-header">
-        <span class="section-kicker"><span class="night-ornament">&#10022; </span>Local Dirt Index</span>
-        <h2>Trail Recs</h2>
+        <span class="section-kicker"><span class="night-ornament">&#10022; </span>Year-Long Points Competition</span>
+        <h2>EaMo Segment Series</h2>
+        <p class="section-sub">Our Monthly EaMo Segment Race now feeds into a year-long points series&mdash;rewarding fast laps and consistent riders all season.</p>
       </div>
 
-      <div class="survival-card-wrap" id="trailZoneWidget" aria-label="Shmelliot's Trails He's Ridden and Recommends">
-        <button type="button" class="survival-toggle" id="trailZoneToggle" aria-expanded="true" aria-controls="trailZoneBody">
-          <span class="survival-badge">TRAILS</span>
-          <span class="survival-title">Shmelliot&rsquo;s Trails He&rsquo;s Ridden and Recommends</span>
+      <div class="survival-card-wrap" id="segment-results-archive" aria-label="Full Monthly Segment Results and Points">
+        <button type="button" class="survival-toggle" id="fullResultsToggle" aria-expanded="false" aria-controls="fullResultsBody">
+          <span class="survival-badge">RESULTS</span>
+          <span class="survival-title">Full Monthly Segment Results &amp; Points</span>
           <span class="survival-chevron" aria-hidden="true">+</span>
         </button>
-        <div class="survival-body" id="trailZoneBody">
-          <div class="season-toggle" role="tablist" aria-label="Utah Trail Regions">
-            <button type="button" class="season-btn active" data-region="favorites">&#9733; Top Favorites in Utah</button>
-            <button type="button" class="season-btn" data-region="eamo">EaMo</button>
-            <button type="button" class="season-btn" data-region="cc">Corner Canyon</button>
-            <button type="button" class="season-btn" data-region="utbench">UT County Bench</button>
-            <button type="button" class="season-btn" data-region="stg">St. George</button>
-            <button type="button" class="season-btn" data-region="moab">Moab</button>
-            <button type="button" class="season-btn" data-region="other">Other Areas</button>
+        <div class="survival-body" id="fullResultsBody" hidden>
+          <p class="survival-intro">
+            Every logged EaMo monthly segment effort and points awarded toward the yearly series (1st: 15, 2nd: 12, 3rd: 10, 4th: 8, 5th: 7, Finish: 5 &mdash; Top 9 point months count).
+          </p>
+          <div class="season-toggle" id="fullResultsMonthTabs" role="tablist" aria-label="Filter Segment Results by Month"></div>
+          <div class="results-archive-grid" id="fullResultsArchiveList">
+            <p style="font-size:0.86rem; color:var(--text-muted);">Loading monthly segment results...</p>
           </div>
-          <div class="zone-grid" id="zoneGrid"></div>
         </div>
       </div>
-    </section>
 
-    <section id="community">
-      <div class="section-header">
-        <span class="section-kicker"><span class="night-ornament">&#10022; </span>Trail Community</span>
-        <h2>Club Partners</h2>
-      </div>
       <div class="grid">
         <article class="card">
-          <h3>Utah Mountain Biking</h3>
-          <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="sponsor-logo-link" style="align-self:flex-start; margin:0.25rem 0 0.85rem;">
-            <img
-              src="images/utah_mountain_biking.png"
-              alt="Utah Mountain Biking"
-              class="sponsor-logo-img"
-              onerror="if(!this.dataset.triedRaw){this.dataset.triedRaw='1';this.src='https://raw.githubusercontent.com/elliotadair/dustyberms-site/main/images/utah_mountain_biking.png';}else{this.style.display='none';document.getElementById('umbFallback').style.display='inline-block';}"
-            />
-            <span id="umbFallback" class="sponsor-name-fallback">Utah Mountain Biking &rarr;</span>
-          </a>
-          <p>We&rsquo;re stoked to partner with <strong>Utah Mountain Biking</strong>, the go-to online resource for Utah trail info and an awesome local bike shop in Lehi, UT.</p>
-          <div class="partner-contact-box">
-            <div><strong>Address:</strong> <a href="https://www.google.com/maps/search/?api=1&query=169+W+Main+St+Lehi+UT+84043" target="_blank" rel="noopener" class="ink-link">169 W Main St, Lehi, UT 84043</a></div>
-            <div><strong>Phone:</strong> <a href="tel:+18016532689" class="ink-link">(801) 653-2689</a></div>
-            <div><strong>Website:</strong> <a href="https://utahmountainbiking.com/" target="_blank" rel="noopener" class="ink-link">utahmountainbiking.com</a></div>
+          <span class="badge">Points &amp; Scoring</span>
+          <h3>How Points Work</h3>
+          <p>Log the featured Eagle Mountain segment anytime during the calendar month to earn points toward the overall standings:</p>
+          <div class="points-pill-grid" aria-label="Monthly Points Breakdown">
+            <div class="points-pill"><span>1st Place</span><strong>15 pts</strong></div>
+            <div class="points-pill"><span>2nd Place</span><strong>12 pts</strong></div>
+            <div class="points-pill"><span>3rd Place</span><strong>10 pts</strong></div>
+            <div class="points-pill"><span>4th Place</span><strong>8 pts</strong></div>
+            <div class="points-pill"><span>5th Place</span><strong>7 pts</strong></div>
+            <div class="points-pill"><span>6th+ Finish</span><strong>5 pts</strong></div>
           </div>
+          <p><strong>Top 9 Point Months Count:</strong> Only your 9 highest-scoring months count toward the overall championship, giving everyone 3 drop months for Utah snow, travel, or life.</p>
+          <div class="vibe-note">Fast Laps + Consistency &bull; Top 9 Point Months</div>
         </article>
 
-        <article class="card partner-cta-card">
-          <span class="badge" style="background-color:var(--bg-inset);">Local Brands &amp; Community</span>
-          <h3>Partner With DBBC</h3>
-          <p>Run a Utah outdoor brand, local business, or community org? We&rsquo;d love to team up on group rides, charity enduros, or trailhead hangs.</p>
-          <a href="mailto:elliot@dustyberms.org?subject=Dusty%20Berms%20Club%20Partnership" class="card-cta-btn">Email elliot@dustyberms.org &rarr;</a>
-          <div class="vibe-note">100% Grassroots &bull; Utah Trail Community</div>
+        <article class="card">
+          <span class="badge">Prizes &amp; Rules</span>
+          <h3>Awards &amp; How to Enter</h3>
+          <p><strong>End-of-Year Prizes &amp; Awards:</strong></p>
+          <ul class="series-rules-list">
+            <li><strong>Top 3 Overall Finishers:</strong> Prizes awarded at the end of the year based on your Top 9 point months.</li>
+            <li><strong>Most Results Award (Uncapped):</strong> A separate award goes to the rider with the most total monthly segment completions across the full year&mdash;<em>not</em> capped at 9!</li>
+          </ul>
+          <p style="margin-top:0.8rem;"><strong>How to Enter:</strong></p>
+          <ul class="series-rules-list">
+            <li>Join the <a href="https://www.strava.com/clubs/2371793" target="_blank" rel="noopener" class="ink-link">Dusty Berms Strava Club</a> and keep your ride activity set to <strong>Public</strong>.</li>
+            <li><strong>Unlimited attempts</strong> each month&mdash;your fastest clean run counts. (eMTB riders: please tag rides as E-Mountain Bike Ride.)</li>
+          </ul>
+          <div class="vibe-note">Free to Enter &bull; Public Strava Rides Required</div>
         </article>
       </div>
     </section>
@@ -1233,25 +1253,6 @@
         <button type="button" class="btn btn-secondary" id="toggleAllGalleryBtn">View All Photos</button>
       </div>
     </section>
-
-    <div class="results-archive-section" id="segment-results-archive">
-      <div class="survival-card-wrap" aria-label="Full Monthly Segment Results and Points">
-        <button type="button" class="survival-toggle" id="fullResultsToggle" aria-expanded="false" aria-controls="fullResultsBody">
-          <span class="survival-badge">RESULTS</span>
-          <span class="survival-title">Full Monthly Segment Results &amp; Points</span>
-          <span class="survival-chevron" aria-hidden="true">+</span>
-        </button>
-        <div class="survival-body" id="fullResultsBody" hidden>
-          <p class="survival-intro">
-            Every logged EaMo monthly segment effort and points awarded toward the yearly series (1st: 15, 2nd: 12, 3rd: 10, 4th: 8, 5th: 7, Finish: 5 &mdash; Best 9 rounds count).
-          </p>
-          <div class="season-toggle" id="fullResultsMonthTabs" role="tablist" aria-label="Filter Segment Results by Month"></div>
-          <div class="results-archive-grid" id="fullResultsArchiveList">
-            <p style="font-size:0.86rem; color:var(--text-muted);">Loading monthly segment results...</p>
-          </div>
-        </div>
-      </div>
-    </div>
   </main>
 
   <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -1344,7 +1345,7 @@
             `).join("");
             seriesListEl.innerHTML = `
               <div class="podium-month-box">
-                <div class="series-meta-note">${roundsText}1st: 15 &bull; 2nd: 12 &bull; 3rd: 10 &bull; 4th: 8 &bull; 5th: 7 &bull; Finish: 5 (Best 9 count)</div>
+                <div class="series-meta-note">${roundsText}1st: 15 &bull; 2nd: 12 &bull; 3rd: 10 &bull; 4th: 8 &bull; 5th: 7 &bull; Finish: 5 (Top 9 point months)</div>
                 <ul class="podium-rows">${rowsHtml}</ul>
               </div>
             `;
